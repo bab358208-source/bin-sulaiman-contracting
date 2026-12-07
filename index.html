@@ -1,1 +1,680 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#252622">
+  <title>بن سليمان للمقاولات</title>
+
+  <style>
+    :root {
+      --gold: #c6a45c;
+      --gold-light: #e4d1a2;
+      --dark: #252622;
+      --gray: #777970;
+      --light: #f7f6f2;
+      --white: #ffffff;
+      --border: #e8e4da;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Tahoma, Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 22px 20px;
+      display: flex;
+      justify-content: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .brand-sub {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      padding: 35px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      animation: appear .3s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 10px 35px;
+    }
+
+    .hero-logo {
+      width: 125px;
+      height: 125px;
+      margin: 0 auto 25px;
+      padding: 15px;
+      background: var(--dark);
+      border-radius: 28px;
+      box-shadow: 0 12px 30px #25262220;
+    }
+
+    .hero h1 {
+      font-size: 29px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .slogan {
+      margin-top: 17px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      gap: 13px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: .2s;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: #383a33;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 25px #00000008;
+    }
+
+    .form-heading {
+      margin-bottom: 25px;
+    }
+
+    .form-heading h2 {
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .form-heading p {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fcfbf8;
+      color: var(--dark);
+      outline: none;
+      direction: rtl;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #c6a45c20;
+    }
+
+    .phone-wrap {
+      display: flex;
+      direction: ltr;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #fcfbf8;
+    }
+
+    .phone-code {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      border-right: 1px solid var(--border);
+      color: var(--gray);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .phone-wrap input {
+      border: 0;
+      border-radius: 0;
+      direction: ltr;
+      text-align: left;
+      background: transparent;
+    }
+
+    .phone-wrap input:focus {
+      box-shadow: none;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding: 5px 0;
+    }
+
+    .back:hover {
+      color: var(--gold);
+    }
+
+    .otp-input {
+      direction: ltr !important;
+      text-align: center !important;
+      font-size: 25px !important;
+      letter-spacing: 12px;
+      font-weight: 900;
+    }
+
+    .notice {
+      display: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 17px;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice.info {
+      background: #f5f0e4;
+      color: #715b2d;
+      border: 1px solid #e6d7b5;
+    }
+
+    .notice.error {
+      background: #fff0ef;
+      color: #a3312a;
+      border: 1px solid #f1cbc7;
+    }
+
+    .notice.success {
+      background: #edf7ef;
+      color: #286b3a;
+      border: 1px solid #cce6d1;
+    }
+
+    .switch-text {
+      text-align: center;
+      color: var(--gray);
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    .switch-text button {
+      border: 0;
+      background: transparent;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    footer {
+      padding: 20px 12px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    footer span {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    @media (min-width: 700px) {
+      main {
+        padding-top: 55px;
+        padding-bottom: 55px;
+      }
+
+      .form-card {
+        padding: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 100 100" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 82V36L50 10L90 36V82H10Z"
+              stroke="#C6A45C" stroke-width="4"/>
+        <path d="M27 82V43L50 28L73 43V82"
+              stroke="#C6A45C" stroke-width="4"/>
+        <path d="M40 82V59H60V82"
+              stroke="#C6A45C" stroke-width="4"/>
+        <path d="M10 36H90" stroke="#C6A45C" stroke-width="3"/>
+      </svg>
+
+      <div>
+        <div class="brand-name">بن سليمان</div>
+        <div class="brand-sub">للمقاولات</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="hero-logo">
+          <svg viewBox="0 0 100 100" width="100%" height="100%"
+               fill="none">
+            <path d="M10 88V36L50 9L90 36V88H10Z"
+                  stroke="#D9BD7D" stroke-width="4"/>
+            <path d="M27 88V44L50 28L73 44V88"
+                  stroke="#D9BD7D" stroke-width="4"/>
+            <path d="M40 88V61H60V88"
+                  stroke="#D9BD7D" stroke-width="4"/>
+            <path d="M10 36H90"
+                  stroke="#D9BD7D" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <h1>بن سليمان <span>للمقاولات</span></h1>
+        <p>
+          منظومة متكاملة لإدارة مشاريع المقاولات
+          وتنظيم مراحل البناء من البداية حتى التسليم
+        </p>
+        <div class="slogan">من التخطيط إلى الإنجاز</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary"
+                onclick="showScreen('register')">
+          إنشاء حساب جديد
+        </button>
+
+        <button class="btn btn-outline"
+                onclick="showScreen('login')">
+          تسجيل الدخول
+        </button>
+      </div>
+    </section>
+
+    <!-- التسجيل -->
+    <section id="register" class="screen">
+      <button class="back" onclick="showScreen('home')">
+        ← العودة للرئيسية
+      </button>
+
+      <div class="form-card">
+        <div class="form-heading">
+          <h2>إنشاء حساب جديد</h2>
+          <p>أدخل اسم المقاول ورقم الجوال للبدء.</p>
+        </div>
+
+        <div id="registerNotice" class="notice"></div>
+
+        <form onsubmit="startVerification(event, 'register')">
+          <div class="field">
+            <label for="contractorName">اسم المقاول</label>
+            <input id="contractorName"
+                   type="text"
+                   placeholder="أدخل اسم المقاول"
+                   autocomplete="name"
+                   required>
+          </div>
+
+          <div class="field">
+            <label for="registerPhone">رقم الجوال</label>
+            <div class="phone-wrap">
+              <span class="phone-code">+966</span>
+              <input id="registerPhone"
+                     type="tel"
+                     inputmode="numeric"
+                     maxlength="10"
+                     placeholder="5XXXXXXXX"
+                     required>
+            </div>
+            <p class="hint">
+              أدخل رقم الجوال السعودي الذي يبدأ بالرقم 5.
+            </p>
+          </div>
+
+          <button class="btn btn-primary" type="submit">
+            متابعة والتحقق من الجوال
+          </button>
+        </form>
+
+        <div class="switch-text">
+          لديك حساب بالفعل؟
+          <button onclick="showScreen('login')">تسجيل الدخول</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تسجيل الدخول -->
+    <section id="login" class="screen">
+      <button class="back" onclick="showScreen('home')">
+        ← العودة للرئيسية
+      </button>
+
+      <div class="form-card">
+        <div class="form-heading">
+          <h2>تسجيل الدخول</h2>
+          <p>أدخل رقم جوالك للوصول إلى حسابك.</p>
+        </div>
+
+        <div id="loginNotice" class="notice"></div>
+
+        <form onsubmit="startVerification(event, 'login')">
+          <div class="field">
+            <label for="loginPhone">رقم الجوال</label>
+            <div class="phone-wrap">
+              <span class="phone-code">+966</span>
+              <input id="loginPhone"
+                     type="tel"
+                     inputmode="numeric"
+                     maxlength="10"
+                     placeholder="5XXXXXXXX"
+                     required>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">
+            إرسال رمز التحقق
+          </button>
+        </form>
+
+        <div class="switch-text">
+          ليس لديك حساب؟
+          <button onclick="showScreen('register')">
+            إنشاء حساب جديد
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- التحقق -->
+    <section id="verify" class="screen">
+      <button class="back" onclick="showScreen(previousScreen)">
+        ← رجوع
+      </button>
+
+      <div class="form-card">
+        <div class="form-heading">
+          <h2>التحقق من رقم الجوال</h2>
+          <p id="verifyDescription">
+            أدخل رمز التحقق المرسل إلى جوالك.
+          </p>
+        </div>
+
+        <div id="verifyNotice" class="notice"></div>
+
+        <form onsubmit="verifyCode(event)">
+          <div class="field">
+            <label for="otpCode">رمز التحقق</label>
+            <input id="otpCode"
+                   class="otp-input"
+                   type="text"
+                   inputmode="numeric"
+                   maxlength="6"
+                   placeholder="••••••"
+                   autocomplete="one-time-code"
+                   required>
+          </div>
+
+          <button class="btn btn-primary" type="submit">
+            تأكيد الرمز
+          </button>
+        </form>
+
+        <p class="hint" style="text-align:center;margin-top:18px">
+          إرسال الرمز الفعلي يتطلب ربط Firebase.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © جميع الحقوق محفوظة
+    <span>لبن سليمان للمقاولات</span>
+  </footer>
+
+</div>
+
+<script>
+  let previousScreen = "home";
+  let currentMode = "register";
+  let currentPhone = "";
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+      screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showNotice(id, message, type = "info") {
+    const notice = document.getElementById(id);
+    notice.textContent = message;
+    notice.className = "notice show " + type;
+  }
+
+  function normalizePhone(value) {
+    let phone = value.replace(/\D/g, "");
+
+    if (phone.startsWith("966")) {
+      phone = phone.slice(3);
+    }
+
+    if (phone.startsWith("05")) {
+      phone = phone.slice(1);
+    }
+
+    return phone;
+  }
+
+  function startVerification(event, mode) {
+    event.preventDefault();
+
+    currentMode = mode;
+
+    const phoneInput = document.getElementById(
+      mode === "register" ? "registerPhone" : "loginPhone"
+    );
+
+    const phone = normalizePhone(phoneInput.value);
+
+    if (!/^5\d{8}$/.test(phone)) {
+      showNotice(
+        mode + "Notice",
+        "رقم الجوال غير صحيح. أدخل رقماً سعودياً يبدأ بـ 5 ويتكون من 9 أرقام.",
+        "error"
+      );
+      return;
+    }
+
+    if (mode === "register") {
+      const name = document.getElementById("contractorName").value.trim();
+
+      if (!name) {
+        showNotice("registerNotice", "يرجى إدخال اسم المقاول.", "error");
+        return;
+      }
+    }
+
+    currentPhone = "+966" + phone;
+    previousScreen = mode;
+
+    document.getElementById("verifyDescription").textContent =
+      "سيتم التحقق من رقم الجوال " + currentPhone +
+      " باستخدام رمز تحقق SMS.";
+
+    document.getElementById("otpCode").value = "";
+
+    showScreen("verify");
+
+    showNotice(
+      "verifyNotice",
+      "الواجهة جاهزة. لم يتم إرسال رسالة SMS بعد؛ سنربط Firebase في الخطوة التالية لتفعيل التحقق الحقيقي.",
+      "info"
+    );
+  }
+
+  function verifyCode(event) {
+    event.preventDefault();
+
+    showNotice(
+      "verifyNotice",
+      "التحقق غير مفعّل بعد. نحتاج أولاً إلى إعداد Firebase وربط خدمة التحقق بالهاتف. لن يتم قبول رمز تجريبي.",
+      "info"
+    );
+  }
+</script>
+
+</body>
+</html>
+
