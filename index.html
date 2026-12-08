@@ -601,6 +601,19 @@ body[data-app-theme="light"] #projectDetailScreen>.back{
   background:#fffaf0!important;color:#72551f!important;border:1px solid #c6a45c!important;
 }
 </style>
+
+<style id="bs-project-detail-compact-header">
+/* إخفاء ترويسة المؤسسة العلوية داخل ملف المشروع فقط */
+body:has(#projectDetailScreen.active) #appView > .topbar{display:none!important}
+/* جعل مساحة ملف المشروع على قدر محتواه دون ارتفاع شاشة إجباري أو فراغ سفلي زائد */
+body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!important;padding-bottom:24px!important}
+#projectDetailScreen{min-height:0!important;padding-top:10px!important;padding-bottom:20px!important}
+#projectDetailScreen>.back{margin-bottom:10px!important}
+@media(max-width:700px){
+  body:has(#projectDetailScreen.active) #appView > .wrap{padding-left:12px!important;padding-right:12px!important}
+  #projectDetailScreen{min-height:0!important}
+}
+</style>
 </head>
 <body>
 <div id="toast" class="toast hidden"></div>
