@@ -77,6 +77,49 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
 @media(min-width:650px){#homeScreen .saeed-hero{min-height:390px}#homeScreen .saeed-house{height:300px}#homeScreen .saeed-card{min-height:145px}}
 @media(prefers-reduced-motion:reduce){#homeScreen .saeed-house,#homeScreen .saeed-brand,#homeScreen .saeed-hero:before,#homeScreen .saeed-house-glow{animation:none}}
 
+
+/* صفحة المشاريع — الخلفية والمشهد المعماري المعتمدان */
+body:has(#projectsScreen.active){background:#080a0e;color:#f7f0df}
+body:has(#projectsScreen.active) .wrap{max-width:820px;padding:0 14px 105px}
+#projectsScreen{color:#f7f0df;padding-bottom:22px}
+#projectsScreen .projects-cinema{position:relative;isolation:isolate;overflow:hidden;min-height:305px;margin:0 -14px 18px;padding:15px 16px 18px;border:1px solid #8e6b35;border-radius:0 0 25px 25px;background:radial-gradient(ellipse at 50% 72%,#4a3927 0,#1b1b1a 42%,#090b10 78%);box-shadow:0 14px 35px #0009,inset 0 0 45px #d9a94b18}
+#projectsScreen .projects-cinema:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 13% 20%,#f7d58a 0 1px,transparent 2px),radial-gradient(circle at 82% 16%,#f7d58a 0 1px,transparent 2px),radial-gradient(circle at 70% 37%,#f7d58a 0 1px,transparent 2px),linear-gradient(180deg,#080a10aa,transparent 72%);animation:projectsStars 4s ease-in-out infinite}
+#projectsScreen .projects-cinema:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:45px;background:linear-gradient(180deg,transparent,#08090c 85%);pointer-events:none}
+#projectsScreen .projects-topline{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:4}
+#projectsScreen .projects-topline .back{margin:0;color:#f2d18a;background:#111216bd;border:1px solid #9a743b;border-radius:22px;padding:8px 13px}
+#projectsScreen .projects-brand{font-size:11px;color:#f4d99f;letter-spacing:.5px;text-shadow:0 0 12px #e8b75c}
+#projectsScreen .projects-titleplate{position:relative;z-index:3;width:max-content;max-width:94%;margin:13px auto 0;padding:7px 30px;border:2px solid #f4d58e;border-radius:12px;background:linear-gradient(100deg,#08090df5,#3b2a13f5,#08090df5);color:#fff1c9;font-size:clamp(25px,7vw,34px);font-weight:1000;text-align:center;text-shadow:0 0 8px #fff,0 0 18px #eab34c;box-shadow:0 0 9px #fff0b0,0 0 25px #eab34c88,inset 0 0 18px #d69a3c35}
+#projectsScreen .projects-tagline{position:relative;z-index:3;text-align:center;margin:8px 0 0;color:#e8d5b0;font-size:12px;text-shadow:0 2px 5px #000}
+#projectsScreen .projects-scene{position:absolute;z-index:1;left:0;right:0;bottom:2px;width:100%;height:185px;filter:drop-shadow(0 12px 10px #000c)}
+#projectsScreen .projects-groundglow{position:absolute;z-index:0;bottom:13px;left:12%;width:76%;height:15px;border-radius:50%;background:#e4ad4d;filter:blur(17px);opacity:.65;animation:projectsGlow 3.5s ease-in-out infinite}
+#projectsScreen .projects-tools{display:flex;justify-content:flex-end;position:relative;z-index:4;margin-top:14px}
+#projectsScreen .projects-tools .btn{background:linear-gradient(110deg,#78551f,#e2bd70,#98702e);border:1px solid #f4d995;color:#1b160d;box-shadow:0 5px 16px #0007;font-weight:900}
+#projectsScreen .section-head{color:#f5e9d0;margin:15px 0 12px}
+#projectsScreen .section-head h2{font-size:17px}
+#projectsScreen .section-head .muted,#projectsScreen .muted{color:#b9aa91}
+#projectsScreen .stats{gap:8px;margin:13px 0}
+#projectsScreen .stat{background:linear-gradient(145deg,#26231e,#111317);border:1px solid #806033;border-radius:13px;color:#f8edda;box-shadow:0 6px 16px #0006}
+#projectsScreen .stat strong{color:#f0c66f}
+#projectsScreen .stat span{color:#c9b99b}
+#projectsScreen .search{background:#17191d;color:#fff0d1;border:1px solid #806033;border-radius:12px}
+#projectsScreen .search::placeholder{color:#a99a80}
+#projectsScreen .filters{padding:8px 0 11px;scrollbar-width:none}
+#projectsScreen .filter{background:#17191d;color:#d7c7a7;border-color:#72552d}
+#projectsScreen .filter.active{background:linear-gradient(110deg,#78551f,#d9b66d);color:#1b160d;border-color:#f0d28e}
+#projectsScreen .project-card,#projectsScreen #createProjectBox{background:linear-gradient(145deg,#242321,#111317 78%);border:1px solid #806033;color:#f7edda;box-shadow:0 8px 22px #0008}
+#projectsScreen .project-card h3,#projectsScreen #createProjectBox h2,#projectsScreen #createProjectBox h3{color:#f3d18a}
+#projectsScreen .project-card .number{color:#f0c66f}
+#projectsScreen .project-card .progress{background:#464039}
+#projectsScreen .project-card .btn.outline{background:#17191d;color:#f2d18a;border-color:#98713b}
+#projectsScreen .empty{background:#17191d;color:#c8b99c;border:1px dashed #806033}
+#projectsScreen #createProjectBox .field label{color:#e7d7b9}
+#projectsScreen #createProjectBox input,#projectsScreen #createProjectBox select,#projectsScreen #createProjectBox textarea{background:#111317;color:#fff0d1;border-color:#65502e}
+#projectsScreen #createProjectBox .inline-form{background:#17191d;border-color:#65502e}
+@keyframes projectsStars{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes projectsGlow{0%,100%{opacity:.4;transform:scaleX(.88)}50%{opacity:.9;transform:scaleX(1.08)}}
+@media(min-width:700px){#projectsScreen .projects-cinema{border-radius:0 0 28px 28px;min-height:350px}#projectsScreen .projects-scene{height:220px}}
+@media(prefers-reduced-motion:reduce){#projectsScreen .projects-cinema:before,#projectsScreen .projects-groundglow{animation:none}}
+
 </style>
 </head>
 <body>
@@ -153,7 +196,62 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
  </nav>
  <div class="footer-note">© جميع الحقوق محفوظة لمؤسسة بن سليمان للمقاولات</div>
 </section>
-  <section id="projectsScreen" class="screen"><button class="back" onclick="goHome()">← الرئيسية</button><div class="section-head"><div><h2>المشاريع وإدارتها</h2><span class="muted">إدارة ومتابعة جميع مشاريع المؤسسة</span></div><button class="btn primary small" onclick="showCreateProject()">＋ مشروع جديد</button></div><div class="stats"><div class="stat"><strong id="countAll">0</strong><span>كل المشاريع</span></div><div class="stat"><strong id="countActive">0</strong><span>قيد التنفيذ</span></div><div class="stat"><strong id="countLate">0</strong><span>متأخرة</span></div></div><input id="projectSearch" class="search" placeholder="ابحث برقم المشروع أو الاسم أو المالك" oninput="renderProjects()"><div class="filters" id="projectFilters"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">الكل</button><button class="filter" data-filter="active" onclick="setFilter('active',this)">قيد التنفيذ</button><button class="filter" data-filter="near" onclick="setFilter('near',this)">قريب التسليم</button><button class="filter" data-filter="late" onclick="setFilter('late',this)">متأخرة</button><button class="filter" data-filter="paused" onclick="setFilter('paused',this)">متوقفة</button><button class="filter" data-filter="done" onclick="setFilter('done',this)">سابقة</button></div><div id="projectsList" class="project-list"></div>
+  <section id="projectsScreen" class="screen">
+   <div class="projects-cinema">
+    <div class="projects-topline">
+     <button class="back" type="button" onclick="goHome()">← الرئيسية</button>
+     <span class="projects-brand">مؤسسة بن سليمان للمقاولات ✦</span>
+    </div>
+    <div class="projects-titleplate">مشاريعنا</div>
+    <p class="projects-tagline">مشاريع تصنع الفرق .. وتبني المستقبل</p>
+    <svg class="projects-scene" viewBox="0 0 760 260" role="img" aria-label="مشهد معماري لمشاريع المؤسسة ومعدات البناء">
+     <defs>
+      <linearGradient id="prHouse" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dfb8"/><stop offset=".48" stop-color="#8f8068"/><stop offset="1" stop-color="#292b2d"/></linearGradient>
+      <linearGradient id="prGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293e49"/><stop offset=".55" stop-color="#101b23"/><stop offset="1" stop-color="#d9a64e"/></linearGradient>
+      <linearGradient id="prGold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#76501e"/><stop offset=".5" stop-color="#ffe5a0"/><stop offset="1" stop-color="#8a6127"/></linearGradient>
+      <filter id="prGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     </defs>
+     <path d="M0 222H760" stroke="#b58b4b" stroke-width="2" opacity=".6"/>
+     <path d="M25 222V145H70V222M80 222V164H112V222M640 222V155H680V222M690 222V177H735V222" fill="#17191b" stroke="#70552f" stroke-width="2" opacity=".9"/>
+     <!-- المبنى الحديث -->
+     <path d="M190 211V116L330 48L485 108V211Z" fill="url(#prHouse)" stroke="#d9b56d" stroke-width="2"/>
+     <path d="M190 116L330 48L485 108L345 174Z" fill="#292c2d" stroke="url(#prGold)" stroke-width="4"/>
+     <path d="M214 126L330 70L330 202L214 202Z" fill="#b9a98c" opacity=".8"/>
+     <path d="M239 128L315 91V190L239 190Z" fill="url(#prGlass)" stroke="#e8c879" stroke-width="3"/>
+     <path d="M278 109V190M239 158H315" stroke="#e8c879" stroke-width="2"/>
+     <path d="M354 155L455 113V210H354Z" fill="#5d5549" stroke="#d9b56d" stroke-width="2"/>
+     <path d="M372 157L438 130V205H372Z" fill="url(#prGlass)" stroke="#e8c879" stroke-width="3"/>
+     <path d="M405 143V205M372 177H438" stroke="#e8c879" stroke-width="2"/>
+     <path d="M330 48V25L352 16V57" fill="#292b2c" stroke="#d9b56d" stroke-width="2"/>
+     <!-- رافعة برجية -->
+     <g stroke="#c69a50" stroke-width="4" fill="none" filter="url(#prGlow)">
+      <path d="M570 215V34M554 215L570 34L586 215M560 80H581M557 126H584M552 34H700M570 34L626 15L700 34M625 15V34"/>
+      <path d="M681 34V94" stroke-width="2"/><path d="M674 94H688" stroke-width="3"/>
+     </g>
+     <path d="M548 215H610" stroke="#d9b56d" stroke-width="5"/>
+     <!-- حفار ومعدة بناء -->
+     <g transform="translate(72 185)" stroke="#d8ad5c" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 28Q5 12 28 12H88Q105 12 110 29L103 42H10Z" fill="#17191b"/>
+      <path d="M18 12L30 0H69L83 15Z" fill="#c89a43"/>
+      <path d="M33 2H64L72 15H26Z" fill="#263943"/>
+      <circle cx="27" cy="34" r="9" fill="#080a0d"/><circle cx="83" cy="34" r="9" fill="#080a0d"/>
+      <path d="M57 1L76 -34L100 -42L113 -28L96 -17L83 14" fill="none" stroke-width="7"/>
+      <path d="M101 -41L135 -55L145 -42L120 -22" fill="none" stroke-width="6"/>
+      <path d="M139 -44L159 -30L146 -15L131 -28Z" fill="#a87932"/>
+     </g>
+     <ellipse cx="380" cy="231" rx="345" ry="13" fill="#e0ad54" opacity=".25" filter="url(#prGlow)"/>
+     <path d="M35 238H720" stroke="#d8ad5c" stroke-width="2" opacity=".55" filter="url(#prGlow)"/>
+    </svg>
+    <div class="projects-groundglow"></div>
+   </div>
+   <div class="projects-tools">
+    <button class="btn primary small" onclick="showCreateProject()">＋ مشروع جديد</button>
+   </div>
+   <div class="section-head"><div><h2>إدارة ومتابعة المشاريع</h2><span class="muted">كل مشاريع المؤسسة في مكان واحد</span></div></div>
+   <div class="stats"><div class="stat"><strong id="countAll">0</strong><span>كل المشاريع</span></div><div class="stat"><strong id="countActive">0</strong><span>قيد التنفيذ</span></div><div class="stat"><strong id="countLate">0</strong><span>متأخرة</span></div></div>
+   <input id="projectSearch" class="search" placeholder="ابحث برقم المشروع أو الاسم أو المالك" oninput="renderProjects()">
+   <div class="filters" id="projectFilters"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">الكل</button><button class="filter" data-filter="active" onclick="setFilter('active',this)">قيد التنفيذ</button><button class="filter" data-filter="near" onclick="setFilter('near',this)">قريب التسليم</button><button class="filter" data-filter="late" onclick="setFilter('late',this)">متأخرة</button><button class="filter" data-filter="paused" onclick="setFilter('paused',this)">متوقفة</button><button class="filter" data-filter="done" onclick="setFilter('done',this)">سابقة</button></div>
+   <div id="projectsList" class="project-list"></div>
    <div id="createProjectBox" class="card hidden" style="margin-top:15px"><div class="section-head"><h2>إنشاء مشروع جديد</h2><button class="back" onclick="hideCreateProject()">إغلاق ×</button></div><form id="projectForm"><div class="row"><div class="field"><label>رقم المشروع (يدوي وفريد) *</label><input id="pNumber" required placeholder="BS-004"></div><div class="field"><label>اسم المشروع *</label><input id="pName" required placeholder="اسم المشروع"></div></div><div class="row"><div class="field"><label>اسم المالك *</label><input id="pClient" required></div><div class="field"><label>رقم جوال المالك</label><input id="pPhone" inputmode="tel"></div></div><div class="row"><div class="field"><label>نوع المشروع</label><select id="pType"><option>عمارة سكنية</option><option>فيلا سكنية</option><option>مبنى تجاري</option><option>مستودع</option><option>أخرى</option></select></div><div class="field"><label>قيمة العقد (ريال)</label><input id="pValue" type="number" min="0" value="0"></div></div><div class="row"><div class="field"><label>عدد الأدوار</label><input id="pFloors" type="number" min="1" max="30" value="3"></div><div class="field"><label>المهندس المشرف</label><input id="pEngineer"></div></div><div class="inline-form" style="margin-top:12px"><h3>العقد</h3><p class="muted">ارفع صورة العقد ليقرأ النظام رقم العقد وتاريخ إنشائه واسم المالك فقط، ثم يحفظ الصورة والبيانات ضمن سجل العقد في المشروع.</p><div class="field"><label>العقد (صورة) *</label><input id="pContractImage" type="file" accept="image/*" capture="environment" required></div><div id="contractOcrStatus" class="muted" role="status" style="margin:8px 0"></div><div id="contractOcrPreview" class="notice hidden"></div></div><div class="row"><div class="field"><label>تاريخ البداية</label><input id="pStart" type="date"></div><div class="field"><label>تاريخ التسليم</label><input id="pEnd" type="date"></div></div><div class="field"><label>موقع المشروع على الخريطة</label><div id="pLocation" class="muted">حدد موقع المشروع من زر تحديد الموقع أدناه.</div></div><div class="field"><label>ملاحظات</label><textarea id="pNotes"></textarea></div><button class="btn primary full" type="submit">حفظ المشروع</button></form></div>
   </section>
   <section id="projectDetailScreen" class="screen"><button class="back" onclick="openSection('projectsScreen')">← قائمة المشاريع</button><div id="projectDetail"></div></section>
