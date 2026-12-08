@@ -54,11 +54,12 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
 #homeScreen .saeed-bell{width:48px;height:48px;border-radius:50%;border:1px solid #9b7438;background:#111216;color:#efc56e;font-size:23px;box-shadow:0 0 18px #d59b3825}
 #homeScreen .saeed-hero{position:relative;overflow:hidden;border:1px solid #9b7438;border-radius:25px;background:radial-gradient(ellipse at 50% 60%,#51402a 0,#17191d 48%,#090b10 100%);min-height:330px;box-shadow:0 15px 36px #0009,inset 0 0 35px #d6a94a14}
 #homeScreen .saeed-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 22%,#f5cf7c 0 1px,transparent 2px),radial-gradient(circle at 82% 15%,#f5cf7c 0 1px,transparent 2px),radial-gradient(circle at 72% 35%,#f5cf7c 0 1px,transparent 2px);animation:saeedTwinkle 3s infinite}
-#homeScreen .saeed-brand{position:absolute;z-index:2;top:15px;left:50%;transform:translateX(-50%);width:min(88%,430px);text-align:center;padding:12px 10px;border:1px solid #d3a44d;border-radius:16px;background:linear-gradient(90deg,#15120d,#3b2b14,#15120d);color:#ffd47c;font-size:clamp(17px,4vw,24px);font-weight:900;letter-spacing:.2px;text-shadow:0 0 8px #ffcf68,0 0 20px #e6a638;box-shadow:0 0 12px #ffc85b88,inset 0 0 18px #d69a3c25;animation:saeedGlow 3.4s ease-in-out infinite}
-#homeScreen .saeed-brand span{display:block;font-size:11px;color:#fff0c9;letter-spacing:2px;margin-bottom:2px}
+#homeScreen .saeed-brand{position:absolute;z-index:2;top:15px;left:50%;transform:translateX(-50%);width:min(94%,520px);text-align:center;padding:15px 12px;border:2px solid #ffe09a;border-radius:16px;background:linear-gradient(100deg,#050609f7 0%,#30200bf7 50%,#050609f7 100%);color:#fff;font-size:clamp(20px,5vw,29px);font-weight:1000;letter-spacing:.25px;text-shadow:0 2px 3px #000,0 0 5px #fff,0 0 14px #ffe29a,0 0 28px #e6a638;box-shadow:0 0 9px #fff0b0,0 0 24px #ffc85b,inset 0 0 22px #d69a3c55;animation:saeedGlow 3.4s ease-in-out infinite}
+#homeScreen .saeed-brand span{display:block;font-size:clamp(16px,4vw,19px);color:#fff1c9;font-weight:1000;letter-spacing:1.2px;margin-bottom:5px;text-shadow:0 1px 2px #000,0 0 6px #fff,0 0 16px #ffc34f}
+#homeScreen .saeed-brand strong{display:block;color:#fff;font-weight:1000;font-size:clamp(20px,5vw,29px);line-height:1.45;text-shadow:0 1px 2px #000,0 0 7px #fff,0 0 18px #f0bd58}
 #homeScreen .saeed-house{position:absolute;left:3%;right:3%;bottom:17px;width:94%;height:250px;animation:saeedFloat 6s ease-in-out infinite;transform-origin:50% 80%;filter:drop-shadow(0 15px 12px #000b)}
 #homeScreen .saeed-house-glow{position:absolute;left:10%;right:10%;bottom:12px;height:20px;border-radius:50%;background:#f4bd53;filter:blur(15px);opacity:.7;animation:saeedGlow 3s infinite}
-#homeScreen .saeed-hero-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#e9d4a5;font-size:11px;letter-spacing:1px}
+#homeScreen .saeed-hero-caption{position:absolute;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;color:#fff;background:linear-gradient(90deg,#050609f5,#503714f7,#050609f5);border:2px solid #ffe09a;border-radius:999px;padding:9px 22px;font-size:clamp(17px,4vw,21px);font-weight:1000;letter-spacing:.3px;text-shadow:0 1px 2px #000,0 0 7px #fff,0 0 14px #ffd16b;box-shadow:0 0 8px #fff0b0,0 0 20px #eab34c}
 #homeScreen .section-head{margin:22px 2px 12px;color:#f5e9d0}
 #homeScreen .section-head h2{font-size:17px;margin:0}
 #homeScreen .section-head .muted{color:#b9a98d}
@@ -67,10 +68,6 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
 #homeScreen .saeed-card:active{transform:scale(.98)}
 #homeScreen .saeed-card .saeed-icon{font-size:35px;line-height:1;color:#efbd5f;text-shadow:0 0 13px #e2a53d88}
 #homeScreen .saeed-card b{font-size:15px}
-#homeScreen .saeed-help{margin-top:14px;width:100%;min-height:100px;border:1px solid #c09345;border-radius:20px;background:linear-gradient(110deg,#171719,#302313 65%,#151619);color:#f8e9cc;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;text-align:right;box-shadow:0 8px 22px #0008}
-#homeScreen .saeed-help strong{display:block;color:#f3c56c;font-size:18px}
-#homeScreen .saeed-help small{display:block;color:#e8ddca;margin-top:5px}
-#homeScreen .saeed-help .saeed-icon{font-size:39px;color:#f2c46b;text-shadow:0 0 12px #e5ae4b}
 #homeScreen .saeed-nav{position:sticky;bottom:0;z-index:20;margin:20px -16px -28px;padding:12px 8px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:linear-gradient(180deg,#111216f2,#08090cf7);border-top:1px solid #8d6a32;box-shadow:0 -8px 24px #0009}
 #homeScreen .saeed-nav button{border:0;background:transparent;color:#d9d0c1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;padding:5px 1px}
 #homeScreen .saeed-nav button span{font-size:22px;color:#e7b85d}
@@ -119,7 +116,7 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
   <button class="saeed-bell" type="button" aria-label="الإشعارات">♟</button>
  </div>
  <div class="saeed-hero">
-  <div class="saeed-brand"><span>✦ مؤسسة ✦</span>مؤسسة بن سليمان للمقاولات</div>
+  <div class="saeed-brand"><span>مؤسسة ✦</span><strong>مؤسسة بن سليمان للمقاولات</strong></div>
   <svg class="saeed-house" viewBox="0 0 620 330" role="img" aria-label="منزل حديث ثلاثي الأبعاد">
    <defs>
     <linearGradient id="smWall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4c8"/><stop offset=".5" stop-color="#a99b84"/><stop offset="1" stop-color="#403c38"/></linearGradient>
@@ -138,7 +135,7 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
    <g fill="#1c2520" stroke="#c49a4c" stroke-width="2"><path d="M54 212q-18-52 3-91q27 36 8 91Z"/><path d="M35 213q-42-24-30-58q31 3 30 58Z"/><path d="M578 207q-13-51 10-86q23 39 5 86Z"/><path d="M586 210q31-31 27-57q-29 6-27 57Z"/></g>
    <g transform="translate(420 235)" fill="#111519" stroke="#d9b05f" stroke-width="3"><path d="M0 17 12 0H88L104 17V39H0Z"/><circle cx="24" cy="40" r="9" fill="#090b0e"/><circle cx="82" cy="40" r="9" fill="#090b0e"/><path d="M18 4H81L91 17H9Z" fill="#28333a"/></g>
   </svg>
-  <div class="saeed-house-glow"></div><div class="saeed-hero-caption">من التخطيط إلى الإنجاز</div>
+  <div class="saeed-house-glow"></div><div class="saeed-hero-caption">من تخطيط الى إنجاز</div>
  </div>
  <div class="section-head"><h2>خدمات المؤسسة</h2><span class="muted">اختر القسم</span></div>
  <div class="saeed-grid">
@@ -147,7 +144,6 @@ body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px
   <button class="saeed-card" onclick="openSection('financeScreen')"><span class="saeed-icon">ر.س</span><b>المالية</b></button>
   <button class="saeed-card" onclick="openSection('settingsScreen')"><span class="saeed-icon">▣</span><b>الإعدادات</b></button>
  </div>
- <button class="saeed-help" type="button" onclick="openSection('settingsScreen')"><span><strong>الدعم والمساعدة</strong><small>نحن هنا لخدمتكم دائماً</small></span><span class="saeed-icon">☏</span></button>
  <nav class="saeed-nav" aria-label="التنقل الرئيسي">
   <button class="active" onclick="goHome()"><span>⌂</span>الرئيسية</button>
   <button onclick="openSection('projectsScreen')"><span>▤</span>المشاريع</button>
