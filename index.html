@@ -112,26 +112,40 @@ function bsExtractContractData(raw){
  const lines=text.split(/\r?\n/).map(bsCleanOcrValue).filter(Boolean);
  const all=lines.join(' | ');
  const pick=(labels,pattern)=>{
+  const ordered=[...labels].sort((a,b)=>b.length-a.length);
   for(let i=0;i<lines.length;i++){
-   for(const label of labels){
-    const re=new RegExp('(?:^|\\s)'+label+'\\s*[:：#-]?\\s*(.{1,140})','i');
-    let m=lines[i].match(re);
-    if(m){let v=bsCleanOcrValue(m[1]);if(pattern){let h=v.match(pattern);if(h)return bsCleanOcrValue(h[0])}if(v&&v.length>1)return v}
-    const reverse=new RegExp('(.{2,100}?)\\s+'+label+'(?:\\s|$)','i');m=lines[i].match(reverse);
-    if(m){let v=bsCleanOcrValue(m[1]);if(pattern){let h=v.match(pattern);if(h)return bsCleanOcrValue(h[0])}if(v)return v}
+   for(const label of ordered){
+    const re=new RegExp('(?:^|\\s)('+label+')\\s*[:：#：-]?\\s*(.*)$','i');
+    const m=lines[i].match(re);
+    if(m){
+     let v=bsCleanOcrValue(m[2]);
+     // لا نسمح لقيمة الحقل بابتلاع عنوان الحقل التالي.
+     v=v.split(/\s+(?=(?:رقم|اسم|تاريخ|وقت|قيمة|عدد|نوع|المهندس|جوال|هاتف|المشرف|contract|project|owner|phone|date|amount|floors?)\s*(?:المشروع|العقد|المالك|البداية|التسليم|الإشراف|المشرف|الأدوار|الجوال|الإنشائي|no|number|date|value|name|type)?\s*[:：#-])/i)[0];
+     if(pattern){const h=v.match(pattern);if(h)return bsCleanOcrValue(h[0])}
+     if(v.length>1)return v;
+     if(lines[i+1]&&!/(?:رقم|اسم|تاريخ|وقت|قيمة|عدد|نوع|المهندس|جوال|contract|project|owner)/i.test(lines[i+1]))return bsCleanOcrValue(lines[i+1]);
+    }
    }
   }
   return '';
  };
- const number=pick(['رقم\\s*العقد','رقم\\s*الاتفاقية','contract\\s*(?:no|number)','agreement\\s*(?:no|number)'],/[A-Z]{1,8}[-/ ]?\d{2,}(?:[-/]\d+)?/i)||((all.match(/BS[- ]?\d{4}[- ]?\d{3,}/i)||[])[0]||'');
- const date=pick(['تاريخ\\s*العقد','تاريخ\\s*الاتفاقية','contract\\s*date'],/(?:\d{1,4}\s*[\/.-]\s*){1,2}\d{1,4}/)||((all.match(/\b\d{4}\s*[\/.-]\s*\d{1,2}\s*[\/.-]\s*\d{1,2}\b/)||[])[0]||'');
- const time=pick(['وقت\\s*العقد','الوقت','time'],/\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|مساءً|مساء|AM|PM)?(?:\s*\(\s*\d{1,2}:\d{2}\s*\))?/i)||((all.match(/\b\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|مساءً|مساء|AM|PM)?/i)||[])[0]||'');
- const owner=pick(['اسم\\s*المالك','المالك','صاحب\\s*المشروع','owner\\s*name'],null);
+ const datePattern=/(?:\d{4}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{1,2}|\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{2,4})/;
+ const phonePattern=/(?:\+?966\s?5\d{8}|05\d{8}|5\d{8}|\+?\d[\d\s()-]{7,16}\d)/;
+ const number=pick(['رقم\\s*العقد','رقم\\s*الاتفاقية','contract\\s*(?:no|number)','agreement\\s*(?:no|number)'],/[A-Z]{1,8}[-/ ]?\d{2,}(?:[-/]\d+)?|\d{3,}(?:[-/]\d+)?/i)||((all.match(/BS[- ]?\d{4}[- ]?\d{3,}/i)||[])[0]||'');
+ const contractDate=pick(['تاريخ\\s*العقد','تاريخ\\s*الاتفاقية','contract\\s*date'],datePattern)||((all.match(/\b\d{4}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{1,2}\b/)||[])[0]||'');
+ const contractTime=pick(['وقت\\s*العقد','الوقت','time'],/\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|مساءً|مساء|AM|PM)?/i)||((all.match(/\b\d{1,2}:\d{2}\s*(?:صباحاً|صباحا|مساءً|مساء|AM|PM)?/i)||[])[0]||'');
+ const projectName=pick(['اسم\\s*المشروع','project\\s*name'],null);
+ const ownerName=pick(['اسم\\s*المالك','المالك','صاحب\\s*المشروع','owner\\s*name'],null);
+ const phone=pick(['رقم\\s*جوال\\s*المالك','جوال\\s*المالك','رقم\\s*الجوال','رقم\\s*الهاتف','هاتف\\s*المالك','mobile\\s*(?:no|number)','owner\\s*phone'],phonePattern);
  const projectType=pick(['نوع\\s*المشروع','project\\s*type'],null);
- const amount=pick(['قيمة\\s*العقد','إجمالي\\s*العقد','المبلغ\\s*الإجمالي','total\\s*amount','contract\\s*value'],/[\d,٬٫. ]{3,}(?:ريال|SAR)?/i);
- const partyA=pick(['الطرف\\s*الأول','صاحب\\s*العمل','المالك','first\\s*party','employer'],null);
+ const amount=pick(['قيمة\\s*العقد','إجمالي\\s*العقد','المبلغ\\s*الإجمالي','total\\s*amount','contract\\s*value'],/[\d,٬٫. ]{2,}(?:ريال|SAR)?/i);
+ const floors=pick(['عدد\\s*الأدوار','عدد\\s*الطوابق','عدد\\s*الأدوار\\s*والطوابق','floors?'],/\d{1,2}/);
+ const engineer=pick(['المهندس\\s*المشرف','اسم\\s*المهندس\\s*المشرف','المهندس','supervising\\s*engineer','site\\s*engineer'],null);
+ const startDate=pick(['تاريخ\\s*البداية','تاريخ\\s*بدء\\s*المشروع','تاريخ\\s*بدء\\s*الأعمال','start\\s*date'],datePattern);
+ const endDate=pick(['تاريخ\\s*التسليم','تاريخ\\s*الانتهاء','موعد\\s*التسليم','delivery\\s*date','end\\s*date'],datePattern);
+ const partyA=pick(['الطرف\\s*الأول','صاحب\\s*العمل','first\\s*party','employer'],null);
  const partyB=pick(['الطرف\\s*الثاني','المقاول','second\\s*party','contractor'],null);
- return {contractNumber:number,contractDate:date,contractTime:time,ownerName:owner||partyA,projectType,amount:bsCleanOcrValue(amount),partyA,partyB,ocrText:text.slice(0,30000)};
+ return {contractNumber:number,contractDate,contractTime,projectName,ownerName:ownerName||partyA,phone,projectType,amount:bsCleanOcrValue(amount),floors,engineer,startDate,endDate,partyA,partyB,ocrText:text.slice(0,30000)};
 }
 async function bsRunContractOCR(file){
  const status=$('contractOcrStatus');if(status)status.textContent='جارٍ تحميل قارئ العربية والإنجليزية...';
@@ -146,24 +160,39 @@ async function bsRunContractOCR(file){
  }finally{await worker.terminate()}
 }
 let bsPendingContractFile=null,bsPendingContractOcr=null,bsPendingContractPromise=null;
+function bsOcrDateForInput(value){
+ const m=String(value||'').match(/(\d{1,4})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,4})/);
+ if(!m)return '';
+ let a=+m[1],b=+m[2],c=+m[3],y,mo,d;
+ if(a>31){y=a;mo=b;d=c}else if(c>31){y=c;mo=b;d=a}else{return ''}
+ if(mo>12){const t=mo;mo=d;d=t}
+ if(y<1900||y>2200||mo<1||mo>12||d<1||d>31)return '';
+ return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
 function bsApplyOcrToExistingFields(data){
- if(!data)return;
- // رقم العقد يذهب إلى حقل رقم المشروع الموجود مسبقًا.
- if(data.contractNumber&&$('pNumber'))$('pNumber').value=data.contractNumber;
- // تاريخ العقد يذهب إلى حقل تاريخ البداية الموجود مسبقًا، إذا أمكن تحويله إلى تاريخ صالح.
- if(data.contractDate&&$('pStart')){
-  const m=data.contractDate.match(/(\d{1,4})\s*[\/.-]\s*(\d{1,2})\s*[\/.-]\s*(\d{1,4})/);
-  if(m){let a=+m[1],b=+m[2],c=+m[3],y,mo,d;if(a>31){y=a;mo=b;d=c}else if(c>31){y=c;mo=b;d=a}else{y=c<100?2000+c:c;mo=b;d=a}if(mo>12){const t=mo;mo=d;d=t}if(y>1900&&mo>=1&&mo<=12&&d>=1&&d<=31)$('pStart').value=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
- }
- if(data.ownerName&&$('pClient'))$('pClient').value=data.ownerName;
+ const filled=[];if(!data)return filled;
+ const put=(id,value,label)=>{const el=$(id),v=bsCleanOcrValue(value);if(el&&v){el.value=v;filled.push(label)}};
+ // رقم العقد يُستخدم في خانة رقم المشروع الموجودة مسبقًا فقط إذا كانت فارغة.
+ if(data.contractNumber&&!$('pNumber').value.trim())put('pNumber',data.contractNumber,'رقم المشروع');
+ put('pName',data.projectName,'اسم المشروع');
+ put('pClient',data.ownerName,'اسم المالك');
+ if(data.phone){const phone=bsNormalizeDigits(data.phone).replace(/[^\d+]/g,'');put('pPhone',phone,'رقم جوال المالك')}
  if(data.projectType&&$('pType')){
   const sel=$('pType'),v=data.projectType.toLowerCase();
-  const match=Array.from(sel.options).find(o=>o.text.trim()===data.projectType||o.value===data.projectType)||Array.from(sel.options).find(o=>((v.includes('تجاري')||v.includes('إداري'))&&o.text.includes('تجاري'))||(v.includes('فيلا')&&o.text.includes('فيلا'))||(v.includes('سكن')&&o.text.includes('سكن'))||(v.includes('مستودع')&&o.text.includes('مستودع')));
-  if(match)sel.value=match.value||match.text;
+  const match=Array.from(sel.options).find(o=>o.text.trim()===data.projectType||o.value===data.projectType)||Array.from(sel.options).find(o=>((v.includes('تجاري')||v.includes('إداري'))&&o.text.includes('تجاري'))||(v.includes('فيلا')&&o.text.includes('فيلا'))||(v.includes('سكن')&&o.text.includes('سكن'))||(v.includes('مستودع')&&o.text.includes('مستودع'))||(v.includes('عمارة')&&o.text.includes('عمارة')));
+  if(match){sel.value=match.value||match.text;filled.push('نوع المشروع')}
  }
- if(data.amount&&$('pValue')&&!Number($('pValue').value)){const n=Number(String(data.amount).replace(/[^\d.]/g,''));if(Number.isFinite(n)&&n>0)$('pValue').value=n}
+ if(data.amount&&$('pValue')&&!$('pValue').value){const n=Number(bsNormalizeDigits(data.amount).replace(/[^\d.]/g,''));if(Number.isFinite(n)&&n>0){$('pValue').value=n;filled.push('قيمة العقد')}}
+ if(data.floors&&$('pFloors')){const n=Number(bsNormalizeDigits(data.floors).match(/\d{1,2}/)?.[0]);if(n>=1&&n<=30){$('pFloors').value=n;filled.push('عدد الأدوار')}}
+ put('pEngineer',data.engineer,'المهندس المشرف');
+ const start=bsOcrDateForInput(data.startDate||data.contractDate);
+ if(start&&$('pStart')){$('pStart').value=start;filled.push('تاريخ البداية')}
+ const end=bsOcrDateForInput(data.endDate);
+ if(end&&$('pEnd')){$('pEnd').value=end;filled.push('تاريخ التسليم')}
+ return filled;
 }
-$('pContractImage')?.addEventListener('change',()=>{const file=$('pContractImage').files?.[0];bsPendingContractFile=file||null;bsPendingContractOcr=null;bsPendingContractPromise=null;const preview=$('contractOcrPreview');if(preview){preview.classList.add('hidden');preview.textContent=''}if(!file)return;if(!file.type.startsWith('image/')||file.size>12*1024*1024){toast('اختر صورة عقد لا تتجاوز 12 ميجابايت.');return}bsPendingContractPromise=bsRunContractOCR(file).then(data=>{bsPendingContractOcr=data;bsApplyOcrToExistingFields(data);const fields=[['رقم العقد',data.contractNumber],['تاريخ العقد',data.contractDate],['وقت العقد',data.contractTime],['اسم المالك',data.ownerName],['نوع المشروع',data.projectType],['قيمة العقد',data.amount]].filter(x=>x[1]);if(preview){preview.classList.remove('hidden');preview.innerHTML=fields.length?'<b>تمت القراءة وتعبئة الحقول الموجودة:</b><br>'+fields.map(x=>esc(x[0])+': '+esc(x[1])).join('<br>'):'لم يستخرج النظام الحقول المطلوبة من الصورة. يمكنك تعبئة الحقول الموجودة يدويًا.'}const st=$('contractOcrStatus');if(st)st.textContent=fields.length?'اكتملت القراءة، وتم نقل البيانات إلى الحقول الموجودة في النموذج.':'تم تشغيل القارئ دون استخراج بيانات واضحة؛ جرّب صورة أوضح.';return data}).catch(err=>{console.error('Contract OCR failed:',err);const st=$('contractOcrStatus');if(st)st.textContent='فشل قارئ العقد: '+(err?.message||String(err));if(preview){preview.classList.remove('hidden');preview.textContent='تعذر استخراج النص. يمكنك متابعة الحفظ، وسيتم حفظ الصورة مع تسجيل وقت رفعها.'}return null});});
+$('pContractImage')?.addEventListener('change',()=>{const file=$('pContractImage').files?.[0];bsPendingContractFile=file||null;bsPendingContractOcr=null;bsPendingContractPromise=null;const preview=$('contractOcrPreview');if(preview){preview.classList.add('hidden');preview.textContent=''}if(!file)return;if(!file.type.startsWith('image/')||file.size>12*1024*1024){toast('اختر صورة عقد لا تتجاوز 12 ميجابايت.');return}const st=$('contractOcrStatus');if(st)st.textContent='تم اختيار الصورة، جارٍ قراءة العقد وتعبئة الحقول الموجودة...';bsPendingContractPromise=bsRunContractOCR(file).then(data=>{bsPendingContractOcr=data;const filled=bsApplyOcrToExistingFields(data);const details=[['رقم العقد',data.contractNumber],['تاريخ العقد',data.contractDate],['وقت العقد',data.contractTime]].filter(x=>x[1]);if(preview){preview.classList.remove('hidden');preview.innerHTML=filled.length?'<b>تمت تعبئة الحقول الموجودة:</b><br>'+filled.map(esc).join('، ')+(details.length?'<hr><b>بيانات العقد المحفوظة:</b><br>'+details.map(x=>esc(x[0])+': '+esc(x[1])).join('<br>'):''):'لم يستخرج النظام بيانات كافية لتعبئة الحقول. يمكنك إدخالها يدويًا؛ ستُحفظ صورة العقد وبيانات القراءة.'}if(st)st.textContent=filled.length?'اكتملت القراءة، وتمت تعبئة '+filled.length+' من الحقول الموجودة.':'اكتملت محاولة القراءة، لكن لم تُستخرج بيانات تطابق الحقول الموجودة.';return data}).catch(err=>{console.error('Contract OCR failed:',err);if(st)st.textContent='فشل قارئ العقد: '+(err?.message||String(err));if(preview){preview.classList.remove('hidden');preview.textContent='تعذر استخراج النص. يمكنك متابعة الحفظ، وسيتم حفظ صورة العقد مع تسجيل بيانات محاولة القراءة.'}return null});});
+
 function renderReports(p){let purchases=(p.purchases||[]).reduce((s,x)=>s+x.qty*x.price,0),tasks=p.tasks||[];return `<div class="card"><h3>تقرير ملخص المشروع</h3><div class="data-grid" style="margin-top:12px"><div class="data-cell"><small>نسبة الإنجاز</small><b>${calcProgress(p)}%</b></div><div class="data-cell"><small>قيمة العقد</small><b>${money(p.value)}</b></div><div class="data-cell"><small>مشتريات المواد</small><b>${money(purchases)}</b></div><div class="data-cell"><small>المهام المكتملة</small><b>${tasks.filter(t=>t.done).length} / ${tasks.length}</b></div></div><button class="btn outline full" style="margin-top:14px" onclick="window.print()">طباعة التقرير</button></div>`}
 function renderHandover(p){let checks=['اكتمال مراحل البناء','إكمال المهام المطلوبة','معالجة الملاحظات والعيوب','إرفاق صور المشروع النهائية','تسجيل إجمالي المشتريات والفواتير','تجهيز محضر التسليم'];return `<div class="card"><h3>قائمة مراجعة تسليم المشروع</h3><p class="muted" style="margin:7px 0 12px">لا يمكن اعتماد التسليم إلا بعد إكمال جميع البنود وتأكيد المالك.</p>${checks.map((c,i)=>`<label style="display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px"><input type="checkbox" id="hand${i}" ${p.handoverChecks?.[i]?'checked':''} onchange="saveHandoverCheck(${i},this.checked)"> ${c}</label>`).join('')}<div class="field" style="margin-top:14px"><label>ملاحظات التسليم</label><textarea id="handoverNotes">${esc(p.handoverNotes||'')}</textarea></div><button class="btn primary full" onclick="completeHandover()" ${p.status==='done'?'disabled':''}>تأكيد تسليم المشروع وأرشفته</button>${p.status==='done'?'<div class="notice">تم تسليم هذا المشروع وأرشفته.</div>':''}</div>`}
 window.saveHandoverCheck=async(i,v)=>{currentProject.handoverChecks=currentProject.handoverChecks||[];currentProject.handoverChecks[i]=v;await saveProject()};window.completeHandover=async()=>{let checks=[0,1,2,3,4,5];if(!checks.every(i=>$('hand'+i)?.checked)){toast('أكمل جميع بنود قائمة التسليم أولًا.');return}if(!confirm('هل تؤكد تسليم المشروع وأرشفته؟'))return;currentProject.handoverNotes=$('handoverNotes').value;currentProject.status='done';currentProject.handoverDate=new Date().toISOString().slice(0,10);await saveProject();renderProjectDetail();projectTab('handover');toast('تم تسليم المشروع وأرشفته')};
