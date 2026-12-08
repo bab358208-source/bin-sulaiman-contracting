@@ -116,13 +116,13 @@ calcProgress=function(p){const a=bsConstructionValues(p);return a.length?Math.ro
 function bsRow(section,fi,si,label,value,locked){
  return `<div class="floor-row"><span>${esc(label)}${locked?' · 🔒':''}</span><select data-section="${section}" data-floor="${fi}" data-step="${si}" ${locked?'disabled':''} onchange="setConstructionProgress(this.dataset.section,Number(this.dataset.floor),Number(this.dataset.step),this.value)">${[0,25,50,75,100].map(n=>`<option value="${n}" ${Number(value)===n?'selected':''}>${n===0?'لم يبدأ · 0%':n===100?'مكتمل · 100%':n+'%'}</option>`).join('')}</select></div>`;
 }
-renderPhases=function(p){
+function renderPhases(p){
  const c=bsEnsureConstruction(p),avg=a=>a.length?Math.round(a.reduce((s,x)=>s+Number(x.progress||0),0)/a.length):0;
  const shared=`<div class="phase"><div class="split"><h3>1. الأعمال التأسيسية المشتركة</h3><b>${avg(c.shared)}%</b></div><p class="muted">تُسجل مرة واحدة للمشروع بالكامل.</p>${c.shared.map((x,i)=>bsRow('shared',0,i,x.name,x.progress,i>0&&Number(c.shared[i-1].progress)!==100)).join('')}</div>`;
  const structure=`<div class="phase"><div class="split"><h3>2. الهيكل الإنشائي</h3><b>${avg(c.structure.flatMap(f=>f.steps))}%</b></div><p class="muted">لكل دور: صبة الأعمدة ثم أعمال البناء ثم صبة السقف.</p>${c.structure.map((f,fi)=>`<div class="inline-form"><b>${esc(f.name)}</b>${f.steps.map((x,si)=>bsRow('structure',fi,si,x.name,x.progress,si>0&&Number(f.steps[si-1].progress)!==100)).join('')}</div>`).join('')}</div>`;
  const floors=(key,title,num)=>{const a=c[key];return `<div class="phase"><div class="split"><h3>${num}. ${title}</h3><b>${avg(a)}%</b></div><p class="muted">يجب إكمال الدور السابق بنسبة 100% قبل التالي.</p>${a.map((f,i)=>bsRow(key,i,0,f.name,f.progress,i>0&&Number(a[i-1].progress)!==100)).join('')}</div>`};
  return `<div class="notice">لا يمكن بدء خطوة أو دور قبل اكتمال السابق 100%. ويُفرض الترتيب عند الحفظ أيضًا.</div>${shared}${structure}${floors('plaster','أعمال اللياسة',3)}${floors('electrical','تمديدات الكهرباء',4)}${floors('plumbing','تمديدات السباكة',5)}`;
-};
+}
 window.setConstructionProgress=async(section,fi,si,raw)=>{
  const c=bsEnsureConstruction(currentProject),v=Number(raw);let item,prev,later=[];
  if(section==='shared'){item=c.shared[si];prev=si?c.shared[si-1]:null;later=c.shared.slice(si+1)}
@@ -150,7 +150,7 @@ async function bsPutReceipt(id,file){const dbx=await bsDB();return new Promise((
 async function bsGetReceipt(id){const dbx=await bsDB();return new Promise((res,rej)=>{const tx=dbx.transaction(BS_STORE,'readonly'),r=tx.objectStore(BS_STORE).get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
 async function bsDeleteReceipt(id){if(!id)return;const dbx=await bsDB();return new Promise((res,rej)=>{const tx=dbx.transaction(BS_STORE,'readwrite');tx.objectStore(BS_STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 function bsId(){return 'receipt-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
-renderMaterials=function(p){
+function renderMaterials(p){
  const list=p.purchases||[],total=list.reduce((s,x)=>s+Number(x.qty||0)*Number(x.price||0),0);
  return `<div class="card" style="margin-bottom:12px"><div class="muted">إجمالي مشتريات المشروع</div><h2 class="money">${money(total)}</h2></div>
  <div class="inline-form"><h3>تسجيل فاتورة شراء</h3><div class="field"><label>اسم المادة *</label><input id="buyName" placeholder="حديد، إسمنت، رمل..."></div>
@@ -162,7 +162,7 @@ renderMaterials=function(p){
  ${list.length?list.map((x,i)=>`<div class="purchase"><div class="split"><b>${esc(x.name)}</b><b>${money(Number(x.qty)*Number(x.price))}</b></div><div class="muted">${esc(x.qty)} ${esc(x.unit||'')} × ${money(x.price)} · فاتورة ${esc(x.invoice||'—')} · ${esc(x.date||'')}</div>
  ${x.receiptImageId?`<div class="row" style="margin-top:9px"><button class="btn outline small" onclick="viewReceipt('${esc(x.receiptImageId)}')">عرض وتكبير الصورة</button><button class="btn soft small" onclick="replaceReceipt(${i})">استبدال الصورة</button></div>`:'<div class="notice">فاتورة قديمة بلا صورة مرفقة.</div>'}
  <button class="btn outline small" style="margin-top:8px" onclick="editPurchase(${i})">تعديل بيانات الشراء</button></div>`).join(''):'<div class="empty">لم تسجل مشتريات لهذا المشروع بعد.</div>'}`;
-};
+}
 window.addPurchase=async()=>{
  const name=$('buyName').value.trim(),qty=Number($('buyQty').value),price=Number($('buyPrice').value),file=$('buyReceipt').files?.[0];
  if(!name||!(qty>0)||!(price>=0))return toast('أدخل اسم المادة والكمية والسعر بشكل صحيح.');
