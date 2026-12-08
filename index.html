@@ -44,11 +44,13 @@
 @keyframes saeedCar{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
 body:has(#homeScreen.active){background:#080a0e;color:#f7f0df}
 body:has(#homeScreen.active) .topbar{display:none}
+body:has(#homeScreen.active) .bottom-nav{display:none!important}
 body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px}
 #homeScreen{margin:0 auto;max-width:760px;padding:0 0 24px;color:#f7f0df}
 #homeScreen .saeed-head{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}
 #homeScreen .saeed-welcome{display:flex;align-items:center;gap:10px;border:1px solid #785a2b;border-radius:28px;padding:9px 15px;background:linear-gradient(120deg,#111216,#211a10);box-shadow:0 0 22px #c18b3020}
-#homeScreen .saeed-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe6a1,#a66c1b);color:#17120a;font-size:21px}
+#homeScreen .saeed-refresh{width:42px;height:42px;flex:0 0 42px;border:1px solid #b58a43;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#292117,#111216);color:#f1c66d;font-size:27px;line-height:1;box-shadow:0 0 16px #d59b3830}
+#homeScreen .saeed-refresh:active{transform:rotate(35deg) scale(.96)}
 #homeScreen .saeed-welcome small{display:block;color:#d7c9ae;font-size:12px}
 #homeScreen .saeed-welcome b{color:#f1c66d;font-size:15px}
 #homeScreen .saeed-bell{width:48px;height:48px;border-radius:50%;border:1px solid #9b7438;background:#111216;color:#efc56e;font-size:23px;box-shadow:0 0 18px #d59b3825}
@@ -155,7 +157,7 @@ body:has(#projectsScreen.active) .wrap{max-width:820px;padding:0 14px 105px}
   <div id="demoNotice" class="notice hidden" style="border:1px solid #c6a45c;background:#fff8e8;color:#725a29;font-weight:800">وضع تجريبي محلي: البيانات محفوظة على هذا الجهاز فقط، ولا تُرسل إلى Firebase.</div>
   <section id="homeScreen" class="screen active">
  <div class="saeed-head">
-  <div class="saeed-welcome"><div class="saeed-avatar">♟</div><div><small>مرحباً بك</small><b id="saeedOwnerName">في مؤسسة بن سليمان</b></div></div>
+  <div class="saeed-welcome"><button class="saeed-refresh" type="button" onclick="refreshCurrentPage()" aria-label="تحديث" title="تحديث">↻</button><div><small>مرحباً بك</small><b id="saeedOwnerName">في مؤسسة بن سليمان</b></div></div>
   <button class="saeed-bell" type="button" aria-label="الإشعارات">♟</button>
  </div>
  <div class="saeed-hero">
