@@ -383,6 +383,109 @@ body[data-app-theme="light"] #homeScreen .saeed-nav button{color:#6f5a36!importa
 body[data-app-theme="light"] #homeScreen .saeed-nav button span,body[data-app-theme="light"] #homeScreen .saeed-nav button.active{color:#9b702e!important}
 body[data-app-theme="light"] #homeScreen .section-head h2{color:#30291d!important}
 
+
+
+/* إصلاحات اكتمال الوضع الفاتح — المشاريع وملف المشروع والعمال */
+body[data-app-theme="light"]:has(#projectsScreen.active),
+body[data-app-theme="light"]:has(#workersScreen.active),
+body[data-app-theme="light"]:has(#projectDetailScreen.active){
+  background:#f7f6f1!important;color:#292720!important;
+}
+
+/* صفحة المشاريع: خلفية عاجية ونصوص داكنة واضحة بدل الذهبي الفاتح */
+body[data-app-theme="light"] #projectsScreen{color:#292720!important}
+body[data-app-theme="light"] #projectsScreen .projects-cinema{
+  background:radial-gradient(ellipse at 50% 72%,#fff 0,#f4ead6 55%,#e9ddc5 100%)!important;
+  border-color:#d0b477!important;box-shadow:0 10px 26px #8a6b3218!important;
+}
+body[data-app-theme="light"] #projectsScreen .projects-cinema:before{
+  background:radial-gradient(circle at 13% 20%,#b78a3c 0 1px,transparent 2px),radial-gradient(circle at 82% 16%,#b78a3c 0 1px,transparent 2px),radial-gradient(circle at 70% 37%,#b78a3c 0 1px,transparent 2px),linear-gradient(180deg,#fff9ebaa,transparent 72%)!important;
+}
+body[data-app-theme="light"] #projectsScreen .projects-cinema:after{background:linear-gradient(180deg,transparent,#e8dcc5 85%)!important}
+body[data-app-theme="light"] #projectsScreen .projects-topline .back{background:#fffaf0!important;color:#72521f!important;border-color:#c6a45c!important}
+body[data-app-theme="light"] #projectsScreen .projects-titleplate{background:linear-gradient(100deg,#fffdf7,#f1e4c9,#fffdf7)!important;color:#76551e!important;border-color:#c6a45c!important;text-shadow:0 1px #fff,0 2px 7px #c6a45c33!important;box-shadow:0 0 12px #d5b16a44!important}
+body[data-app-theme="light"] #projectsScreen .projects-tagline{color:#66502b!important;text-shadow:none!important}
+body[data-app-theme="light"] #projectsScreen .projects-groundglow{background:#d2ad62!important;opacity:.35!important}
+body[data-app-theme="light"] #projectsScreen .section-head,
+body[data-app-theme="light"] #projectsScreen .section-head h2{color:#30291d!important}
+body[data-app-theme="light"] #projectsScreen .section-head .muted,
+body[data-app-theme="light"] #projectsScreen .muted{color:#74664e!important}
+body[data-app-theme="light"] #projectsScreen .stat{background:linear-gradient(145deg,#fff,#f1e7d3)!important;border:1px solid #d5bb83!important;color:#30291d!important;box-shadow:0 5px 14px #8a6b3215!important}
+body[data-app-theme="light"] #projectsScreen .stat strong{color:#76551e!important}
+body[data-app-theme="light"] #projectsScreen .stat span{color:#66583f!important}
+body[data-app-theme="light"] #projectsScreen .search{background:#fff!important;color:#292720!important;border-color:#d7c49d!important}
+body[data-app-theme="light"] #projectsScreen .search::placeholder{color:#857a67!important;opacity:1}
+body[data-app-theme="light"] #projectsScreen .filter{background:#fff!important;color:#66583f!important;border-color:#d7c49d!important}
+body[data-app-theme="light"] #projectsScreen .filter.active{background:linear-gradient(110deg,#f2dfb5,#fff2d4)!important;color:#503b18!important;border-color:#bd9146!important}
+body[data-app-theme="light"] #projectsScreen .project-card,
+body[data-app-theme="light"] #projectsScreen #createProjectBox{background:linear-gradient(145deg,#fff,#f5efe2)!important;border:1px solid #d4bd8d!important;color:#292720!important;box-shadow:0 6px 18px #8a6b3218!important}
+body[data-app-theme="light"] #projectsScreen .project-card h3,
+body[data-app-theme="light"] #projectsScreen #createProjectBox h2,
+body[data-app-theme="light"] #projectsScreen #createProjectBox h3{color:#493719!important}
+body[data-app-theme="light"] #projectsScreen .project-card .number{color:#805d24!important}
+body[data-app-theme="light"] #projectsScreen .project-card .progress{background:#e8e1d4!important}
+body[data-app-theme="light"] #projectsScreen .project-card .btn.outline{background:#fffaf0!important;color:#72521f!important;border-color:#c6a45c!important}
+body[data-app-theme="light"] #projectsScreen .project-card .badge{background:#f1e6cf!important;color:#654b20!important}
+body[data-app-theme="light"] #projectsScreen .empty{background:#fff!important;color:#66583f!important;border-color:#d7c49d!important}
+body[data-app-theme="light"] #projectsScreen #createProjectBox .field label{color:#493719!important}
+body[data-app-theme="light"] #projectsScreen #createProjectBox input,
+body[data-app-theme="light"] #projectsScreen #createProjectBox select,
+body[data-app-theme="light"] #projectsScreen #createProjectBox textarea{background:#fff!important;color:#292720!important;border-color:#d9c9a8!important}
+body[data-app-theme="light"] #projectsScreen #createProjectBox .inline-form{background:#f8f3e9!important;border-color:#d9c9a8!important;color:#292720!important}
+
+/* صفحة العمال: إصلاح بطاقات العمال المتبقية بالأسود في الوضع الفاتح */
+body[data-app-theme="light"] #workersScreen{color:#292720!important}
+body[data-app-theme="light"] #workersScreen .workers-cinema{background:radial-gradient(ellipse at 50% 75%,#fff 0,#f3e8d2 58%,#e8dcc4 100%)!important;border-color:#d0b477!important}
+body[data-app-theme="light"] #workersScreen .workers-titleplate{background:linear-gradient(100deg,#fffdf7,#f1e4c9,#fffdf7)!important;color:#76551e!important;border-color:#c6a45c!important;text-shadow:0 1px #fff!important;box-shadow:0 0 12px #d5b16a44!important}
+body[data-app-theme="light"] #workersScreen .workers-subtitle{color:#66502b!important;text-shadow:none!important}
+body[data-app-theme="light"] #workersScreen .section-head,
+body[data-app-theme="light"] #workersScreen .section-head h2{color:#30291d!important}
+body[data-app-theme="light"] #workersScreen .muted{color:#74664e!important}
+body[data-app-theme="light"] #workersScreen .worker-row,
+body[data-app-theme="light"] #workersScreen .worker-row:has(b){background:linear-gradient(145deg,#fff,#f5efe2)!important;border:1px solid #d4bd8d!important;color:#30291d!important;box-shadow:0 5px 16px #8a6b3218!important}
+body[data-app-theme="light"] #workersScreen .worker-row b{color:#493719!important}
+body[data-app-theme="light"] #workersScreen .worker-row .muted{color:#74664e!important}
+body[data-app-theme="light"] #workersScreen .badge{background:#f1e6cf!important;color:#654b20!important;border:1px solid #d8bd83!important}
+body[data-app-theme="light"] #workersScreen .badge.green{background:#e7f3e9!important;color:#28623b!important;border-color:#b9d8c0!important}
+body[data-app-theme="light"] #workersScreen .empty{background:#fff!important;color:#66583f!important;border-color:#d7c49d!important}
+body[data-app-theme="light"] #workersScreen .inline-form{color:#292720!important}
+body[data-app-theme="light"] #workersScreen .inline-form .field label{color:#493719!important}
+
+/* ملف المشروع: إبقاء شريط معلومات المشروع داكنًا مع ضمان وضوح كل النصوص داخل البطاقات الفاتحة */
+body[data-app-theme="light"] #projectDetailScreen{color:#292720!important}
+body[data-app-theme="light"] #projectDetailScreen .project-head{background:linear-gradient(135deg,#282722,#151515)!important;color:#fff!important;border:1px solid #b58b45!important}
+body[data-app-theme="light"] #projectDetailScreen .project-head h1,
+body[data-app-theme="light"] #projectDetailScreen .project-head h2,
+body[data-app-theme="light"] #projectDetailScreen .project-head h3,
+body[data-app-theme="light"] #projectDetailScreen .project-head b,
+body[data-app-theme="light"] #projectDetailScreen .project-head strong{color:#f2d18a!important}
+body[data-app-theme="light"] #projectDetailScreen .project-head p,
+body[data-app-theme="light"] #projectDetailScreen .project-head span{color:#f0e4cd!important}
+body[data-app-theme="light"] #projectDetailScreen .card,
+body[data-app-theme="light"] #projectDetailScreen .phase,
+body[data-app-theme="light"] #projectDetailScreen .task,
+body[data-app-theme="light"] #projectDetailScreen .purchase,
+body[data-app-theme="light"] #projectDetailScreen .worker-row,
+body[data-app-theme="light"] #projectDetailScreen .inline-form{background:linear-gradient(145deg,#fff,#faf7f0)!important;color:#292720!important;border-color:#e0d5c1!important}
+body[data-app-theme="light"] #projectDetailScreen .card :is(h1,h2,h3,h4,b,strong,label),
+body[data-app-theme="light"] #projectDetailScreen .phase :is(h1,h2,h3,h4,b,strong,label),
+body[data-app-theme="light"] #projectDetailScreen .task :is(h1,h2,h3,h4,b,strong,label),
+body[data-app-theme="light"] #projectDetailScreen .purchase :is(h1,h2,h3,h4,b,strong,label),
+body[data-app-theme="light"] #projectDetailScreen .worker-row :is(h1,h2,h3,h4,b,strong,label){color:#30291d!important;-webkit-text-fill-color:#30291d!important}
+body[data-app-theme="light"] #projectDetailScreen .card .muted,
+body[data-app-theme="light"] #projectDetailScreen .phase .muted,
+body[data-app-theme="light"] #projectDetailScreen .task .muted,
+body[data-app-theme="light"] #projectDetailScreen .purchase .muted,
+body[data-app-theme="light"] #projectDetailScreen .worker-row .muted{color:#746b5b!important;-webkit-text-fill-color:#746b5b!important}
+body[data-app-theme="light"] #projectDetailScreen .data-cell{background:#f5f1e8!important;color:#30291d!important;border-color:#e3d7c0!important}
+body[data-app-theme="light"] #projectDetailScreen .data-cell small{color:#786f5e!important;-webkit-text-fill-color:#786f5e!important}
+body[data-app-theme="light"] #projectDetailScreen .data-cell b{color:#30291d!important;-webkit-text-fill-color:#30291d!important}
+body[data-app-theme="light"] #projectDetailScreen .tabs .tab{background:#fff!important;color:#66583f!important;border-color:#d9c9a8!important}
+body[data-app-theme="light"] #projectDetailScreen .tabs .tab.active{background:linear-gradient(110deg,#f2dfb5,#fff2d4)!important;color:#503b18!important;border-color:#bd9146!important}
+body[data-app-theme="light"] #projectDetailScreen .section-head,
+body[data-app-theme="light"] #projectDetailScreen .section-head h2{color:#30291d!important}
+body[data-app-theme="light"] #projectDetailScreen .btn.primary{background:linear-gradient(110deg,#f0d9a6,#fff8e8,#d9b66e)!important;color:#332817!important;border-color:#c6a45c!important}
+
 </style>
 </head>
 <body>
