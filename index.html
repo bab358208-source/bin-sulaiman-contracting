@@ -150,7 +150,7 @@ async function bsPutReceipt(id,file){const dbx=await bsDB();return new Promise((
 async function bsGetReceipt(id){const dbx=await bsDB();return new Promise((res,rej)=>{const tx=dbx.transaction(BS_STORE,'readonly'),r=tx.objectStore(BS_STORE).get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
 async function bsDeleteReceipt(id){if(!id)return;const dbx=await bsDB();return new Promise((res,rej)=>{const tx=dbx.transaction(BS_STORE,'readwrite');tx.objectStore(BS_STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 function bsId(){return 'receipt-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
-function renderMaterials(p){
+renderMaterials=function(p){
  const list=p.purchases||[],total=list.reduce((s,x)=>s+Number(x.qty||0)*Number(x.price||0),0);
  return `<div class="card" style="margin-bottom:12px"><div class="muted">إجمالي مشتريات المشروع</div><h2 class="money">${money(total)}</h2></div>
  <div class="inline-form"><h3>تسجيل فاتورة شراء</h3><div class="field"><label>اسم المادة *</label><input id="buyName" placeholder="حديد، إسمنت، رمل..."></div>
@@ -162,7 +162,7 @@ function renderMaterials(p){
  ${list.length?list.map((x,i)=>`<div class="purchase"><div class="split"><b>${esc(x.name)}</b><b>${money(Number(x.qty)*Number(x.price))}</b></div><div class="muted">${esc(x.qty)} ${esc(x.unit||'')} × ${money(x.price)} · فاتورة ${esc(x.invoice||'—')} · ${esc(x.date||'')}</div>
  ${x.receiptImageId?`<div class="row" style="margin-top:9px"><button class="btn outline small" onclick="viewReceipt('${esc(x.receiptImageId)}')">عرض وتكبير الصورة</button><button class="btn soft small" onclick="replaceReceipt(${i})">استبدال الصورة</button></div>`:'<div class="notice">فاتورة قديمة بلا صورة مرفقة.</div>'}
  <button class="btn outline small" style="margin-top:8px" onclick="editPurchase(${i})">تعديل بيانات الشراء</button></div>`).join(''):'<div class="empty">لم تسجل مشتريات لهذا المشروع بعد.</div>'}`;
-}
+};
 window.addPurchase=async()=>{
  const name=$('buyName').value.trim(),qty=Number($('buyQty').value),price=Number($('buyPrice').value),file=$('buyReceipt').files?.[0];
  if(!name||!(qty>0)||!(price>=0))return toast('أدخل اسم المادة والكمية والسعر بشكل صحيح.');
