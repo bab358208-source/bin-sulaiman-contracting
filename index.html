@@ -243,6 +243,48 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
 @media(prefers-reduced-motion:reduce){#settingsScreen *{scroll-behavior:auto}}
 </style>
 
+<style>
+/* BEN SULEIMAN — project file cinematic black & gold identity */
+#projectDetailScreen{background:radial-gradient(ellipse at 50% 0%,#34302a 0%,#111214 38%,#070809 100%);color:#f7f0e3;min-height:100vh;padding:14px 12px 110px;}
+#projectDetailScreen>.back{display:block;margin:0 0 14px auto;background:transparent!important;color:#e8c477!important;border:1px solid #8c6a32!important;border-radius:999px;padding:9px 15px;font-weight:800;}
+#projectDetail{max-width:760px;margin:0 auto;}
+#projectDetail .project-head{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,rgba(8,9,10,.28),rgba(8,9,10,.96) 70%),linear-gradient(0deg,#0b0c0d,#29231a);border:1px solid #b58b48;border-radius:24px;padding:22px 19px 20px;margin:0 0 15px;box-shadow:0 0 0 1px #f4d28a22 inset,0 10px 32px #0008;}
+#projectDetail .project-head:before{content:"";position:absolute;z-index:-1;inset:0 35% 0 0;background:linear-gradient(180deg,#e5a64a22,#090a0b 88%),repeating-linear-gradient(90deg,transparent 0 25px,#c99d5422 26px 28px),linear-gradient(135deg,#776044,#1b1b1a 60%);clip-path:polygon(0 0,100% 0,85% 100%,0 100%);}
+#projectDetail .project-head:after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#f3d28c,#986b2b,transparent);box-shadow:0 0 18px #e8b95b;}
+#projectDetail .project-head h2{font-size:23px;line-height:1.45;margin:9px 0;color:#fff;font-weight:900;}
+#projectDetail .project-head p{font-size:13px;color:#d8c9a8;}
+#projectDetail .project-head .gold{color:#f0c66e!important;font-weight:900;}
+#projectDetail .project-head .badge{background:linear-gradient(135deg,#f5d88f,#9c7134);color:#17120a;border:0;border-radius:999px;padding:6px 12px;font-weight:900;}
+#projectDetail .project-head .progress{height:10px;background:#514b40;border:1px solid #8c754e;border-radius:99px;overflow:hidden;margin-top:13px;}
+#projectDetail .project-head .progress i{background:linear-gradient(90deg,#a8782e,#ffe39b);border-radius:99px;box-shadow:0 0 12px #f5cf78;}
+#projectDetail>.card,#projectDetail .panel>.card,#projectDetail .panel .inline-form{background:linear-gradient(145deg,#202020,#0d0e0f 75%);color:#f4eddf;border:1px solid #9a743b;border-radius:20px;padding:17px;margin:0 0 14px;box-shadow:0 0 0 1px #e8c47720 inset,0 8px 24px #0007;}
+#projectDetail .section-head{align-items:center;}
+#projectDetail .section-head h3,#projectDetail .card h3,#projectDetail .panel h3{color:#f0d18e;font-size:17px;font-weight:900;}
+#projectDetail .muted,#projectDetail .phase-summary{color:#c3b99f!important;}
+#projectDetail .data-grid{gap:9px;}
+#projectDetail .data-cell{background:linear-gradient(135deg,#30291e,#151515);border:1px solid #806033;border-radius:14px;padding:13px;color:#fff;box-shadow:inset 0 1px #ffffff0c;}
+#projectDetail .data-cell small{color:#c9b68f;font-size:11px;}
+#projectDetail .data-cell b{color:#fff;font-size:14px;}
+#projectDetail .project-location-box{border-color:#72572f;}
+#projectDetail .project-location-box h3{color:#f0d18e;}
+#projectDetail .project-map{border:2px solid #b58b48;border-radius:15px;overflow:hidden;}
+#projectDetail .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;padding:5px 0 13px;margin:12px 0;}
+#projectDetail .tab{white-space:normal;min-height:48px;padding:8px 5px;background:linear-gradient(145deg,#24211b,#0d0e0f);border:1px solid #88652f;border-radius:13px;color:#e9d6ae;font-size:11px;line-height:1.45;font-weight:900;box-shadow:inset 0 1px #fff1;}
+#projectDetail .tab.active{background:linear-gradient(135deg,#ffe7a4,#c18e3e);border-color:#ffe2a0;color:#17120a;box-shadow:0 0 18px #d9ad5d55;}
+#projectDetail .phase,#projectDetail .task,#projectDetail .purchase,#projectDetail .worker-row{background:linear-gradient(145deg,#24211c,#101112);border:1px solid #806033;border-radius:15px;color:#f6eddb;box-shadow:0 6px 18px #0005;}
+#projectDetail .inline-form{background:linear-gradient(145deg,#252119,#111);border:1px solid #8b6936;border-radius:16px;color:#f6eddb;padding:15px;margin:10px 0 14px;}
+#projectDetail .field label{color:#e7cf9e;font-weight:800;}
+#projectDetail input:not([type=checkbox]),#projectDetail select,#projectDetail textarea{background:#171717!important;color:#fff!important;border:1px solid #8b6936!important;border-radius:11px!important;}
+#projectDetail input::placeholder,#projectDetail textarea::placeholder{color:#a99b80;}
+#projectDetail .btn.primary{background:linear-gradient(135deg,#ffe5a0,#b98537)!important;color:#17120a!important;border:1px solid #f5d58e!important;}
+#projectDetail .btn.outline,#projectDetail .btn.soft{background:#191919!important;color:#f1d18d!important;border:1px solid #a17a3c!important;}
+#projectDetail .notice{background:#2a2419;color:#efd69e;border:1px solid #8b6936;border-radius:13px;}
+#projectDetail .empty{background:#171717;color:#c9b990;border:1px dashed #8b6936;}
+#projectDetail a{color:#edc879;}
+#projectDetail .project-location-box .section-head{margin-bottom:10px;}
+@media(max-width:380px){#projectDetailScreen{padding-inline:9px}#projectDetail .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#projectDetail .tab{font-size:10px;padding:7px 3px}}
+
+</style>
 </head>
 <body>
 <div id="toast" class="toast hidden"></div>
