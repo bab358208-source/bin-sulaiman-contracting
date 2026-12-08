@@ -284,6 +284,105 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
 #projectDetail .project-location-box .section-head{margin-bottom:10px;}
 @media(max-width:380px){#projectDetailScreen{padding-inline:9px}#projectDetail .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#projectDetail .tab{font-size:10px;padding:7px 3px}}
 
+
+/* =========================
+   00 — نظام القمر للوضعين
+   الفاتح افتراضي، وضغطة القمر تفعّل الداكن على كامل التطبيق.
+========================= */
+:root{color-scheme:light;--theme-bg:#f6f5f1;--theme-surface:#fff;--theme-text:#252622;--theme-muted:#777970;--theme-line:#e8e4da;--theme-soft:#f5f1e7;--theme-gold:#b98b3d}
+body[data-app-theme="dark"]{color-scheme:dark;--theme-bg:#080a0e;--theme-surface:#17191d;--theme-text:#f7f0df;--theme-muted:#b9aa91;--theme-line:#51432e;--theme-soft:#242018;background:var(--theme-bg)!important;color:var(--theme-text)!important}
+.saeed-head-actions{display:flex;align-items:center;gap:9px}
+.theme-moon-toggle{width:43px;height:43px;flex:none;border:1.5px solid #c6a45c;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f5edda);color:#bd9146;box-shadow:0 3px 12px #9b783722;transition:transform .2s,background .25s,color .25s;}
+.theme-moon-toggle:active{transform:scale(.92)}
+.theme-moon-glyph{font-size:29px;line-height:1;display:block;transform:rotate(-18deg);text-shadow:0 1px 5px #d7b66b55}
+body[data-app-theme="dark"] .theme-moon-toggle{background:radial-gradient(circle at 35% 30%,#5a482b,#090a0c 72%);color:#050505;border-color:#e0bd70;box-shadow:0 0 15px #d6a34b66,inset 0 0 8px #d6a34b33}
+body[data-app-theme="dark"] .theme-moon-glyph{color:#020202;text-shadow:0 0 2px #e7c77e,0 0 8px #e0b85c;}
+/* الألوان العامة للوضع الداكن */
+body[data-app-theme="dark"] .topbar,body[data-app-theme="dark"] .bottom-nav{background:#101114!important;border-color:#72572f!important;color:#f7f0df}
+body[data-app-theme="dark"] .topbar .brand b,body[data-app-theme="dark"] .section-head h2,body[data-app-theme="dark"] .screen h1,body[data-app-theme="dark"] .screen h2,body[data-app-theme="dark"] .screen h3{color:#f4e5c5}
+body[data-app-theme="dark"] .card,body[data-app-theme="dark"] .menu-card,body[data-app-theme="dark"] .project-card,body[data-app-theme="dark"] .phase,body[data-app-theme="dark"] .task,body[data-app-theme="dark"] .purchase,body[data-app-theme="dark"] .worker-row,body[data-app-theme="dark"] .empty,body[data-app-theme="dark"] .login-card{background:linear-gradient(145deg,#222019,#111317)!important;border-color:#806238!important;color:#f7f0df!important;box-shadow:0 8px 22px #0008,inset 0 0 18px #d5a64a0b}
+body[data-app-theme="dark"] .data-cell,body[data-app-theme="dark"] .stat,body[data-app-theme="dark"] .inline-form,body[data-app-theme="dark"] .notice{background:linear-gradient(145deg,#29251e,#17191c)!important;border-color:#72552f!important;color:#e9d9b9!important}
+body[data-app-theme="dark"] .muted,body[data-app-theme="dark"] .data-cell small,body[data-app-theme="dark"] .stat span{color:#c8b99c!important}
+body[data-app-theme="dark"] input,body[data-app-theme="dark"] select,body[data-app-theme="dark"] textarea,body[data-app-theme="dark"] .search{background:#17191d!important;border-color:#765b35!important;color:#fff2d8!important}
+body[data-app-theme="dark"] input::placeholder,body[data-app-theme="dark"] textarea::placeholder{color:#a99b83!important}
+body[data-app-theme="dark"] .outline,body[data-app-theme="dark"] .filter,body[data-app-theme="dark"] .tab{background:#17191d!important;border-color:#806238!important;color:#f1d69b!important}
+body[data-app-theme="dark"] .filter.active,body[data-app-theme="dark"] .tab.active{background:linear-gradient(110deg,#79551f,#e4c47b)!important;color:#17120a!important;border-color:#f1d28c!important}
+body[data-app-theme="dark"] .bottom-nav button{color:#c8b99c!important}
+body[data-app-theme="dark"] .bottom-nav button.active{color:#efc875!important}
+body[data-app-theme="dark"] .project-head{background:linear-gradient(135deg,#302719,#101216)!important;border:1px solid #a98243;color:#fff1d4!important}
+body[data-app-theme="dark"] .project-head p{color:#d8c6a5!important}
+body[data-app-theme="dark"] .progress{background:#45413a!important}
+body[data-app-theme="dark"] .badge{background:#302719!important;color:#f0d79f!important}
+body[data-app-theme="dark"] .badge.green{background:#173d2b!important;color:#a8e0b8!important}
+body[data-app-theme="dark"] .badge.red{background:#48201e!important;color:#ffc0b9!important}
+body[data-app-theme="dark"] .badge.blue{background:#1b3042!important;color:#b7d8f2!important}
+body[data-app-theme="dark"] .primary{background:linear-gradient(110deg,#79551f,#e4c47b)!important;color:#17120a!important;border-color:#f1d28c!important}
+body[data-app-theme="dark"] .soft{background:#302719!important;color:#efd69d!important}
+body[data-app-theme="dark"] .toast{background:#211b12!important;border:1px solid #a98243;color:#fff1d4}
+/* الوضع الفاتح: نفس التصاميم بتدرجات عاجية وذهبية */
+body[data-app-theme="light"]{background:#f7f6f1!important;color:#252622!important}
+body[data-app-theme="light"] .theme-moon-toggle{background:linear-gradient(145deg,#fff,#f6f0e2)}
+body[data-app-theme="light"] #workersScreen,body[data-app-theme="light"] #financeScreen,body[data-app-theme="light"] #settingsScreen{color:#292720!important}
+body[data-app-theme="light"]:has(#workersScreen.active),body[data-app-theme="light"]:has(#financeScreen.active),body[data-app-theme="light"]:has(#settingsScreen.active){background:#f7f6f1!important;color:#252622!important}
+body[data-app-theme="light"] #workersScreen .workers-cinema,body[data-app-theme="light"] #financeScreen .finance-cinema,body[data-app-theme="light"] #settingsScreen .settings-cinema{background:linear-gradient(145deg,#fffdf8,#f0e6d1 60%,#fff)!important;border:1px solid #d7bd85!important;border-radius:0 0 24px 24px;box-shadow:0 8px 25px #8a6b3218!important}
+body[data-app-theme="light"] #workersScreen .workers-cinema:before,body[data-app-theme="light"] #financeScreen .finance-cinema:before,body[data-app-theme="light"] #settingsScreen .settings-cinema:before{background:radial-gradient(circle at 15% 25%,#fff 0 1px,transparent 2px),linear-gradient(120deg,#e7d4ad55,transparent 65%)!important}
+body[data-app-theme="light"] #workersScreen .workers-titleplate,body[data-app-theme="light"] #financeScreen .finance-heading h2,body[data-app-theme="light"] #settingsScreen .settings-heading{color:#76551e!important;text-shadow:0 1px 0 #fff,0 2px 8px #c6a45c33!important}
+body[data-app-theme="light"] #workersScreen .workers-subtitle,body[data-app-theme="light"] #financeScreen .finance-heading .muted{color:#75613e!important;text-shadow:none!important}
+body[data-app-theme="light"] #workersScreen .workers-topline .back,body[data-app-theme="light"] #financeScreen .finance-topline .back,body[data-app-theme="light"] #settingsScreen .settings-topline .back{background:#fffaf0!important;color:#775a27!important;border-color:#c6a45c!important}
+body[data-app-theme="light"] #workersScreen .inline-form,body[data-app-theme="light"] #financeScreen .finance-project,body[data-app-theme="light"] #settingsScreen .settings-panel{background:linear-gradient(145deg,#fff,#f7f2e7)!important;border:1.5px solid #d2b16e!important;color:#292720!important;box-shadow:0 8px 25px #8a6b3218!important}
+body[data-app-theme="light"] #workersScreen .section-head,body[data-app-theme="light"] #workersScreen .section-head h2{color:#30291d!important}
+body[data-app-theme="light"] #workersScreen .muted,body[data-app-theme="light"] #workersScreen .inline-form .field label,body[data-app-theme="light"] #workersScreen .worker-row{color:#66583f!important}
+body[data-app-theme="light"] #workersScreen .workers-actions .btn{background:linear-gradient(110deg,#f7e8c6,#fff,#e9d3a2)!important;color:#5c4318!important;border-color:#c6a45c!important;box-shadow:0 4px 12px #a8874430!important}
+body[data-app-theme="light"] #workersScreen .inline-form input,body[data-app-theme="light"] #workersScreen .inline-form select{background:#fff!important;color:#292720!important;border-color:#e5d8bc!important}
+body[data-app-theme="light"] #financeScreen .finance-stat{background:linear-gradient(145deg,#fff,#f3ead8)!important;color:#292720!important;border-color:#d0ad67!important;box-shadow:0 6px 17px #8a6b3218!important}
+body[data-app-theme="light"] #financeScreen .finance-stat span,body[data-app-theme="light"] #financeScreen .finance-stat small{color:#75613e!important}
+body[data-app-theme="light"] #financeScreen .finance-stat strong,body[data-app-theme="light"] #financeScreen .finance-symbol,body[data-app-theme="light"] #financeScreen .finance-bulb{color:#9b702e!important}
+body[data-app-theme="light"] #financeScreen .finance-project h3,body[data-app-theme="light"] #financeScreen .finance-project .split>b{color:#30291d!important}
+body[data-app-theme="light"] #financeScreen .finance-project .data-cell{background:#f5f1e8!important;border-color:#e4d7bd!important}
+body[data-app-theme="light"] #financeScreen .finance-project .data-cell small{color:#817762!important}
+body[data-app-theme="light"] #financeScreen .finance-project .data-cell b{color:#30291d!important}
+body[data-app-theme="light"] #financeScreen .finance-project .badge{background:#f1e5ca!important;color:#73551f!important;border:1px solid #d8bd83}
+body[data-app-theme="light"] #financeScreen .finance-notice{background:#f5efdf!important;border-color:#dfc993!important;color:#725a2c!important;box-shadow:none!important}
+body[data-app-theme="light"] #financeScreen .empty{background:#fff!important;color:#75613e!important;border-color:#d9c69e!important}
+body[data-app-theme="light"] #settingsScreen .settings-panel{background:linear-gradient(145deg,#fff,#f7f2e7)!important}
+body[data-app-theme="light"] #settingsScreen .settings-field label{color:#30291d!important}
+body[data-app-theme="light"] #settingsScreen .settings-field label span{color:#a77d36!important}
+body[data-app-theme="light"] #settingsScreen .settings-field input{background:#fff!important;color:#292720!important;border-color:#e1d5bd!important;box-shadow:inset 0 1px 4px #6b54200b!important}
+body[data-app-theme="light"] #settingsScreen .settings-field input:disabled{color:#65583e!important;-webkit-text-fill-color:#65583e!important}
+body[data-app-theme="light"] #settingsScreen .settings-field input::placeholder{color:#9a907e!important}
+body[data-app-theme="light"] #settingsScreen .settings-lock-note{color:#76613b!important}
+body[data-app-theme="light"] #settingsScreen .settings-lock-note span{color:#a77d36!important}
+body[data-app-theme="light"] #settingsScreen .settings-save{background:linear-gradient(110deg,#f0d9a6,#fff8e8,#d9b66e)!important;color:#332817!important;border-color:#c6a45c!important;box-shadow:0 5px 16px #b18b4430!important}
+body[data-app-theme="light"] #settingsScreen .settings-logout{background:#fff!important;color:#72551f!important;border-color:#c6a45c!important}
+/* ألوان ملف المشروع وأقسامه في الوضعين */
+body[data-app-theme="light"] #projectDetailScreen .project-head{background:linear-gradient(135deg,#282722,#151515)!important;color:#fff!important}
+body[data-app-theme="light"] #projectDetailScreen .card,body[data-app-theme="light"] #projectDetailScreen .phase,body[data-app-theme="light"] #projectDetailScreen .task,body[data-app-theme="light"] #projectDetailScreen .purchase,body[data-app-theme="light"] #projectDetailScreen .worker-row,body[data-app-theme="light"] #projectDetailScreen .inline-form{background:#fff!important;color:#292720!important;border-color:#e8e1d4!important}
+body[data-app-theme="light"] #projectDetailScreen .data-cell{background:#f7f5ef!important;color:#292720!important}
+body[data-app-theme="dark"] #projectDetailScreen .card,body[data-app-theme="dark"] #projectDetailScreen .phase,body[data-app-theme="dark"] #projectDetailScreen .task,body[data-app-theme="dark"] #projectDetailScreen .purchase,body[data-app-theme="dark"] #projectDetailScreen .worker-row,body[data-app-theme="dark"] #projectDetailScreen .inline-form{background:linear-gradient(145deg,#24211b,#111317)!important;color:#f7f0df!important;border-color:#806238!important}
+body[data-app-theme="dark"] #projectDetailScreen .data-cell{background:#29251e!important;color:#f7f0df!important}
+body[data-app-theme="dark"] #projectDetailScreen .tabs .tab{background:#17191d!important;color:#e9d7b5!important;border-color:#806238!important}
+body[data-app-theme="dark"] #projectDetailScreen .tabs .tab.active{background:linear-gradient(110deg,#79551f,#e4c47b)!important;color:#17120a!important}
+
+
+/* الصفحة الرئيسية — النظير الأبيض والذهبي للتصميم المعتمد */
+body[data-app-theme="light"] #homeScreen .saeed-welcome{background:linear-gradient(120deg,#fff,#f4ecd9)!important;border-color:#d5b978!important;box-shadow:0 4px 14px #9b78371a!important}
+body[data-app-theme="light"] #homeScreen .saeed-welcome small{color:#76613d!important}
+body[data-app-theme="light"] #homeScreen .saeed-welcome b{color:#795a24!important}
+body[data-app-theme="light"] #homeScreen .saeed-bell{background:#fff!important;color:#9c742f!important;border-color:#d2b16e!important;box-shadow:0 3px 12px #9b783722!important}
+body[data-app-theme="light"] #homeScreen .saeed-hero{background:radial-gradient(ellipse at 50% 60%,#fff 0,#f2eadb 55%,#e7dcc4 100%)!important;border-color:#d2b16e!important;box-shadow:0 10px 28px #9b783722,inset 0 0 30px #fff!important}
+body[data-app-theme="light"] #homeScreen .saeed-hero:before{background:radial-gradient(circle at 15% 22%,#c69b4d 0 1px,transparent 2px),radial-gradient(circle at 82% 15%,#c69b4d 0 1px,transparent 2px),radial-gradient(circle at 72% 35%,#c69b4d 0 1px,transparent 2px)!important}
+body[data-app-theme="light"] #homeScreen .saeed-brand{background:linear-gradient(100deg,#fffdf7f7,#f0e3c7f7 50%,#fffdf7f7)!important;color:#75531e!important;text-shadow:0 1px 0 #fff,0 0 10px #d5b16a!important;border-color:#c6a45c!important;box-shadow:0 0 12px #d5b16a55!important}
+body[data-app-theme="light"] #homeScreen .saeed-brand span,body[data-app-theme="light"] #homeScreen .saeed-brand strong{color:#74531f!important;text-shadow:0 1px 0 #fff!important}
+body[data-app-theme="light"] #homeScreen .saeed-house{filter:drop-shadow(0 12px 10px #8c754333)!important}
+body[data-app-theme="light"] #homeScreen .saeed-house-glow{background:#d9b56d!important;opacity:.45!important}
+body[data-app-theme="light"] #homeScreen .saeed-hero-caption{background:linear-gradient(90deg,#fffdf7,#f0e3c7,#fffdf7)!important;color:#72521f!important;border-color:#c6a45c!important;text-shadow:0 1px #fff!important;box-shadow:0 3px 12px #a8874430!important}
+body[data-app-theme="light"] #homeScreen .saeed-card{background:linear-gradient(145deg,#fff,#f3ead8 68%,#fff)!important;color:#30291d!important;border-color:#d2b16e!important;box-shadow:0 5px 16px #8a6b3218!important}
+body[data-app-theme="light"] #homeScreen .saeed-card .saeed-icon{color:#a77b32!important;text-shadow:none!important}
+body[data-app-theme="light"] #homeScreen .saeed-nav{background:linear-gradient(180deg,#fffdf8f5,#f1e8d7f7)!important;border-color:#d2b16e!important;box-shadow:0 -5px 18px #8a6b3218!important}
+body[data-app-theme="light"] #homeScreen .saeed-nav button{color:#6f5a36!important}
+body[data-app-theme="light"] #homeScreen .saeed-nav button span,body[data-app-theme="light"] #homeScreen .saeed-nav button.active{color:#9b702e!important}
+body[data-app-theme="light"] #homeScreen .section-head h2{color:#30291d!important}
+
 </style>
 </head>
 <body>
@@ -320,7 +419,7 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
   <section id="homeScreen" class="screen active">
  <div class="saeed-head">
   <div class="saeed-welcome"><div class="saeed-avatar">♟</div><div><small>مرحباً بك</small><b id="saeedOwnerName">في مؤسسة بن سليمان</b></div></div>
-  <button class="saeed-bell" type="button" aria-label="الإشعارات">♟</button>
+  <div class="saeed-head-actions"><button id="themeMoonToggle" class="theme-moon-toggle" type="button" onclick="toggleAppTheme()" aria-label="تفعيل الوضع الداكن" title="تفعيل الوضع الداكن"><span class="theme-moon-glyph" aria-hidden="true">☾</span></button><button class="saeed-bell" type="button" aria-label="الإشعارات">♟</button></div>
  </div>
  <div class="saeed-hero">
   <div class="saeed-brand"><span>مؤسسة ✦</span><strong>مؤسسة بن سليمان للمقاولات</strong></div>
@@ -440,6 +539,22 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
   </section>
  </main><nav class="bottom-nav"><button class="active" onclick="goHome()"><span>⌂</span>الرئيسية</button><button onclick="openSection('projectsScreen')"><span>▦</span>المشاريع</button><button onclick="openSection('workersScreen')"><span>♙</span>العمال</button><button onclick="openSection('financeScreen')"><span>ر.س</span>المالية</button></nav>
 </div>
+<script>
+(function(){
+ const KEY='bs_app_theme_v1';
+ function applyTheme(mode){
+  const theme=mode==='dark'?'dark':'light';
+  document.body.setAttribute('data-app-theme',theme);
+  const btn=document.getElementById('themeMoonToggle');
+  if(btn){btn.setAttribute('aria-label',theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن');btn.title=theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';}
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',theme==='dark'?'#080a0e':'#f7f6f1');
+  try{localStorage.setItem(KEY,theme)}catch(e){}
+ }
+ window.toggleAppTheme=function(){applyTheme(document.body.getAttribute('data-app-theme')==='dark'?'light':'dark')};
+ const saved=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
+ applyTheme(saved==='dark'?'dark':'light');
+})();
+</script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
