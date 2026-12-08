@@ -36,6 +36,50 @@
 @media(max-width:520px){#authView.simo-auth{padding:18px 13px 28px}.simo-brand{padding:10px 18px;font-size:21px}.simo-house-wrap{height:230px}.simo-card{padding:20px!important;border-radius:20px!important}}
 @media(prefers-reduced-motion:reduce){.simo-brand,.simo-house,.simo-orbit{animation:none!important}}
 
+
+/* سعيد مكة — الصفحة الرئيسية */
+@keyframes saeedFloat{0%,100%{transform:translateY(0) rotateY(-2deg)}50%{transform:translateY(-9px) rotateY(2deg)}}
+@keyframes saeedGlow{0%,100%{opacity:.48;filter:blur(1px)}50%{opacity:1;filter:blur(5px)}}
+@keyframes saeedTwinkle{0%,100%{opacity:.2}50%{opacity:.95}}
+@keyframes saeedCar{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+body:has(#homeScreen.active){background:#080a0e;color:#f7f0df}
+body:has(#homeScreen.active) .topbar{display:none}
+body:has(#homeScreen.active) .wrap{width:100%;max-width:none;padding:0 16px 28px}
+#homeScreen{margin:0 auto;max-width:760px;padding:0 0 24px;color:#f7f0df}
+#homeScreen .saeed-head{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}
+#homeScreen .saeed-welcome{display:flex;align-items:center;gap:10px;border:1px solid #785a2b;border-radius:28px;padding:9px 15px;background:linear-gradient(120deg,#111216,#211a10);box-shadow:0 0 22px #c18b3020}
+#homeScreen .saeed-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe6a1,#a66c1b);color:#17120a;font-size:21px}
+#homeScreen .saeed-welcome small{display:block;color:#d7c9ae;font-size:12px}
+#homeScreen .saeed-welcome b{color:#f1c66d;font-size:15px}
+#homeScreen .saeed-bell{width:48px;height:48px;border-radius:50%;border:1px solid #9b7438;background:#111216;color:#efc56e;font-size:23px;box-shadow:0 0 18px #d59b3825}
+#homeScreen .saeed-hero{position:relative;overflow:hidden;border:1px solid #9b7438;border-radius:25px;background:radial-gradient(ellipse at 50% 60%,#51402a 0,#17191d 48%,#090b10 100%);min-height:330px;box-shadow:0 15px 36px #0009,inset 0 0 35px #d6a94a14}
+#homeScreen .saeed-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 22%,#f5cf7c 0 1px,transparent 2px),radial-gradient(circle at 82% 15%,#f5cf7c 0 1px,transparent 2px),radial-gradient(circle at 72% 35%,#f5cf7c 0 1px,transparent 2px);animation:saeedTwinkle 3s infinite}
+#homeScreen .saeed-brand{position:absolute;z-index:2;top:15px;left:50%;transform:translateX(-50%);width:min(88%,430px);text-align:center;padding:12px 10px;border:1px solid #d3a44d;border-radius:16px;background:linear-gradient(90deg,#15120d,#3b2b14,#15120d);color:#ffd47c;font-size:clamp(17px,4vw,24px);font-weight:900;letter-spacing:.2px;text-shadow:0 0 8px #ffcf68,0 0 20px #e6a638;box-shadow:0 0 12px #ffc85b88,inset 0 0 18px #d69a3c25;animation:saeedGlow 3.4s ease-in-out infinite}
+#homeScreen .saeed-brand span{display:block;font-size:11px;color:#fff0c9;letter-spacing:2px;margin-bottom:2px}
+#homeScreen .saeed-house{position:absolute;left:3%;right:3%;bottom:17px;width:94%;height:250px;animation:saeedFloat 6s ease-in-out infinite;transform-origin:50% 80%;filter:drop-shadow(0 15px 12px #000b)}
+#homeScreen .saeed-house-glow{position:absolute;left:10%;right:10%;bottom:12px;height:20px;border-radius:50%;background:#f4bd53;filter:blur(15px);opacity:.7;animation:saeedGlow 3s infinite}
+#homeScreen .saeed-hero-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#e9d4a5;font-size:11px;letter-spacing:1px}
+#homeScreen .section-head{margin:22px 2px 12px;color:#f5e9d0}
+#homeScreen .section-head h2{font-size:17px;margin:0}
+#homeScreen .section-head .muted{color:#b9a98d}
+#homeScreen .saeed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#homeScreen .saeed-card{position:relative;min-height:126px;border:1px solid #98713b;border-radius:19px;padding:16px 12px;background:linear-gradient(145deg,#262321,#111317 68%,#21190f);color:#f8edda;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px #0008,inset 0 0 18px #e4b75a0b;transition:transform .2s,border-color .2s}
+#homeScreen .saeed-card:active{transform:scale(.98)}
+#homeScreen .saeed-card .saeed-icon{font-size:35px;line-height:1;color:#efbd5f;text-shadow:0 0 13px #e2a53d88}
+#homeScreen .saeed-card b{font-size:15px}
+#homeScreen .saeed-help{margin-top:14px;width:100%;min-height:100px;border:1px solid #c09345;border-radius:20px;background:linear-gradient(110deg,#171719,#302313 65%,#151619);color:#f8e9cc;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;text-align:right;box-shadow:0 8px 22px #0008}
+#homeScreen .saeed-help strong{display:block;color:#f3c56c;font-size:18px}
+#homeScreen .saeed-help small{display:block;color:#e8ddca;margin-top:5px}
+#homeScreen .saeed-help .saeed-icon{font-size:39px;color:#f2c46b;text-shadow:0 0 12px #e5ae4b}
+#homeScreen .saeed-nav{position:sticky;bottom:0;z-index:20;margin:20px -16px -28px;padding:12px 8px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:linear-gradient(180deg,#111216f2,#08090cf7);border-top:1px solid #8d6a32;box-shadow:0 -8px 24px #0009}
+#homeScreen .saeed-nav button{border:0;background:transparent;color:#d9d0c1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;padding:5px 1px}
+#homeScreen .saeed-nav button span{font-size:22px;color:#e7b85d}
+#homeScreen .saeed-nav button.active{color:#ffd47b;text-shadow:0 0 12px #dca443}
+#homeScreen .saeed-nav button.active span{filter:drop-shadow(0 0 7px #e8b74e)}
+#homeScreen .footer-note{color:#95866e;text-align:center;margin:18px 0 8px}
+@media(min-width:650px){#homeScreen .saeed-hero{min-height:390px}#homeScreen .saeed-house{height:300px}#homeScreen .saeed-card{min-height:145px}}
+@media(prefers-reduced-motion:reduce){#homeScreen .saeed-house,#homeScreen .saeed-brand,#homeScreen .saeed-hero:before,#homeScreen .saeed-house-glow{animation:none}}
+
 </style>
 </head>
 <body>
@@ -69,7 +113,50 @@
  <header class="topbar"><div class="brand"><svg viewBox="0 0 100 100" fill="none"><path d="M10 82V36L50 10L90 36V82H10Z" stroke="#C6A45C" stroke-width="5"/><path d="M27 82V43L50 28L73 43V82" stroke="#C6A45C" stroke-width="5"/><path d="M40 82V59H60V82" stroke="#C6A45C" stroke-width="5"/></svg><div><b>بن سليمان</b><small>للمقاولات</small></div></div><div class="top-actions"><span id="ownerLabel" class="muted"></span><button class="btn outline small" onclick="refreshCurrentPage()" title="تحديث الصفحة">↻ تحديث</button><button class="btn outline small" onclick="logout()">تسجيل الخروج</button></div></header>
  <main class="wrap">
   <div id="demoNotice" class="notice hidden" style="border:1px solid #c6a45c;background:#fff8e8;color:#725a29;font-weight:800">وضع تجريبي محلي: البيانات محفوظة على هذا الجهاز فقط، ولا تُرسل إلى Firebase.</div>
-  <section id="homeScreen" class="screen active"><div class="hero"><h1>لوحة التحكم الرئيسية</h1><p>إدارة ومتابعة أعمال المؤسسة من مكان واحد.</p></div><div class="section-head"><h2>الأقسام الرئيسية</h2><span class="muted">اختر القسم</span></div><div class="grid"><button class="menu-card" onclick="openSection('projectsScreen')"><span class="ico">▦</span><span>المشاريع وإدارتها</span><small class="muted">إنشاء ومتابعة المشاريع</small></button><button class="menu-card" onclick="openSection('workersScreen')"><span class="ico">♙</span><span>العمال</span><small class="muted">ملفات العمال وبياناتهم</small></button><button class="menu-card" onclick="openSection('financeScreen')"><span class="ico">ر.س</span><span>المالية</span><small class="muted">القيمة والمصروفات لكل مشروع</small></button><button class="menu-card" onclick="openSection('settingsScreen')"><span class="ico">⚙</span><span>إعدادات التطبيق</span><small class="muted">بيانات المؤسسة والحساب</small></button></div><div class="footer-note">© جميع الحقوق محفوظة لبن سليمان للمقاولات</div></section>
+  <section id="homeScreen" class="screen active">
+ <div class="saeed-head">
+  <div class="saeed-welcome"><div class="saeed-avatar">♟</div><div><small>مرحباً بك</small><b id="saeedOwnerName">في مؤسسة بن سليمان</b></div></div>
+  <button class="saeed-bell" type="button" aria-label="الإشعارات">♟</button>
+ </div>
+ <div class="saeed-hero">
+  <div class="saeed-brand"><span>✦ مؤسسة ✦</span>مؤسسة بن سليمان للمقاولات</div>
+  <svg class="saeed-house" viewBox="0 0 620 330" role="img" aria-label="منزل حديث ثلاثي الأبعاد">
+   <defs>
+    <linearGradient id="smWall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4c8"/><stop offset=".5" stop-color="#a99b84"/><stop offset="1" stop-color="#403c38"/></linearGradient>
+    <linearGradient id="smGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31414a"/><stop offset=".55" stop-color="#101b21"/><stop offset="1" stop-color="#d49b42"/></linearGradient>
+    <linearGradient id="smGold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5d20"/><stop offset=".5" stop-color="#ffe6a0"/><stop offset="1" stop-color="#9d6d28"/></linearGradient>
+    <filter id="smGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <ellipse cx="310" cy="292" rx="260" ry="20" fill="#e7ad48" opacity=".35" filter="url(#smGlow)"/>
+   <path d="M45 245 295 135 575 226 315 315Z" fill="#25282b" stroke="#d8a94f" stroke-width="3"/><path d="M45 245 315 315 315 328 45 258Z" fill="#776044"/><path d="M315 315 575 226 575 240 315 328Z" fill="#ad8749"/>
+   <path d="M105 157 293 62 500 143 310 238Z" fill="url(#smWall)" stroke="#e8d3a6" stroke-width="3"/><path d="M310 238 500 143 500 252 310 306Z" fill="#6a6255" stroke="#d6ad61" stroke-width="3"/><path d="M105 157 310 238 310 306 105 224Z" fill="#c1b398" stroke="#e3c780" stroke-width="3"/>
+   <path d="M87 154 293 47 520 132 500 151 293 76 117 171Z" fill="#24282a" stroke="url(#smGold)" stroke-width="5" filter="url(#smGlow)"/>
+   <path d="M130 174 292 240 292 288 130 222Z" fill="url(#smGlass)" stroke="#e9c777" stroke-width="3"/><path d="M160 186 160 234 M204 204 204 252 M248 222 248 270 M130 197 292 263" stroke="#f0d18a" stroke-width="3" opacity=".85"/>
+   <path d="M337 224 474 156 474 245 337 291Z" fill="url(#smGlass)" stroke="#e8c477" stroke-width="3"/><path d="M382 202 382 276 M428 179 428 260 M337 251 474 183" stroke="#edca80" stroke-width="3"/>
+   <path d="M270 90 270 37 320 17 320 111" fill="#353536" stroke="#d9ad5c" stroke-width="4"/><path d="M280 42 310 29" stroke="#fff0bc" stroke-width="4" filter="url(#smGlow)"/>
+   <path d="M65 252 315 324 560 241" fill="none" stroke="#f5c96d" stroke-width="3" filter="url(#smGlow)"/>
+   <g fill="#1c2520" stroke="#c49a4c" stroke-width="2"><path d="M54 212q-18-52 3-91q27 36 8 91Z"/><path d="M35 213q-42-24-30-58q31 3 30 58Z"/><path d="M578 207q-13-51 10-86q23 39 5 86Z"/><path d="M586 210q31-31 27-57q-29 6-27 57Z"/></g>
+   <g transform="translate(420 235)" fill="#111519" stroke="#d9b05f" stroke-width="3"><path d="M0 17 12 0H88L104 17V39H0Z"/><circle cx="24" cy="40" r="9" fill="#090b0e"/><circle cx="82" cy="40" r="9" fill="#090b0e"/><path d="M18 4H81L91 17H9Z" fill="#28333a"/></g>
+  </svg>
+  <div class="saeed-house-glow"></div><div class="saeed-hero-caption">من التخطيط إلى الإنجاز</div>
+ </div>
+ <div class="section-head"><h2>خدمات المؤسسة</h2><span class="muted">اختر القسم</span></div>
+ <div class="saeed-grid">
+  <button class="saeed-card" onclick="openSection('projectsScreen')"><span class="saeed-icon">▤</span><b>المشاريع</b></button>
+  <button class="saeed-card" onclick="openSection('workersScreen')"><span class="saeed-icon">♙</span><b>العمال</b></button>
+  <button class="saeed-card" onclick="openSection('financeScreen')"><span class="saeed-icon">ر.س</span><b>المالية</b></button>
+  <button class="saeed-card" onclick="openSection('settingsScreen')"><span class="saeed-icon">▣</span><b>الإعدادات</b></button>
+ </div>
+ <button class="saeed-help" type="button" onclick="openSection('settingsScreen')"><span><strong>الدعم والمساعدة</strong><small>نحن هنا لخدمتكم دائماً</small></span><span class="saeed-icon">☏</span></button>
+ <nav class="saeed-nav" aria-label="التنقل الرئيسي">
+  <button class="active" onclick="goHome()"><span>⌂</span>الرئيسية</button>
+  <button onclick="openSection('projectsScreen')"><span>▤</span>المشاريع</button>
+  <button onclick="openSection('workersScreen')"><span>♙</span>العمال</button>
+  <button onclick="openSection('financeScreen')"><span>◉</span>المالية</button>
+  <button onclick="openSection('settingsScreen')"><span>⚙</span>الإعدادات</button>
+ </nav>
+ <div class="footer-note">© جميع الحقوق محفوظة لمؤسسة بن سليمان للمقاولات</div>
+</section>
   <section id="projectsScreen" class="screen"><button class="back" onclick="goHome()">← الرئيسية</button><div class="section-head"><div><h2>المشاريع وإدارتها</h2><span class="muted">إدارة ومتابعة جميع مشاريع المؤسسة</span></div><button class="btn primary small" onclick="showCreateProject()">＋ مشروع جديد</button></div><div class="stats"><div class="stat"><strong id="countAll">0</strong><span>كل المشاريع</span></div><div class="stat"><strong id="countActive">0</strong><span>قيد التنفيذ</span></div><div class="stat"><strong id="countLate">0</strong><span>متأخرة</span></div></div><input id="projectSearch" class="search" placeholder="ابحث برقم المشروع أو الاسم أو المالك" oninput="renderProjects()"><div class="filters" id="projectFilters"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">الكل</button><button class="filter" data-filter="active" onclick="setFilter('active',this)">قيد التنفيذ</button><button class="filter" data-filter="near" onclick="setFilter('near',this)">قريب التسليم</button><button class="filter" data-filter="late" onclick="setFilter('late',this)">متأخرة</button><button class="filter" data-filter="paused" onclick="setFilter('paused',this)">متوقفة</button><button class="filter" data-filter="done" onclick="setFilter('done',this)">سابقة</button></div><div id="projectsList" class="project-list"></div>
    <div id="createProjectBox" class="card hidden" style="margin-top:15px"><div class="section-head"><h2>إنشاء مشروع جديد</h2><button class="back" onclick="hideCreateProject()">إغلاق ×</button></div><form id="projectForm"><div class="row"><div class="field"><label>رقم المشروع (يدوي وفريد) *</label><input id="pNumber" required placeholder="BS-004"></div><div class="field"><label>اسم المشروع *</label><input id="pName" required placeholder="اسم المشروع"></div></div><div class="row"><div class="field"><label>اسم المالك *</label><input id="pClient" required></div><div class="field"><label>رقم جوال المالك</label><input id="pPhone" inputmode="tel"></div></div><div class="row"><div class="field"><label>نوع المشروع</label><select id="pType"><option>عمارة سكنية</option><option>فيلا سكنية</option><option>مبنى تجاري</option><option>مستودع</option><option>أخرى</option></select></div><div class="field"><label>قيمة العقد (ريال)</label><input id="pValue" type="number" min="0" value="0"></div></div><div class="row"><div class="field"><label>عدد الأدوار</label><input id="pFloors" type="number" min="1" max="30" value="3"></div><div class="field"><label>المهندس المشرف</label><input id="pEngineer"></div></div><div class="inline-form" style="margin-top:12px"><h3>العقد</h3><p class="muted">ارفع صورة العقد ليقرأ النظام رقم العقد وتاريخ إنشائه واسم المالك فقط، ثم يحفظ الصورة والبيانات ضمن سجل العقد في المشروع.</p><div class="field"><label>العقد (صورة) *</label><input id="pContractImage" type="file" accept="image/*" capture="environment" required></div><div id="contractOcrStatus" class="muted" role="status" style="margin:8px 0"></div><div id="contractOcrPreview" class="notice hidden"></div></div><div class="row"><div class="field"><label>تاريخ البداية</label><input id="pStart" type="date"></div><div class="field"><label>تاريخ التسليم</label><input id="pEnd" type="date"></div></div><div class="field"><label>موقع المشروع على الخريطة</label><div id="pLocation" class="muted">حدد موقع المشروع من زر تحديد الموقع أدناه.</div></div><div class="field"><label>ملاحظات</label><textarea id="pNotes"></textarea></div><button class="btn primary full" type="submit">حفظ المشروع</button></form></div>
   </section>
@@ -383,5 +470,8 @@ window.replaceReceipt=async i=>{const x=currentProject.purchases[i];if(!x)return
  b.onclick=()=>{if(!navigator.geolocation)return toast('المتصفح لا يدعم تحديد الموقع.');b.disabled=true;msg.textContent='جارٍ تحديد الموقع...';
  navigator.geolocation.getCurrentPosition(pos=>{const point={latitude:pos.coords.latitude,longitude:pos.coords.longitude};window.bsGpsPoint=point;const q=encodeURIComponent(point.latitude+','+point.longitude);msg.textContent=`تم تحديد الموقع: ${point.latitude.toFixed(6)}, ${point.longitude.toFixed(6)} — احفظ المشروع لتثبيته.`;map.innerHTML=`<div style="margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><iframe title="خريطة موقع المشروع" class="project-map" style="height:220px" loading="lazy" src="https://maps.google.com/maps?q=${q}&z=16&output=embed"></iframe></div><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${q}">فتح الموقع في خرائط Google ↗</a>`;b.disabled=false;},err=>{b.disabled=false;msg.textContent=err.code===1?'لم تسمح بإذن الموقع. فعّل إذن الموقع للمتصفح من إعدادات iPhone.':'تعذر تحديد الموقع، تأكد من تشغيل خدمات الموقع وحاول مرة أخرى.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
 })();
+
+// تحديث اسم الترحيب من اسم المالك المحفوظ إن توفر.
+(function(){const sync=()=>{const src=document.getElementById('ownerLabel'),dst=document.getElementById('saeedOwnerName');if(src&&dst&&src.textContent.trim())dst.textContent=src.textContent.trim();};document.addEventListener('DOMContentLoaded',sync);setTimeout(sync,500);setTimeout(sync,1600);})();
 </script>
 </body></html>
