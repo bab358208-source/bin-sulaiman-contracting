@@ -800,15 +800,21 @@ const phases=['أعمال الموقع والحفر','الأساسات','الع�
 const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('ar-SA',{maximumFractionDigits:2}).format(Number(n||0))+' ريال';
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
 // الدخول محمي برقم الجوال ورمز SMS فقط، دون PIN أو جلسات قفل إضافية.
+// بيانات المالك المرجعية موجودة حصريًا في appConfig/owner؛ لا ننشئ أو نكتب وثيقة في users.
 let bsPendingOwner=null;
+window.bsAuthStage='بدء التحقق';
 async function bsFinishOwnerUnlock(){
  if(!bsPendingOwner) throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');
  const user=bsPendingOwner;
- await setDoc(doc(db,'users',user.uid),{uid:user.uid,phone:user.phoneNumber,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});
  $('demoNotice').classList.add('hidden');
  $('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';
  $('settingsPhone').value=user.phoneNumber||'';
- await loadData();
+ window.bsAuthStage='قراءة المشاريع من Firestore';
+ await loadProjects();
+ window.bsAuthStage='قراءة العمال من Firestore';
+ await loadWorkers();
+ renderProjects();renderFinance();renderWorkers();
+ window.bsAuthStage='اكتمل تحميل البيانات';
 }
 
 
@@ -835,9 +841,11 @@ function authError(e){let m={'auth/quota-exceeded':'تم تجاوز حصة رس�
 window.confirmOtp=async()=>{if(!confirmation){authMessage('اطلب رمز التحقق أولًا.');return}try{await confirmation.confirm($('otp').value.trim())}catch(e){authMessage(authError(e))}};
 async function checkOwner(user){
  try{
+  window.bsAuthStage='قراءة وثيقة appConfig/owner';
   const snap=await getDoc(doc(db,'appConfig','owner'));
-  if(!snap.exists()) throw new Error('لم يتم إعداد حساب المالك في appConfig/owner.');
+  if(!snap.exists()) throw new Error('وثيقة appConfig/owner غير موجودة.');
   const owner=snap.data();
+  window.bsAuthStage='مطابقة UID ورقم جوال المالك';
   if(owner.uid!==user.uid||owner.phone!==user.phoneNumber){await signOut(auth);toast('هذا الحساب غير مخوّل.');return false;}
   window.bsOwnerDisplayName=owner.name||'مالك المؤسسة';
   bsPendingOwner=user;
@@ -851,7 +859,8 @@ async function checkOwner(user){
   $('pendingAuth').classList.remove('hidden');
   $('authHome').classList.add('hidden');
   $('authForm').classList.add('hidden');
-  $('pendingText').textContent='تعذر التحقق من حساب المالك. تأكد من نشر قواعد Firestore الصحيحة.\n\nالتفصيل: '+(e?.message||'خطأ غير معروف');
+  $('pendingText').textContent='تعذر إكمال الدخول. المرحلة: '+(window.bsAuthStage||'غير محددة')+'\n\nالتفصيل: '+(e?.message||'خطأ غير معروف');
+  console.error('Owner sign-in stage failed:',window.bsAuthStage,e);
   return false;
  }
 }
@@ -1183,3 +1192,4 @@ window.migrateProjectImages=async()=>{if(!currentProject?.id)return toast('اف�
 (function(){const sync=()=>{const src=document.getElementById('ownerLabel'),dst=document.getElementById('saeedOwnerName');if(src&&dst&&src.textContent.trim())dst.textContent=src.textContent.trim();};document.addEventListener('DOMContentLoaded',sync);setTimeout(sync,500);setTimeout(sync,1600);})();
 </script>
 </body></html>
+
