@@ -231,6 +231,7 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
 #settingsScreen .settings-field input{width:100%;min-height:58px;border:1.5px solid #9d7740;border-radius:16px;background:linear-gradient(110deg,#33291b,#141518 65%,#211a10);color:#fff3dc;text-align:right;padding:13px 17px;font-size:17px;box-shadow:inset 0 2px 12px #0008,0 0 12px #d6a34b12}
 #settingsScreen .settings-field input:disabled{opacity:1;color:#e9d7b5;-webkit-text-fill-color:#e9d7b5}
 #settingsScreen .settings-field input::placeholder{color:#a99b83}
+#settingsScreen .settings-pin{margin-bottom:20px;border-bottom:0;padding-bottom:0}
 #settingsScreen .settings-save{min-height:62px;border:1px solid #ffe09a!important;border-radius:17px!important;background:linear-gradient(110deg,#8b6428,#ffe09a 48%,#b17b2e)!important;color:#17120a!important;font-size:19px;font-weight:1000;box-shadow:0 5px 20px #d5a44955,inset 0 1px 0 #fff7d9}
 #settingsScreen .settings-save span{margin-left:8px}
 #settingsScreen .settings-lock-note{display:flex;align-items:center;gap:9px;margin:15px 2px 17px;color:#e8c982;font-size:13px;line-height:1.8}
@@ -642,11 +643,11 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
  </div>
  <div class="simo-panel">
   <div id="authHome" class="login-card simo-card"><h2>مرحبًا بك</h2><p class="muted">منظومة إدارة مشاريع المؤسسة</p><button class="btn primary full" onclick="authScreen('register')">إنشاء حساب المالك</button><button class="btn outline full" style="margin-top:10px" onclick="authScreen('login')">تسجيل الدخول</button></div>
-  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال السعودي</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+966501763484" value="+966501763484" maxlength="16" dir="ltr"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">إرسال رمز التحقق</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز التحقق</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000"></div><button class="btn primary full" onclick="confirmOtp()">تأكيد الرمز</button></div></div>
+  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال التجريبي</label><input id="phone" inputmode="numeric" placeholder="0512312312" maxlength="10" value="0512312312"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">متابعة الدخول التجريبي</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز الدخول التجريبي</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="123456" value="123456"></div><button class="btn primary full" onclick="confirmOtp()">تأكيد الدخول</button></div></div>
   <div id="pendingAuth" class="login-card simo-card hidden"><h2>بانتظار اعتماد حساب المالك</h2><div id="pendingText" class="notice"></div><button class="btn outline full" onclick="refreshOwner()">إعادة التحقق</button><button class="btn primary full" style="margin-top:10px" onclick="logout()">تسجيل الخروج</button></div>
  </div>
 </div>
-
+<div id="appLock" class="hidden" style="position:fixed;inset:0;background:#252622;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px"><div class="login-card" style="width:min(100%,420px);text-align:center"><div style="font-size:38px;color:var(--gold)">🔒</div><h2 id="appLockTitle">قفل بيانات المؤسسة</h2><p id="appLockHint" class="muted">أدخل رمز المالك للمتابعة</p><div class="field" id="unlockPinWrap"><input id="unlockPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="رمز القفل" style="text-align:center;letter-spacing:8px"></div><div class="field hidden" id="firstPinWrap"><input id="firstOwnerPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" placeholder="أنشئ رمزًا من 6 إلى 12 رقمًا" style="text-align:center;letter-spacing:5px"></div><div class="field hidden" id="confirmFirstPinWrap"><input id="confirmFirstOwnerPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" placeholder="أكد الرمز الجديد" style="text-align:center;letter-spacing:5px"></div><button id="appLockAction" class="btn primary full" onclick="unlockApp()">فتح التطبيق</button><div id="lockError" class="notice hidden"></div><button class="btn outline full" style="margin-top:10px" onclick="logout()">تسجيل الخروج</button></div></div>
 <div id="appView" class="app hidden">
  <header class="topbar"><div class="brand"><svg viewBox="0 0 100 100" fill="none"><path d="M10 82V36L50 10L90 36V82H10Z" stroke="#C6A45C" stroke-width="5"/><path d="M27 82V43L50 28L73 43V82" stroke="#C6A45C" stroke-width="5"/><path d="M40 82V59H60V82" stroke="#C6A45C" stroke-width="5"/></svg><div><b>بن سليمان</b><small>للمقاولات</small></div></div><div class="top-actions"><span id="ownerLabel" class="muted"></span><button class="btn outline small" onclick="refreshCurrentPage()" title="تحديث الصفحة">↻ تحديث</button><button class="btn outline small" onclick="logout()">تسجيل الخروج</button></div></header>
  <main class="wrap">
@@ -765,6 +766,10 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
     <div class="settings-field"><label for="settingsOrg">اسم المؤسسة <span>▦</span></label><input id="settingsOrg" value="بن سليمان للمقاولات" disabled></div>
     <div class="settings-field"><label for="settingsPhone">حساب المالك <span>♙</span></label><input id="settingsPhone" disabled></div>
     <div class="settings-field"><label for="settingsIdentity">الهوية <span>◎</span></label><input id="settingsIdentity" value="أبيض وذهبي وفحمي" disabled></div>
+    <div class="settings-field settings-pin"><label for="ownerCurrentPin">الرمز الحالي <span>▣</span></label><input id="ownerCurrentPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="أدخل الرمز الحالي"></div>
+    <div class="settings-field settings-pin"><label for="ownerLockPin">الرمز الجديد <span>▣</span></label><input id="ownerLockPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" placeholder="6 إلى 12 رقمًا"></div>
+    <button class="btn primary full settings-save" onclick="saveOwnerLockPin()"><span aria-hidden="true">▣</span> تغيير رمز القفل</button>
+    <p class="settings-lock-note"><span aria-hidden="true">ⓘ</span> الرمز يتحقق منه خادم Firebase ولا يُحفظ في جهازك. تُقفل جلسة البيانات تلقائيًا بعد 5 دقائق من عدم النشاط أو عند إخفاء التطبيق.</p>
     <button class="btn outline full settings-logout" onclick="logout()"><span aria-hidden="true">↶</span> تسجيل الخروج</button>
    </div>
    <div class="settings-footer-art" aria-hidden="true">⌁　▥ ▥ ▥ ▥ ▥　⌁</div>
@@ -789,34 +794,36 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,getIdTokenResult} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
+import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-contracting.firebasestorage.app',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app),storage=getStorage(app);
+const callOwnerLockStatus=httpsCallable(functions,'ownerLockStatus');
+const callSetupOwnerPin=httpsCallable(functions,'setupOwnerPin');
+const callUnlockOwnerApp=httpsCallable(functions,'unlockOwnerApp');
+const callChangeOwnerPin=httpsCallable(functions,'changeOwnerPin');
+const callLockOwnerApp=httpsCallable(functions,'lockOwnerApp');
+const callRefreshOwnerSession=httpsCallable(functions,'refreshOwnerSession');
 auth.languageCode='ar';setPersistence(auth,browserLocalPersistence).catch(console.error);
 let confirmation=null,recaptcha=null,authMode='login',ownerName='',projects=[],workers=[],currentProject=null,currentPanel='overview',projectFilter='all';
 const phases=['أعمال الموقع والحفر','الأساسات','العزل وأعمال الردم','الأعمدة والهيكل الإنشائي','الأسقف','المباني والبلوك','أعمال الكهرباء والسباكة التأسيسية','اللياسة','العزل المائي والحراري','الأرضيات والكسوات','الأبواب والنوافذ والدهانات','التشطيبات النهائية والاستلام'];
 const $=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('ar-SA',{maximumFractionDigits:2}).format(Number(n||0))+' ريال';
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
-// الدخول محمي برقم الجوال ورمز SMS فقط، دون PIN أو جلسات قفل إضافية.
-// بيانات المالك المرجعية موجودة حصريًا في appConfig/owner؛ لا ننشئ أو نكتب وثيقة في users.
-let bsPendingOwner=null;
-window.bsAuthStage='بدء التحقق';
-async function bsFinishOwnerUnlock(){
- if(!bsPendingOwner) throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');
- const user=bsPendingOwner;
- $('demoNotice').classList.add('hidden');
- $('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';
- $('settingsPhone').value=user.phoneNumber||'';
- window.bsAuthStage='قراءة المشاريع من Firestore';
- await loadProjects();
- window.bsAuthStage='قراءة العمال من Firestore';
- await loadWorkers();
- renderProjects();renderFinance();renderWorkers();
- window.bsAuthStage='اكتمل تحميل البيانات';
-}
-
+// قفل بيانات حقيقي: جلسة فتح قصيرة محفوظة على الخادم، وليست في localStorage.
+let bsLastActivity=Date.now(),bsLocked=true,bsLockTimer=null,bsSessionTimer=null,bsPendingOwner=null,bsLockConfigured=false,bsLockBusy=false;
+const BS_SESSION_MS=5*60*1000;
+function bsShowLock(setup=false){bsLocked=true;clearInterval(bsLockTimer);clearInterval(bsSessionTimer);$('appLock').classList.remove('hidden');$('lockError').classList.add('hidden');$('unlockPinWrap').classList.toggle('hidden',setup);$('firstPinWrap').classList.toggle('hidden',!setup);$('confirmFirstPinWrap').classList.toggle('hidden',!setup);$('appLockTitle').textContent=setup?'إنشاء رمز حماية البيانات':'التطبيق مقفل';$('appLockHint').textContent=setup?'أنشئ رمزًا خاصًا بالمالك لحماية جميع بيانات المؤسسة.':'أدخل رمز المالك لفتح بيانات المؤسسة.';$('appLockAction').textContent=setup?'إنشاء الرمز وفتح التطبيق':'فتح التطبيق';setTimeout(()=>$(setup?'firstOwnerPin':'unlockPin').focus(),80)}
+function bsShowLockError(message){$('lockError').textContent=message;$('lockError').classList.remove('hidden')}
+async function bsFinishOwnerUnlock(){if(!bsPendingOwner)throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');const user=bsPendingOwner;await setDoc(doc(db,'users',user.uid),{uid:user.uid,phone:user.phoneNumber,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});$('demoNotice').classList.add('hidden');$('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';$('settingsPhone').value=user.phoneNumber||'';$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await loadData();$('appLock').classList.add('hidden');bsStartLockTimer();}
+async function bsActivateServerSession(){bsLocked=false;$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await bsFinishOwnerUnlock();}
+window.saveOwnerLockPin=async()=>{if(bsLockBusy)return;const currentPin=$('ownerCurrentPin').value.trim(),newPin=$('ownerLockPin').value.trim();if(!/^\d{6,12}$/.test(newPin))return toast('الرمز الجديد يجب أن يكون من 6 إلى 12 رقمًا.');if(!/^\d{6,12}$/.test(currentPin))return toast('أدخل الرمز الحالي الصحيح أولًا.');bsLockBusy=true;try{await callChangeOwnerPin({currentPin,newPin});$('ownerCurrentPin').value='';$('ownerLockPin').value='';toast('تم تغيير رمز الحماية، وسيُطلب الرمز الجديد لفتح التطبيق.');await bsLockApp();}catch(e){toast(e?.message||'تعذر تغيير رمز الحماية.')}finally{bsLockBusy=false}};
+window.unlockApp=async()=>{if(bsLockBusy)return;bsLockBusy=true;try{if(!bsLockConfigured){const pin=$('firstOwnerPin').value.trim(),confirm=$('confirmFirstOwnerPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('اختر رمزًا من 6 إلى 12 رقمًا.');if(pin!==confirm)throw new Error('تأكيد الرمز غير مطابق.');await callSetupOwnerPin({pin});bsLockConfigured=true;}else{const pin=$('unlockPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('أدخل الرمز المكون من 6 إلى 12 رقمًا.');await callUnlockOwnerApp({pin});}await bsActivateServerSession();}catch(e){bsLocked=true;try{await callLockOwnerApp({});}catch(_){}bsShowLockError(e?.message||'تعذر التحقق من الرمز.');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';}finally{bsLockBusy=false}};
+async function bsLockApp(){if(bsLocked||$('appView').classList.contains('hidden'))return;bsShowLock(false);projects=[];workers=[];currentProject=null;try{renderProjects();renderWorkers();renderFinance();await callLockOwnerApp({});}catch(e){console.warn('Server lock request failed; session expires automatically:',e)}$('unlockPin').value='';}
+function bsStartLockTimer(){clearInterval(bsLockTimer);clearInterval(bsSessionTimer);bsLockTimer=setInterval(()=>{if(Date.now()-bsLastActivity>=BS_SESSION_MS)bsLockApp()},5000);bsSessionTimer=setInterval(async()=>{if(bsLocked||!auth.currentUser)return;try{await callRefreshOwnerSession({});}catch(e){console.warn('Session renewal failed:',e);bsLockApp()}},60000)}
+['click','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(!bsLocked)bsLastActivity=Date.now()},{passive:true}));document.addEventListener('visibilitychange',()=>{if(document.hidden&&!bsLocked)bsLockApp()});window.addEventListener('pagehide',()=>{if(!bsLocked)bsLockApp()});
+window.refreshCurrentPage=async()=>{try{if(bsLocked)throw new Error('افتح القفل أولًا.');const active=document.querySelector('.screen.active')?.id||'homeScreen';await loadData();if(active==='projectDetailScreen'&&currentProject){currentProject=projects.find(x=>x.id===currentProject.id)||currentProject;renderProjectDetail()}else if(active==='projectsScreen')renderProjects();else if(active==='workersScreen')renderWorkers();else if(active==='financeScreen')renderFinance();toast('تم تحديث البيانات.')}catch(e){toast('تعذر تحديث البيانات: '+authError(e))}};
 
 // تصدير نسخة احتياطية مستقلة من بيانات الوضع التجريبي في هذا المتصفح قبل إيقافه.
 window.exportLegacyBrowserData=async function(){
@@ -833,49 +840,39 @@ window.exportLegacyBrowserData=async function(){
  }catch(e){toast('تعذر تصدير بيانات هذا المتصفح: '+(e.message||'خطأ غير معروف'))}
 };
 window.viewContractImage=async function(id){if(!id)return toast('لا توجد صورة عقد محفوظة.');await window.viewReceipt(id,currentProject?.contract?.imageUrl||'')};
-window.authScreen=function(mode){authMode=mode;$('authHome').classList.toggle('hidden',mode!=='home');$('authForm').classList.toggle('hidden',mode==='home');$('pendingAuth').classList.add('hidden');$('authTitle').textContent=mode==='register'?'إنشاء حساب المالك':'تسجيل الدخول';$('nameField').classList.toggle('hidden',mode!=='register');$('otpField').classList.add('hidden');$('authMsg').classList.add('hidden');$('phone').value='+966501763484';$('otp').value='';};
+window.authScreen=function(mode){authMode=mode;$('authHome').classList.toggle('hidden',mode!=='home');$('authForm').classList.toggle('hidden',mode==='home');$('pendingAuth').classList.add('hidden');$('authTitle').textContent=mode==='register'?'إنشاء حساب المالك':'تسجيل الدخول';$('nameField').classList.toggle('hidden',mode!=='register');$('otpField').classList.add('hidden');$('authMsg').classList.add('hidden');$('phone').value='';$('otp').value='';};
 function authMessage(m){$('authMsg').textContent=m;$('authMsg').classList.remove('hidden')}
-window.sendOtp=async()=>{let raw=$('phone').value.trim();let p=raw.replace(/\D/g,'');if(p.startsWith('966'))p=p.slice(3);else if(p.startsWith('0'))p=p.slice(1);if(!/^5\d{8}$/.test(p)){authMessage('أدخل الرقم بصيغة +9665XXXXXXXX أو 05XXXXXXXX.');return}const e164='+966'+p;if(authMode==='register'){ownerName=$('ownerName').value.trim();if(!ownerName){authMessage('أدخل اسم صاحب المؤسسة.');return}}
- try{if(recaptcha){await recaptcha.clear();recaptcha=null}$('recaptcha-container').innerHTML='';recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});await recaptcha.render();confirmation=await signInWithPhoneNumber(auth,e164,recaptcha);$('otpField').classList.remove('hidden');authMessage('أرسلنا رمز التحقق إلى '+e164+'.');}catch(e){authMessage(authError(e))}};
-function authError(e){let m={'auth/quota-exceeded':'تم تجاوز حصة رسائل SMS اليومية في Firebase.','auth/unauthorized-domain':'نطاق الموقع غير معتمد في Firebase.','auth/invalid-phone-number':'رقم الجوال غير صحيح.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقًا.','auth/captcha-check-failed':'فشل اختبار الحماية. أعد المحاولة.','auth/invalid-verification-code':'رمز التحقق غير صحيح.','auth/code-expired':'انتهت صلاحية الرمز.'};return m[e?.code]||('تعذر إكمال العملية: '+(e?.message||'خطأ غير معروف'))}
-window.confirmOtp=async()=>{if(!confirmation){authMessage('اطلب رمز التحقق أولًا.');return}try{await confirmation.confirm($('otp').value.trim())}catch(e){authMessage(authError(e))}};
-async function checkOwner(user){
+// دخول تجريبي عبر رقم الاختبار المضاف في Firebase Authentication > Phone numbers for testing.
+// Firebase لا يرسل SMS لهذا الرقم التجريبي، لكنه ينشئ جلسة Firebase Auth حقيقية
+// حتى تستمر صلاحيات Firestore وCloud Functions وقفل التطبيق كما هي.
+const DEMO_PHONE_LOCAL='0512312312';
+const DEMO_PHONE_E164='+966512312312';
+const DEMO_OTP='123456';
+window.sendOtp=async()=>{
+ const entered=$('phone').value.replace(/\D/g,'');
+ const normalized=entered.startsWith('966')?'0'+entered.slice(3):(entered.startsWith('5')?'0'+entered:entered);
+ if(normalized!==DEMO_PHONE_LOCAL){authMessage('الدخول التجريبي متاح فقط للرقم 0512312312.');return}
+ if(authMode==='register'){ownerName=$('ownerName').value.trim();if(!ownerName){authMessage('أدخل اسم صاحب المؤسسة.');return}}
  try{
-  window.bsAuthStage='تحديث بيانات جلسة المصادقة دون إرسال SMS';
-  const tokenInfo=await getIdTokenResult(user,true);
-  const tokenClaims=tokenInfo.claims||{};
-  const provider=tokenInfo.signInProvider||tokenClaims.firebase?.sign_in_provider||'';
-  const tokenPhone=tokenClaims.phone_number||'';
-  window.bsAuthDiagnostics={projectId:firebaseConfig.projectId,uidMatchesOwner:user.uid==='QtiYOPArQmWWtk19jdEHB4VAyNS2',provider,phoneMatchesOwner:tokenPhone==='+966501763484',tokenPhonePresent:!!tokenPhone};
-  if(user.uid!=='QtiYOPArQmWWtk19jdEHB4VAyNS2') throw new Error('حساب Firebase الحالي لا يطابق UID المالك المسجل.');
-  if(provider!=='phone') throw new Error('جلسة الدخول ليست موثقة بمزود الهاتف. قيمة المزود: '+(provider||'غير موجودة'));
-  if(tokenPhone!=='+966501763484') throw new Error('رقم الهاتف داخل رمز Firebase لا يطابق رقم المالك. الرقم الموجود: '+(tokenPhone||'غير موجود'));
-  window.bsAuthStage='قراءة وثيقة appConfig/owner بعد تحديث رمز المصادقة';
-  const snap=await getDoc(doc(db,'appConfig','owner'));
-  if(!snap.exists()) throw new Error('وثيقة appConfig/owner غير موجودة.');
-  const owner=snap.data();
-  window.bsAuthStage='مطابقة UID ورقم جوال المالك';
-  if(owner.uid!==user.uid||owner.phone!==user.phoneNumber){await signOut(auth);toast('هذا الحساب غير مخوّل.');return false;}
-  window.bsOwnerDisplayName=owner.name||'مالك المؤسسة';
-  bsPendingOwner=user;
-  $('authView').classList.add('hidden');
-  $('appView').classList.remove('hidden');
-  await bsFinishOwnerUnlock();
-  return true;
- }catch(e){
-  $('appView').classList.add('hidden');
-  $('authView').classList.remove('hidden');
-  $('pendingAuth').classList.remove('hidden');
-  $('authHome').classList.add('hidden');
-  $('authForm').classList.add('hidden');
-  const diag=window.bsAuthDiagnostics?('\n\nتشخيص آمن: المشروع '+window.bsAuthDiagnostics.projectId+' | UID مطابق: '+(window.bsAuthDiagnostics.uidMatchesOwner?'نعم':'لا')+' | مزود الدخول: '+(window.bsAuthDiagnostics.provider||'غير موجود')+' | رقم الهاتف مطابق: '+(window.bsAuthDiagnostics.phoneMatchesOwner?'نعم':'لا')):'';
-  $('pendingText').textContent='تعذر إكمال الدخول. المرحلة: '+(window.bsAuthStage||'غير محددة')+'\n\nالتفصيل: '+(e?.message||'خطأ غير معروف')+diag;
-  console.error('Owner sign-in stage failed:',window.bsAuthStage,e);
-  return false;
- }
-}
+  if(recaptcha){await recaptcha.clear();recaptcha=null}
+  $('recaptcha-container').innerHTML='';
+  recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
+  await recaptcha.render();
+  confirmation=await signInWithPhoneNumber(auth,DEMO_PHONE_E164,recaptcha);
+  $('otpField').classList.remove('hidden');
+  $('otp').value=DEMO_OTP;
+  authMessage('وضع الدخول التجريبي: أدخل الرمز 123456. لن تُرسل رسالة SMS إذا أُضيف الرقم كرقم اختباري في Firebase.');
+ }catch(e){authMessage(authError(e))}
+};
+function authError(e){let m={'auth/quota-exceeded':'تم تجاوز حصة رسائل SMS اليومية في Firebase.','auth/unauthorized-domain':'نطاق الموقع غير معتمد في Firebase.','auth/invalid-phone-number':'رقم الجوال غير صحيح.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقًا.','auth/captcha-check-failed':'فشل اختبار الحماية. أعد المحاولة.','auth/invalid-verification-code':'رمز التحقق غير صحيح.','auth/code-expired':'انتهت صلاحية الرمز.'};return m[e?.code]||('تعذر إكمال العملية: '+(e?.message||'خطأ غير معروف'))}
+window.confirmOtp=async()=>{
+ if(!confirmation){authMessage('اضغط متابعة الدخول التجريبي أولًا.');return}
+ if($('otp').value.trim()!==DEMO_OTP){authMessage('رمز الدخول التجريبي غير صحيح. الرمز المعتمد هو 123456.');return}
+ try{await confirmation.confirm(DEMO_OTP)}catch(e){authMessage(authError(e))}
+};
+async function checkOwner(user){try{const snap=await getDoc(doc(db,'appConfig','owner'));if(!snap.exists()){throw new Error('لم يتم إعداد حساب المالك في appConfig/owner.')}const owner=snap.data();if(owner.uid!==user.uid||owner.phone!==user.phoneNumber){await signOut(auth);toast('هذا الحساب غير مخوّل.');return false;}window.bsOwnerDisplayName=owner.name||'مالك المؤسسة';bsPendingOwner=user;$('authView').classList.add('hidden');$('appView').classList.remove('hidden');bsShowLock(false);const status=await callOwnerLockStatus({});bsLockConfigured=!!status.data?.configured;bsShowLock(!bsLockConfigured);return true;}catch(e){$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('pendingAuth').classList.remove('hidden');$('authHome').classList.add('hidden');$('authForm').classList.add('hidden');$('pendingText').textContent='تعذر التحقق من المالك أو من خدمة قفل Firebase. تأكد من نشر وظائف الحماية والقواعد.\n\nالتفصيل: '+(e?.message||'خطأ غير معروف');return false}}
 window.refreshOwner=()=>auth.currentUser?checkOwner(auth.currentUser):authScreen('login');
-window.logout=async()=>{try{bsPendingOwner=null;if(auth.currentUser)await signOut(auth);projects=[];workers=[];$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('pendingAuth').classList.add('hidden');$('authForm').classList.add('hidden');$('authHome').classList.remove('hidden')}catch(e){toast(authError(e))}};
+window.logout=async()=>{try{clearInterval(bsLockTimer);clearInterval(bsSessionTimer);try{if(auth.currentUser)await callLockOwnerApp({})}catch(_){}bsPendingOwner=null;bsLocked=true;$('appLock').classList.add('hidden');$('demoNotice').classList.add('hidden');if(auth.currentUser)await signOut(auth);projects=[];workers=[];$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('pendingAuth').classList.add('hidden');$('authForm').classList.add('hidden');$('authHome').classList.remove('hidden')}catch(e){toast(authError(e))}};
 onAuthStateChanged(auth,user=>{if(user)checkOwner(user);else{$('appView').classList.add('hidden');$('authView').classList.remove('hidden')}});
 async function loadData(){await Promise.all([loadProjects(),loadWorkers()]);renderProjects();renderFinance();renderWorkers()}
 async function loadProjects(){let s=await getDocs(collection(db,'projects'));projects=s.docs.map(d=>({...d.data(),id:d.id}))}
