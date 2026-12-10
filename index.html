@@ -642,7 +642,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
  </div>
  <div class="simo-panel">
   <div id="authHome" class="login-card simo-card"><h2>مرحبًا بك</h2><p class="muted">منظومة إدارة مشاريع المؤسسة</p><button class="btn primary full" onclick="authScreen('register')">إنشاء حساب المالك</button><button class="btn outline full" style="margin-top:10px" onclick="authScreen('login')">تسجيل الدخول</button></div>
-  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال السعودي</label><input id="phone" inputmode="numeric" placeholder="5XXXXXXXX" maxlength="10"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">إرسال رمز التحقق</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز التحقق</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000"></div><button class="btn primary full" onclick="confirmOtp()">تأكيد الرمز</button></div></div>
+  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال السعودي</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+966501763484" value="+966501763484" maxlength="16" dir="ltr"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">إرسال رمز التحقق</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز التحقق</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000"></div><button class="btn primary full" onclick="confirmOtp()">تأكيد الرمز</button></div></div>
   <div id="pendingAuth" class="login-card simo-card hidden"><h2>بانتظار اعتماد حساب المالك</h2><div id="pendingText" class="notice"></div><button class="btn outline full" onclick="refreshOwner()">إعادة التحقق</button><button class="btn primary full" style="margin-top:10px" onclick="logout()">تسجيل الخروج</button></div>
  </div>
 </div>
@@ -789,7 +789,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,getIdTokenResult} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-contracting.firebasestorage.app',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
@@ -833,15 +833,24 @@ window.exportLegacyBrowserData=async function(){
  }catch(e){toast('تعذر تصدير بيانات هذا المتصفح: '+(e.message||'خطأ غير معروف'))}
 };
 window.viewContractImage=async function(id){if(!id)return toast('لا توجد صورة عقد محفوظة.');await window.viewReceipt(id,currentProject?.contract?.imageUrl||'')};
-window.authScreen=function(mode){authMode=mode;$('authHome').classList.toggle('hidden',mode!=='home');$('authForm').classList.toggle('hidden',mode==='home');$('pendingAuth').classList.add('hidden');$('authTitle').textContent=mode==='register'?'إنشاء حساب المالك':'تسجيل الدخول';$('nameField').classList.toggle('hidden',mode!=='register');$('otpField').classList.add('hidden');$('authMsg').classList.add('hidden');$('phone').value='';$('otp').value='';};
+window.authScreen=function(mode){authMode=mode;$('authHome').classList.toggle('hidden',mode!=='home');$('authForm').classList.toggle('hidden',mode==='home');$('pendingAuth').classList.add('hidden');$('authTitle').textContent=mode==='register'?'إنشاء حساب المالك':'تسجيل الدخول';$('nameField').classList.toggle('hidden',mode!=='register');$('otpField').classList.add('hidden');$('authMsg').classList.add('hidden');$('phone').value='+966501763484';$('otp').value='';};
 function authMessage(m){$('authMsg').textContent=m;$('authMsg').classList.remove('hidden')}
-window.sendOtp=async()=>{let p=$('phone').value.replace(/\D/g,'');if(p.startsWith('0'))p=p.slice(1);if(p.startsWith('966'))p=p.slice(3);if(!/^5\d{8}$/.test(p)){authMessage('أدخل رقم جوال سعودي صحيح يبدأ بالرقم 5.');return}if(authMode==='register'){ownerName=$('ownerName').value.trim();if(!ownerName){authMessage('أدخل اسم صاحب المؤسسة.');return}}
- try{if(recaptcha){await recaptcha.clear();recaptcha=null}$('recaptcha-container').innerHTML='';recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});await recaptcha.render();confirmation=await signInWithPhoneNumber(auth,'+966'+p,recaptcha);$('otpField').classList.remove('hidden');authMessage('أرسلنا رمز التحقق إلى جوالك.');}catch(e){authMessage(authError(e))}};
+window.sendOtp=async()=>{let raw=$('phone').value.trim();let p=raw.replace(/\D/g,'');if(p.startsWith('966'))p=p.slice(3);else if(p.startsWith('0'))p=p.slice(1);if(!/^5\d{8}$/.test(p)){authMessage('أدخل الرقم بصيغة +9665XXXXXXXX أو 05XXXXXXXX.');return}const e164='+966'+p;if(authMode==='register'){ownerName=$('ownerName').value.trim();if(!ownerName){authMessage('أدخل اسم صاحب المؤسسة.');return}}
+ try{if(recaptcha){await recaptcha.clear();recaptcha=null}$('recaptcha-container').innerHTML='';recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});await recaptcha.render();confirmation=await signInWithPhoneNumber(auth,e164,recaptcha);$('otpField').classList.remove('hidden');authMessage('أرسلنا رمز التحقق إلى '+e164+'.');}catch(e){authMessage(authError(e))}};
 function authError(e){let m={'auth/quota-exceeded':'تم تجاوز حصة رسائل SMS اليومية في Firebase.','auth/unauthorized-domain':'نطاق الموقع غير معتمد في Firebase.','auth/invalid-phone-number':'رقم الجوال غير صحيح.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقًا.','auth/captcha-check-failed':'فشل اختبار الحماية. أعد المحاولة.','auth/invalid-verification-code':'رمز التحقق غير صحيح.','auth/code-expired':'انتهت صلاحية الرمز.'};return m[e?.code]||('تعذر إكمال العملية: '+(e?.message||'خطأ غير معروف'))}
 window.confirmOtp=async()=>{if(!confirmation){authMessage('اطلب رمز التحقق أولًا.');return}try{await confirmation.confirm($('otp').value.trim())}catch(e){authMessage(authError(e))}};
 async function checkOwner(user){
  try{
-  window.bsAuthStage='قراءة وثيقة appConfig/owner';
+  window.bsAuthStage='تحديث بيانات جلسة المصادقة دون إرسال SMS';
+  const tokenInfo=await getIdTokenResult(user,true);
+  const tokenClaims=tokenInfo.claims||{};
+  const provider=tokenInfo.signInProvider||tokenClaims.firebase?.sign_in_provider||'';
+  const tokenPhone=tokenClaims.phone_number||'';
+  window.bsAuthDiagnostics={projectId:firebaseConfig.projectId,uidMatchesOwner:user.uid==='QtiYOPArQmWWtk19jdEHB4VAyNS2',provider,phoneMatchesOwner:tokenPhone==='+966501763484',tokenPhonePresent:!!tokenPhone};
+  if(user.uid!=='QtiYOPArQmWWtk19jdEHB4VAyNS2') throw new Error('حساب Firebase الحالي لا يطابق UID المالك المسجل.');
+  if(provider!=='phone') throw new Error('جلسة الدخول ليست موثقة بمزود الهاتف. قيمة المزود: '+(provider||'غير موجودة'));
+  if(tokenPhone!=='+966501763484') throw new Error('رقم الهاتف داخل رمز Firebase لا يطابق رقم المالك. الرقم الموجود: '+(tokenPhone||'غير موجود'));
+  window.bsAuthStage='قراءة وثيقة appConfig/owner بعد تحديث رمز المصادقة';
   const snap=await getDoc(doc(db,'appConfig','owner'));
   if(!snap.exists()) throw new Error('وثيقة appConfig/owner غير موجودة.');
   const owner=snap.data();
@@ -859,7 +868,8 @@ async function checkOwner(user){
   $('pendingAuth').classList.remove('hidden');
   $('authHome').classList.add('hidden');
   $('authForm').classList.add('hidden');
-  $('pendingText').textContent='تعذر إكمال الدخول. المرحلة: '+(window.bsAuthStage||'غير محددة')+'\n\nالتفصيل: '+(e?.message||'خطأ غير معروف');
+  const diag=window.bsAuthDiagnostics?('\n\nتشخيص آمن: المشروع '+window.bsAuthDiagnostics.projectId+' | UID مطابق: '+(window.bsAuthDiagnostics.uidMatchesOwner?'نعم':'لا')+' | مزود الدخول: '+(window.bsAuthDiagnostics.provider||'غير موجود')+' | رقم الهاتف مطابق: '+(window.bsAuthDiagnostics.phoneMatchesOwner?'نعم':'لا')):'';
+  $('pendingText').textContent='تعذر إكمال الدخول. المرحلة: '+(window.bsAuthStage||'غير محددة')+'\n\nالتفصيل: '+(e?.message||'خطأ غير معروف')+diag;
   console.error('Owner sign-in stage failed:',window.bsAuthStage,e);
   return false;
  }
@@ -1192,4 +1202,3 @@ window.migrateProjectImages=async()=>{if(!currentProject?.id)return toast('اف�
 (function(){const sync=()=>{const src=document.getElementById('ownerLabel'),dst=document.getElementById('saeedOwnerName');if(src&&dst&&src.textContent.trim())dst.textContent=src.textContent.trim();};document.addEventListener('DOMContentLoaded',sync);setTimeout(sync,500);setTimeout(sync,1600);})();
 </script>
 </body></html>
-
