@@ -837,7 +837,7 @@ window.enableOwnerPushNotifications=async()=>{try{if(!('Notification'in window)|
 const BS_SESSION_MS=5*60*1000;
 function bsShowLock(setup=false){bsLocked=true;clearInterval(bsLockTimer);clearInterval(bsSessionTimer);$('appLock').classList.remove('hidden');if($('passkeyUnlockBtn'))$('passkeyUnlockBtn').classList.toggle('hidden',setup);$('lockError').classList.add('hidden');$('unlockPinWrap').classList.toggle('hidden',setup);$('firstPinWrap').classList.toggle('hidden',!setup);$('confirmFirstPinWrap').classList.toggle('hidden',!setup);$('appLockTitle').textContent=setup?'إنشاء رمز حماية البيانات':'التطبيق مقفل';$('appLockHint').textContent=setup?'أنشئ رمزًا خاصًا بالمالك لحماية جميع بيانات المؤسسة.':'أدخل رمز المالك لفتح بيانات المؤسسة.';$('appLockAction').textContent=setup?'إنشاء الرمز وفتح التطبيق':'فتح التطبيق';setTimeout(()=>$(setup?'firstOwnerPin':'unlockPin').focus(),80)}
 function bsShowLockError(message){$('lockError').textContent=message;$('lockError').classList.remove('hidden')}
-async function bsFinishOwnerUnlock(){if(!bsPendingOwner)throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');const user=bsPendingOwner;await setDoc(doc(db,'users',user.uid),{uid:user.uid,phone:user.phoneNumber,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});$('demoNotice').classList.add('hidden');$('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';$('settingsPhone').value=user.phoneNumber||'';$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await loadData();$('appLock').classList.add('hidden');bsStartLockTimer();}
+async function bsFinishOwnerUnlock(){if(!bsPendingOwner)throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');const user=bsPendingOwner;$('demoNotice').classList.add('hidden');$('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';$('settingsPhone').value=user.phoneNumber||'';$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await loadData();$('appLock').classList.add('hidden');bsStartLockTimer();}
 async function bsActivateServerSession(){bsLocked=false;$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await bsFinishOwnerUnlock();}
 window.saveOwnerLockPin=async()=>{if(bsLockBusy)return;const currentPin=$('ownerCurrentPin').value.trim(),newPin=$('ownerLockPin').value.trim();if(!/^\d{6,12}$/.test(newPin))return toast('الرمز الجديد يجب أن يكون من 6 إلى 12 رقمًا.');if(!/^\d{6,12}$/.test(currentPin))return toast('أدخل الرمز الحالي الصحيح أولًا.');bsLockBusy=true;try{await callChangeOwnerPin({currentPin,newPin});$('ownerCurrentPin').value='';$('ownerLockPin').value='';toast('تم تغيير رمز الحماية، وسيُطلب الرمز الجديد لفتح التطبيق.');await bsLockApp();}catch(e){toast(e?.message||'تعذر تغيير رمز الحماية.')}finally{bsLockBusy=false}};
 window.unlockApp=async()=>{if(bsLockBusy)return;bsLockBusy=true;try{if(!bsLockConfigured){const pin=$('firstOwnerPin').value.trim(),confirm=$('confirmFirstOwnerPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('اختر رمزًا من 6 إلى 12 رقمًا.');if(pin!==confirm)throw new Error('تأكيد الرمز غير مطابق.');await callSetupOwnerPin({pin});bsLockConfigured=true;}else{const pin=$('unlockPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('أدخل الرمز المكون من 6 إلى 12 رقمًا.');await callUnlockOwnerApp({pin});}await bsActivateServerSession();}catch(e){bsLocked=true;try{await callLockOwnerApp({});}catch(_){}bsShowLockError(e?.message||'تعذر التحقق من الرمز.');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';}finally{bsLockBusy=false}};
@@ -872,21 +872,13 @@ async function checkOwner(user){
  if(bsOwnerCheckPromise)return bsOwnerCheckPromise;
  bsOwnerCheckPromise=(async()=>{
   try{
-   // المرحلة 1: التحقق من هوية المالك عبر appConfig/owner فقط.
-   let snap;
-   try{snap=await getDoc(doc(db,'appConfig','owner'));}
-   catch(e){throw new Error('تعذر قراءة إعدادات المالك من Firestore: '+(e?.message||'خطأ غير معروف'));}
-   if(!snap.exists())throw new Error('لم يتم إعداد حساب المالك في appConfig/owner.');
-   const owner=snap.data();
-   if(owner.uid!==user.uid||owner.phone!==user.phoneNumber){await signOut(auth);toast('هذا الحساب غير مخوّل.');return false;}
-   window.bsOwnerDisplayName=owner.name||'مالك المؤسسة';
-   bsPendingOwner=user;
-   // المرحلة 2: معرفة ما إذا كان المالك قد أنشأ رمز الحماية من قبل.
+   // يتحقق الخادم من حساب المالك داخل users/admin دون قراءة مباشرة من المتصفح.
    let status;
    try{status=await callOwnerLockStatus({});}
-   catch(e){throw new Error('تم التحقق من هوية المالك، لكن تعذر الاستعلام عن حالة رمز الحماية. تأكد من نشر وظائف Firebase: '+(e?.message||'خطأ غير معروف'));}
+   catch(e){throw new Error('تعذر التحقق من حساب المالك من الخادم. تأكد من تحديث وظائف الحماية: '+(e?.message||'خطأ غير معروف'));}
+   window.bsOwnerDisplayName=status.data?.ownerName||'مالك المؤسسة';
+   bsPendingOwner=user;
    bsLockConfigured=status.data?.configured===true;
-   // لا تظهر بيانات التطبيق ولا يبدأ تحميلها قبل إظهار شاشة القفل.
    $('authView').classList.add('hidden');
    $('appView').classList.remove('hidden');
    bsShowLock(!bsLockConfigured);
