@@ -802,7 +802,7 @@ import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} fr
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 import {getMessaging,isSupported,getToken,onMessage} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js';
 const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-contracting.firebasestorage.app',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app),storage=getStorage(app,'gs://bin-sulaiman-contracting-storage-711880955839');
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app),storage=getStorage(app);
 const callOwnerLockStatus=httpsCallable(functions,'ownerLockStatus');
 const callSetupOwnerPin=httpsCallable(functions,'setupOwnerPin');
 const callUnlockOwnerApp=httpsCallable(functions,'unlockOwnerApp');
