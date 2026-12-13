@@ -643,7 +643,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
  </div>
  <div class="simo-panel">
   <div id="authHome" class="login-card simo-card"><h2>مرحبًا بك</h2><p class="muted">منظومة إدارة مشاريع المؤسسة</p><button class="btn primary full" onclick="authScreen('register')">إنشاء حساب المالك</button><button class="btn outline full" style="margin-top:10px" onclick="authScreen('login')">تسجيل الدخول</button></div>
-  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال السعودي</label><input id="phone" inputmode="numeric" placeholder="5XXXXXXXX" maxlength="10"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">إرسال رمز التحقق</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز التحقق</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000"></div><button class="btn primary full" onclick="confirmOtp()">تأكيد الرمز</button></div></div>
+  <div id="authForm" class="login-card simo-card hidden"><button class="back" onclick="authScreen('home')">← رجوع</button><h2 id="authTitle">تسجيل الدخول</h2><div id="authMsg" class="notice hidden"></div><div id="nameField" class="field hidden"><label>اسم صاحب المؤسسة</label><input id="ownerName" placeholder="الاسم الكامل"></div><div class="field"><label>رقم الجوال السعودي</label><input id="phone" inputmode="numeric" placeholder="5XXXXXXXX" maxlength="10"></div><div id="recaptcha-container" class="recaptcha"></div><button id="sendOtp" class="btn primary full" onclick="sendOtp()">إرسال رمز التحقق</button><div id="otpField" class="hidden"><div class="field" style="margin-top:14px"><label>رمز التحقق</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000"></div><button id="confirmOtpBtn" class="btn primary full" onclick="confirmOtp()">تأكيد الرمز</button></div></div>
   <div id="pendingAuth" class="login-card simo-card hidden"><h2>بانتظار اعتماد حساب المالك</h2><div id="pendingText" class="notice"></div><button class="btn outline full" onclick="refreshOwner()">إعادة التحقق</button><button class="btn primary full" style="margin-top:10px" onclick="logout()">تسجيل الخروج</button></div>
  </div>
 </div>
@@ -820,8 +820,59 @@ function authMessage(m){$('authMsg').textContent=m;$('authMsg').classList.remove
 window.sendOtp=async()=>{let p=$('phone').value.replace(/\D/g,'');if(p.startsWith('0'))p=p.slice(1);if(p.startsWith('966'))p=p.slice(3);if(!/^5\d{8}$/.test(p)){authMessage('أدخل رقم جوال سعودي صحيح يبدأ بالرقم 5.');return}if(authMode==='register'){ownerName=$('ownerName').value.trim();if(!ownerName){authMessage('أدخل اسم صاحب المؤسسة.');return}}
  try{if(recaptcha){await recaptcha.clear();recaptcha=null}$('recaptcha-container').innerHTML='';recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});await recaptcha.render();confirmation=await signInWithPhoneNumber(auth,'+966'+p,recaptcha);$('otpField').classList.remove('hidden');authMessage('أرسلنا رمز التحقق إلى جوالك.');}catch(e){authMessage(authError(e))}};
 function authError(e){let m={'auth/quota-exceeded':'تم تجاوز حصة رسائل SMS اليومية في Firebase.','auth/unauthorized-domain':'نطاق الموقع غير معتمد في Firebase.','auth/invalid-phone-number':'رقم الجوال غير صحيح.','auth/too-many-requests':'محاولات كثيرة. حاول لاحقًا.','auth/captcha-check-failed':'فشل اختبار الحماية. أعد المحاولة.','auth/invalid-verification-code':'رمز التحقق غير صحيح.','auth/code-expired':'انتهت صلاحية الرمز.'};return m[e?.code]||('تعذر إكمال العملية: '+(e?.message||'خطأ غير معروف'))}
-window.confirmOtp=async()=>{if(!confirmation){authMessage('اطلب رمز التحقق أولًا.');return}const code=$('otp').value.trim();if(!/^\\d{6}$/.test(code)){authMessage('أدخل رمز التحقق المكوّن من 6 أرقام.');return}try{await confirmation.confirm(code)}catch(e){authMessage(authError(e))}};
-async function checkOwner(user){try{let s=await getDoc(doc(db,'appConfig','owner'));if(!s.exists()){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');$('authHome').classList.add('hidden');$('authForm').classList.add('hidden');$('pendingAuth').classList.remove('hidden');$('pendingText').textContent=`UID حساب المالك:\n${user.uid}\n\nيجب اعتماد هذا الحساب في Firestore داخل appConfig/owner، مع الحقل uid ورقم phone المطابق.`;return false}let o=s.data();if(o.uid!==user.uid||o.phone!==user.phoneNumber){await signOut(auth);toast('هذا الحساب غير مخوّل.');return false}await setDoc(doc(db,'users',user.uid),{uid:user.uid,phone:user.phoneNumber,name:o.name||ownerName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});isDemoMode=false;$('demoNotice').classList.add('hidden');$('ownerLabel').textContent=o.name||'المالك';$('settingsPhone').value=user.phoneNumber||'';$('authView').classList.add('hidden');$('appView').classList.remove('hidden');await loadData();bsLastActivity=Date.now();bsStartLockTimer();return true}catch(e){$('authView').classList.remove('hidden');$('pendingAuth').classList.remove('hidden');$('authHome').classList.add('hidden');$('authForm').classList.add('hidden');$('pendingText').textContent=`لم يتم اعتماد حساب المالك بعد، أو أن قراءة مستند الاعتماد غير متاحة.\nUID الحساب: ${user.uid}\nالمسار المطلوب في Firestore: appConfig/owner\nالحقول المطلوبة: uid و phone و name.\n\nالتفصيل: ${authError(e)}`;return false}}
+window.confirmOtp=async()=>{if(!confirmation){authMessage('اطلب رمز التحقق أولًا.');return}const code=$('otp').value.trim();if(!/^\\d{6}$/.test(code)){authMessage('أدخل رمز التحقق المكوّن من 6 أرقام.');return}const btn=$('confirmOtpBtn');if(btn){btn.disabled=true;btn.textContent='جارٍ التحقق...'}authMessage('جارٍ التحقق من الرمز وفتح حسابك...');try{await confirmation.confirm(code);authMessage('تم التحقق بنجاح. جارٍ فتح التطبيق...')}catch(e){authMessage(authError(e))}finally{if(btn){btn.disabled=false;btn.textContent='تأكيد الرمز'}}};
+let ownerCheckInProgress=false;
+async function checkOwner(user){
+ if(ownerCheckInProgress)return false;
+ ownerCheckInProgress=true;
+ try{
+  const s=await getDoc(doc(db,'appConfig','owner'));
+  if(!s.exists()){
+   $('authView').classList.remove('hidden');$('appView').classList.add('hidden');
+   $('authHome').classList.add('hidden');$('authForm').classList.add('hidden');
+   $('pendingAuth').classList.remove('hidden');
+   $('pendingText').textContent=`UID حساب المالك:\n${user.uid}\n\nيجب اعتماد هذا الحساب في Firestore داخل appConfig/owner، مع الحقل uid ورقم phone المطابق.`;
+   return false;
+  }
+  const o=s.data();
+  if(o.uid!==user.uid||o.phone!==user.phoneNumber){
+   await signOut(auth);toast('هذا الحساب غير مخوّل.');return false;
+  }
+
+  // افتح التطبيق فور التأكد من هوية المالك؛ لا تنتظر مزامنة البيانات أو إنشاء users.
+  isDemoMode=false;
+  $('demoNotice').classList.add('hidden');
+  $('ownerLabel').textContent=o.name||'المالك';
+  $('settingsPhone').value=user.phoneNumber||'';
+  $('authView').classList.add('hidden');
+  $('pendingAuth').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  bsLastActivity=Date.now();
+  bsStartLockTimer();
+
+  // العمليات الثانوية تعمل بالخلفية حتى لا تبقى شاشة الدخول معلّقة.
+  setDoc(doc(db,'users',user.uid),{
+   uid:user.uid,phone:user.phoneNumber,
+   name:o.name||ownerName||'مالك المؤسسة',
+   role:'owner',updatedAt:serverTimestamp()
+  },{merge:true}).catch(e=>console.warn('users profile sync:',e));
+
+  loadData().catch(e=>{
+   console.error('background data load:',e);
+   toast('تم تسجيل الدخول، لكن تعذّر تحميل بعض البيانات. تحقق من صلاحيات Firestore ثم حدّث الصفحة.');
+  });
+  return true;
+ }catch(e){
+  $('authView').classList.remove('hidden');
+  $('pendingAuth').classList.remove('hidden');
+  $('authHome').classList.add('hidden');
+  $('authForm').classList.add('hidden');
+  $('pendingText').textContent=`تعذر التحقق من اعتماد حساب المالك.\nUID الحساب: ${user.uid}\nالمسار المطلوب في Firestore: appConfig/owner\nالحقول المطلوبة: uid و phone و name.\n\nالتفصيل: ${authError(e)}`;
+  return false;
+ }finally{
+  ownerCheckInProgress=false;
+ }
+}
 window.refreshOwner=()=>auth.currentUser?checkOwner(auth.currentUser):authScreen('login');
 window.logout=async()=>{try{clearInterval(bsLockTimer);bsLocked=false;$('appLock').classList.add('hidden');isDemoMode=false;$('demoNotice').classList.add('hidden');if(auth.currentUser)await signOut(auth);projects=[];workers=[];$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('pendingAuth').classList.add('hidden');$('authForm').classList.add('hidden');$('authHome').classList.remove('hidden')}catch(e){toast(authError(e))}};
 onAuthStateChanged(auth,user=>{if(user)checkOwner(user);else{$('appView').classList.add('hidden');$('authView').classList.remove('hidden')}});
