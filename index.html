@@ -951,6 +951,8 @@ $('projectForm').addEventListener('submit',async e=>{
   const imageId=bsId(),imagePath=bsProjectImagePath(projectRef.id,'contracts',imageId,contractFile.name);
   failureStage='رفع صورة العقد إلى Firebase Storage';
   const imageUrl=await bsUploadImage(imagePath,contractFile);data.contract.imageId=imageId;data.contract.imagePath=imagePath;data.contract.imageUrl=imageUrl;data.contract.storage='firebase-storage';
+  failureStage='تجديد جلسة المالك قبل حفظ المشروع';
+  await callRefreshOwnerSession({});
   failureStage='حفظ بيانات المشروع في Firestore';
   try{await setDoc(projectRef,data)}catch(saveError){try{await bsDeleteStorageImage(imagePath)}catch(cleanupError){console.warn('Diagnostic: failed to clean up contract image after Firestore save failure:',cleanupError)}throw saveError}
   failureStage='التحقق من قراءة المشروع من Firestore';
