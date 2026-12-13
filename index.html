@@ -811,6 +811,11 @@ import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from 'https://w
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 import {getMessaging,isSupported,getToken,onMessage} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js';
 const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-contracting.firebasestorage.app',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
+const BS_VAPID_PUBLIC_KEY='BPUT0X84eW8CuQ4TAanS5yVFm31LMEPemSSr-N7TwxBsEbYTddNv641Jeq96ombs12e1E10NmO4wwyFNx6LGC24';
+const BS_APP_BASE='/bin-sulaiman-contracting/';
+const BS_PASSKEY_RP_ID='bab358208-source.github.io';
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app),storage=getStorage(app);auth.languageCode='ar';setPersistence(auth,browserLocalPersistence).catch(console.error);
 const callOwnerLockStatus=httpsCallable(functions,'ownerLockStatus');
 const callSetupOwnerPin=httpsCallable(functions,'setupOwnerPin');
 const callUnlockOwnerApp=httpsCallable(functions,'unlockOwnerApp');
@@ -822,11 +827,6 @@ const callFinishPasskeyRegistration=httpsCallable(functions,'finishOwnerPasskeyR
 const callBeginPasskeyAuthentication=httpsCallable(functions,'beginOwnerPasskeyAuthentication');
 const callFinishPasskeyAuthentication=httpsCallable(functions,'finishOwnerPasskeyAuthentication');
 const callRegisterPushToken=httpsCallable(functions,'registerOwnerPushToken');
-const BS_VAPID_PUBLIC_KEY='BPUT0X84eW8CuQ4TAanS5yVFm31LMEPemSSr-N7TwxBsEbYTddNv641Jeq96ombs12e1E10NmO4wwyFNx6LGC24';
-const BS_APP_BASE='/bin-sulaiman-contracting/';
-const BS_PASSKEY_RP_ID='bab358208-source.github.io';
-
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app),storage=getStorage(app);auth.languageCode='ar';setPersistence(auth,browserLocalPersistence).catch(console.error);
 let confirmation=null,recaptcha=null,authMode='login',ownerName='',projects=[],workers=[],currentProject=null,currentPanel='overview',projectFilter='all';
 let isDemoMode=false;
 function demoRead(key){try{return JSON.parse(localStorage.getItem('bs_demo_'+key)||'[]')}catch(e){return []}}
