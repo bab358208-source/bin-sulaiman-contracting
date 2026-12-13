@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#252622">
@@ -796,8 +796,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-
 import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
-const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-files',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);auth.languageCode='ar';setPersistence(auth,browserLocalPersistence).catch(console.error);
+const firebaseConfig={apiKey:'AIzaSyB6aZ6d8VbjHkHsjRF53kVHQvg2gjvqLwA',authDomain:'bin-sulaiman-contracting.firebaseapp.com',projectId:'bin-sulaiman-contracting',storageBucket:'bin-sulaiman-contracting.firebasestorage.app',messagingSenderId:'711880955839',appId:'1:711880955839:web:0dd0832478a4a7cca1330a'};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app,"gs://bin-sulaiman-files");auth.languageCode='ar';setPersistence(auth,browserLocalPersistence).catch(console.error);
 let confirmation=null,recaptcha=null,authMode='login',ownerName='',projects=[],workers=[],currentProject=null,currentPanel='overview',projectFilter='all';
 const DEMO_PHONE='512312312';
 const DEMO_CODE='123456';
