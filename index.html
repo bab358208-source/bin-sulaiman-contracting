@@ -926,6 +926,7 @@ $('projectForm').addEventListener('submit',async e=>{
  if(contractFile.size>12*1024*1024){toast('حجم صورة العقد يجب ألا يتجاوز 12 ميجابايت.');return}
  const submitBtn=$('projectForm').querySelector('button[type="submit"]');
  submitBtn.disabled=true;submitBtn.textContent='جارٍ التحقق من بيانات المشروع والعقد...';
+ let failureStage='التحقق من بيانات المشروع';
  try{
   if(bsPendingContractFile===contractFile&&bsPendingContractPromise){try{await bsPendingContractPromise}catch(_){}}
   const contractNumber=$('pContractNumber').value.trim();
@@ -948,8 +949,11 @@ $('projectForm').addEventListener('submit',async e=>{
   if(window.bsGpsPoint){data.latitude=window.bsGpsPoint.latitude;data.longitude=window.bsGpsPoint.longitude;window.bsGpsPoint=null}
   const projectRef=doc(collection(db,'projects'));
   const imageId=bsId(),imagePath=bsProjectImagePath(projectRef.id,'contracts',imageId,contractFile.name);
+  failureStage='رفع صورة العقد إلى Firebase Storage';
   const imageUrl=await bsUploadImage(imagePath,contractFile);data.contract.imageId=imageId;data.contract.imagePath=imagePath;data.contract.imageUrl=imageUrl;data.contract.storage='firebase-storage';
-  try{await setDoc(projectRef,data)}catch(saveError){await bsDeleteStorageImage(imagePath);throw saveError}
+  failureStage='حفظ بيانات المشروع في Firestore';
+  try{await setDoc(projectRef,data)}catch(saveError){try{await bsDeleteStorageImage(imagePath)}catch(cleanupError){console.warn('Diagnostic: failed to clean up contract image after Firestore save failure:',cleanupError)}throw saveError}
+  failureStage='التحقق من قراءة المشروع من Firestore';
   let createdProject;
   try{const createdSnap=await getDoc(projectRef);if(!createdSnap.exists())throw new Error('تعذر تأكيد حفظ المشروع في قاعدة البيانات.');createdProject={id:createdSnap.id,...createdSnap.data()}}
   catch(readError){console.warn('Project saved but confirmation read failed:',readError);await loadProjects();createdProject=projects.find(p=>p.id===projectRef.id);if(!createdProject)throw readError}
@@ -957,7 +961,7 @@ $('projectForm').addEventListener('submit',async e=>{
   $('projectForm').reset();bsPendingContractFile=null;bsPendingContractOcr=null;bsPendingContractPromise=null;
   if($('pGpsMessage'))$('pGpsMessage').textContent='';if($('pGpsMap'))$('pGpsMap').innerHTML='';if($('contractOcrPreview'))$('contractOcrPreview').classList.add('hidden');
   hideCreateProject();renderProjects();toast('تم إنشاء المشروع وحفظ بيانات العقد وصورته في Firebase Storage.');openProject(projectRef.id)
- }catch(err){toast('تعذر إنشاء المشروع أو حفظ صورة العقد: '+authError(err))}
+ }catch(err){const diagnosticCode=err?.code||'غير متاح';console.error('Project creation diagnostic',{stage:failureStage,code:diagnosticCode,message:err?.message||'خطأ غير معروف',error:err});toast('فشل الحفظ | المرحلة: '+failureStage+' | الرمز: '+diagnosticCode+' | '+authError(err))}
  finally{submitBtn.disabled=false;submitBtn.textContent='حفظ المشروع'}
 });
 window.openProject=id=>{const key=String(id??'');const found=projects.find(p=>String(p.id)===key);if(!found){toast('لم يتم العثور على ملف المشروع. حدّث قائمة المشاريع وحاول مرة أخرى.');return false;}currentProject=found;try{bsEnsureConstruction(currentProject);currentPanel='overview';openSection('projectDetailScreen');renderProjectDetail();window.scrollTo({top:0,behavior:'smooth'});return true;}catch(e){console.error('openProject:',e);$('projectDetail').innerHTML='<div class="notice">تعذر تجهيز ملف المشروع: '+esc(e?.message||'خطأ غير معروف')+'</div>';toast('تعذر فتح ملف المشروع. راجع رسالة الخطأ داخل الملف.');return false;}};
