@@ -751,7 +751,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
    <input id="projectSearch" class="search" placeholder="ابحث برقم المشروع أو الاسم أو المالك" oninput="renderProjects()">
    <div class="filters" id="projectFilters"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">الكل</button><button class="filter" data-filter="active" onclick="setFilter('active',this)">قيد التنفيذ</button><button class="filter" data-filter="near" onclick="setFilter('near',this)">قريب التسليم</button><button class="filter" data-filter="late" onclick="setFilter('late',this)">متأخرة</button><button class="filter" data-filter="paused" onclick="setFilter('paused',this)">متوقفة</button><button class="filter" data-filter="done" onclick="setFilter('done',this)">سابقة</button></div>
    <div id="projectsList" class="project-list"></div>
-   <div id="createProjectBox" class="card hidden" style="margin-top:15px"><div class="section-head"><h2>إنشاء مشروع جديد</h2><button class="back" onclick="hideCreateProject()">إغلاق ×</button></div><form id="projectForm"><div class="row"><div class="field"><label>رقم المشروع (يدوي وفريد) *</label><input id="pNumber" required placeholder="BS-004"></div><div class="field"><label>اسم المشروع *</label><input id="pName" required placeholder="اسم المشروع"></div></div><div class="row"><div class="field"><label>اسم المالك *</label><input id="pClient" required></div><div class="field"><label>رقم جوال المالك</label><input id="pPhone" inputmode="tel"></div></div><div class="row"><div class="field"><label>نوع المشروع</label><select id="pType"><option>عمارة سكنية</option><option>فيلا سكنية</option><option>مبنى تجاري</option><option>مستودع</option><option>أخرى</option></select></div><div class="field"><label>قيمة العقد (ريال)</label><input id="pValue" type="number" min="0" value="0"></div></div><div class="row"><div class="field"><label>عدد الأدوار</label><input id="pFloors" type="number" min="1" max="30" value="3"></div><div class="field"><label>المهندس المشرف</label><input id="pEngineer"></div></div><div class="inline-form" style="margin-top:12px"><h3>العقد</h3><p class="muted">ارفع صورة العقد ليقرأ النظام رقم العقد وتاريخ إنشائه واسم المالك فقط، ثم يحفظ الصورة والبيانات ضمن سجل العقد في المشروع.</p><div class="field"><label>العقد (صورة) *</label><input id="pContractImage" type="file" accept="image/*" capture="environment" required></div><div id="contractOcrStatus" class="muted" role="status" style="margin:8px 0"></div><div id="contractOcrPreview" class="notice hidden"></div><div class="row"><div class="field"><label for="pContractNumber">رقم العقد *</label><input id="pContractNumber" type="text" maxlength="150" required placeholder="أدخل رقم العقد كما هو مكتوب"></div><div class="field"><label for="pContractDate">تاريخ العقد *</label><input id="pContractDate" type="text" maxlength="50" required placeholder="مثال: 2026/12/09"></div></div><div class="field"><label for="pContractOwner">اسم مالك العقد *</label><input id="pContractOwner" type="text" maxlength="200" required placeholder="الاسم كما يظهر في العقد"></div><p class="muted">الحقول الثلاثة إلزامية. إذا لم يتمكن النظام من قراءتها آليًا، أدخلها يدويًا قبل حفظ المشروع.</p></div><div class="row"><div class="field"><label>تاريخ البداية</label><input id="pStart" type="date"></div><div class="field"><label>تاريخ التسليم</label><input id="pEnd" type="date"></div></div><div class="field"><label>موقع المشروع على الخريطة</label><div id="pLocation" class="muted">حدد موقع المشروع من زر تحديد الموقع أدناه.</div></div><div class="field"><label>ملاحظات</label><textarea id="pNotes"></textarea></div><button class="btn primary full" type="submit">حفظ المشروع</button></form></div>
+   <div id="createProjectBox" class="card hidden" style="margin-top:15px"><div class="section-head"><h2>إنشاء مشروع جديد</h2><button class="back" onclick="hideCreateProject()">إغلاق ×</button></div><form id="projectForm"><div class="row"><div class="field"><label>رقم المشروع (يدوي وفريد) *</label><input id="pNumber" required placeholder="BS-004"></div><div class="field"><label>اسم المشروع *</label><input id="pName" required placeholder="اسم المشروع"></div></div><div class="row"><div class="field"><label>اسم المالك *</label><input id="pClient" required></div><div class="field"><label>رقم جوال المالك</label><input id="pPhone" inputmode="tel"></div></div><div class="row"><div class="field"><label>نوع المشروع</label><select id="pType"><option>عمارة سكنية</option><option>فيلا سكنية</option><option>مبنى تجاري</option><option>مستودع</option><option>أخرى</option></select></div><div class="field"><label>قيمة العقد (ريال)</label><input id="pValue" type="number" min="0" value="0"></div></div><div class="row"><div class="field"><label>عدد الأدوار</label><input id="pFloors" type="number" min="1" max="30" value="3"></div><div class="field"><label>المهندس المشرف</label><input id="pEngineer"></div></div><div class="inline-form" style="margin-top:12px"><h3>العقد</h3><p class="muted">أرفق صورة العقد، وأدخل بياناته يدويًا. لن تتم قراءة الصورة أو استخراج بيانات منها آليًا.</p><div class="field"><label>العقد (صورة) *</label><input id="pContractImage" type="file" accept="image/*" capture="environment" required></div><div class="row"><div class="field"><label for="pContractNumber">رقم العقد *</label><input id="pContractNumber" type="text" maxlength="150" required placeholder="أدخل رقم العقد كما هو مكتوب"></div><div class="field"><label for="pContractDate">تاريخ العقد *</label><input id="pContractDate" type="text" maxlength="50" required placeholder="مثال: 2026/12/09"></div></div><div class="field"><label for="pContractOwner">اسم مالك العقد *</label><input id="pContractOwner" type="text" maxlength="200" required placeholder="الاسم كما يظهر في العقد"></div><p class="muted">الحقول الثلاثة إلزامية. إذا لم يتمكن النظام من قراءتها آليًا، أدخلها يدويًا قبل حفظ المشروع.</p></div><div class="row"><div class="field"><label>تاريخ البداية</label><input id="pStart" type="date"></div><div class="field"><label>تاريخ التسليم</label><input id="pEnd" type="date"></div></div><div class="field"><label>موقع المشروع على الخريطة</label><div id="pLocation" class="muted">حدد موقع المشروع من زر تحديد الموقع أدناه.</div></div><div class="field"><label>ملاحظات</label><textarea id="pNotes"></textarea></div><button class="btn primary full" type="submit">حفظ المشروع</button></form></div>
   </section>
   <section id="projectDetailScreen" class="screen"><button class="back" onclick="openSection('projectsScreen')">← قائمة المشاريع</button><div id="projectDetail"></div></section>
   <section id="workersScreen" class="screen"><div class="workers-cinema"><div class="workers-topline"><button class="back" onclick="goHome()">← الرئيسية</button></div><div class="workers-heading"><div class="workers-titleplate">العمال</div><span class="workers-subtitle">ملفات العمال وربطهم بالمشاريع</span></div><svg class="workers-scene" viewBox="0 0 760 250" aria-hidden="true"><defs><linearGradient id="wkGold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#76501e"/><stop offset=".5" stop-color="#ffe5a0"/><stop offset="1" stop-color="#8a6127"/></linearGradient><linearGradient id="wkVest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d77d"/><stop offset="1" stop-color="#9a6825"/></linearGradient><filter id="wkGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M0 218H760" stroke="#b58b4b" stroke-width="2" opacity=".6"/><g fill="#17191b" stroke="#765b32" stroke-width="2"><path d="M35 218V133H95V218M105 218V158H147V218M612 218V142H663V218M674 218V169H733V218"/></g><g transform="translate(275 20)" stroke="#d9b56d" stroke-width="4" stroke-linejoin="round"><path d="M25 62Q28 25 72 25Q116 25 119 62Z" fill="#b98532"/><path d="M18 62H126" stroke="#ffe4a0" stroke-width="7"/><path d="M42 65Q72 52 102 65L112 113L103 170H40L31 113Z" fill="url(#wkVest)"/><path d="M48 69L72 93L96 69" fill="none" stroke="#fff0b9" stroke-width="5"/><path d="M48 92L20 132L3 168M96 92L124 132L142 168" fill="none" stroke="#c6a45c" stroke-width="15" stroke-linecap="round"/><path d="M48 169L42 220M96 169L104 220" stroke="#8b8170" stroke-width="17" stroke-linecap="round"/><path d="M25 220H51M91 220H119" stroke="#d7b36e" stroke-width="9" stroke-linecap="round"/><path d="M55 99H90M72 94V166" stroke="#fff0b9" stroke-width="3" opacity=".85"/></g><g stroke="#c69a50" stroke-width="4" fill="none" filter="url(#wkGlow)"><path d="M535 215V32M520 215L535 32L550 215M525 78H545M516 32H680M535 32L590 13L680 32M660 32V87"/><path d="M675 87H690" stroke-width="3"/></g><ellipse cx="380" cy="231" rx="345" ry="12" fill="#e0ad54" opacity=".24" filter="url(#wkGlow)"/></svg><div class="workers-groundglow"></div></div><div class="workers-actions"><button class="btn primary small" onclick="toggleWorkerForm()">＋ إضافة عامل</button></div><div id="workerFormBox" class="inline-form hidden"><div class="row"><div class="field"><label>اسم العامل</label><input id="wName"></div><div class="field"><label>رقم الجوال</label><input id="wPhone"></div></div><div class="row"><div class="field"><label>المهنة</label><input id="wJob" placeholder="نجار، حداد، عامل..."></div><div class="field"><label>الأجر اليومي (ريال)</label><input id="wWage" type="number" min="0"></div></div><button class="btn primary full" onclick="saveWorker()">حفظ العامل</button></div><div id="workersList"></div><div class="section-head workers-available-heading" style="margin-top:22px"><h2>العمال المتاحون</h2><span class="muted">غير الموجهين لأي مشروع</span></div><div id="availableWorkersList"></div></section>
@@ -880,7 +880,7 @@ function calcProgress(p){let arr=p.phases||[];if(!arr.length)return 0;let vals=a
 function statusOf(p){if(p.status==='done')return 'done';if(p.status==='paused')return 'paused';let today=new Date().toISOString().slice(0,10);if(p.endDate&&p.endDate<today)return 'late';if(p.endDate){let d=(new Date(p.endDate)-new Date(today))/(86400000);if(d>=0&&d<=30)return 'near'}return 'active'}
 function statusText(s){return ({active:'قيد التنفيذ',near:'قريب التسليم',late:'متأخرة',paused:'متوقفة',done:'سابقة'})[s]||'قيد التنفيذ'}
 window.renderProjects=()=>{let q=($('projectSearch')?.value||'').trim().toLowerCase();let filtered=projects.filter(p=>[p.number,p.name,p.client].join(' ').toLowerCase().includes(q)).filter(p=>projectFilter==='all'||statusOf(p)===projectFilter);$('countAll').textContent=projects.length;$('countActive').textContent=projects.filter(p=>statusOf(p)==='active'||statusOf(p)==='near').length;$('countLate').textContent=projects.filter(p=>statusOf(p)==='late').length;$('projectsList').innerHTML=filtered.length?filtered.map(p=>{let st=statusOf(p),pr=calcProgress(p);return `<article class="project-card"><div class="split"><span class="number">${esc(p.number)}</span><span class="badge ${st==='late'?'red':st==='done'?'blue':st==='active'?'green':''}">${statusText(st)}</span></div><h3>${esc(p.name)}</h3><div class="muted">مالك المشروع: ${esc(p.client||'—')}</div><div class="split" style="margin:13px 0 7px"><span class="muted">نسبة الإنجاز</span><b>${pr}%</b></div><div class="progress"><i style="width:${pr}%"></i></div><button type="button" class="btn outline full small" style="margin-top:13px" data-project-id="${esc(p.id)}" onclick="window.openProject(this.dataset.projectId)">فتح ملف المشروع ←</button></article>`}).join(''):'<div class="empty">لا توجد مشاريع مطابقة. أنشئ مشروعًا جديدًا للبدء.</div>'};
-window.showCreateProject=()=>{window.bsGpsPoint=null;if($('pGpsMessage'))$('pGpsMessage').textContent='';if($('pGpsMap'))$('pGpsMap').innerHTML='';if($('pContractImage'))$('pContractImage').value='';bsPendingContractFile=null;bsPendingContractOcr=null;bsPendingContractPromise=null;if($('contractOcrStatus'))$('contractOcrStatus').textContent='';if($('contractOcrPreview'))$('contractOcrPreview').classList.add('hidden');$('createProjectBox').classList.remove('hidden');$('createProjectBox').scrollIntoView({behavior:'smooth',block:'start'})};window.hideCreateProject=()=>{$('createProjectBox').classList.add('hidden');window.bsGpsPoint=null};
+window.showCreateProject=()=>{window.bsGpsPoint=null;if($('pGpsMessage'))$('pGpsMessage').textContent='';if($('pGpsMap'))$('pGpsMap').innerHTML='';if($('pContractImage'))$('pContractImage').value='';$('createProjectBox').classList.remove('hidden');$('createProjectBox').scrollIntoView({behavior:'smooth',block:'start'})};window.hideCreateProject=()=>{$('createProjectBox').classList.add('hidden');window.bsGpsPoint=null};
 $('projectForm').addEventListener('submit',async e=>{
  e.preventDefault();
  let number=$('pNumber').value.trim();
@@ -891,7 +891,6 @@ $('projectForm').addEventListener('submit',async e=>{
  const submitBtn=$('projectForm').querySelector('button[type="submit"]');
  submitBtn.disabled=true;submitBtn.textContent='جارٍ التحقق من بيانات المشروع والعقد...';
  try{
-  if(bsPendingContractFile===contractFile&&bsPendingContractPromise){try{await bsPendingContractPromise}catch(_){}}
   const contractNumber=$('pContractNumber').value.trim();
   const contractDate=$('pContractDate').value.trim();
   const contractOwner=$('pContractOwner').value.trim();
@@ -899,16 +898,13 @@ $('projectForm').addEventListener('submit',async e=>{
    toast('لا يمكن حفظ المشروع: أكمل رقم العقد وتاريخه واسم مالك العقد.');
    const missing=!contractNumber?'pContractNumber':!contractDate?'pContractDate':'pContractOwner';
    $(missing)?.focus();
-   if($('contractOcrStatus'))$('contractOcrStatus').textContent='إذا تعذرت القراءة الآلية، أدخل بيانات العقد الناقصة يدويًا.';
    return;
   }
   if(contractNumber.length>150||contractDate.length>50||contractOwner.length>200){toast('تأكد من أطوال بيانات العقد: رقم العقد 150 حرفًا، التاريخ 50، واسم المالك 200.');return}
-  const ocrData=bsPendingContractOcr||null;
-  const ocrStatus=ocrData&&ocrData.contractNumber&&ocrData.contractDate&&ocrData.ownerName?'done':'failed';
   const floorCount=Math.max(1,Math.min(30,Number($('pFloors').value)||1));
   const floorNames=Array.from({length:floorCount},(_,i)=>i===0?'الدور الأرضي':'الدور '+i);
   const now=new Date();
-  const data={number,name:$('pName').value.trim(),client:$('pClient').value.trim(),phone:$('pPhone').value.trim(),type:$('pType').value,value:Number($('pValue').value)||0,floorCount,engineer:$('pEngineer').value.trim(),startDate:$('pStart').value,endDate:$('pEnd').value,location:'',notes:$('pNotes').value.trim(),status:'active',phases:[],construction:bsMakeConstruction(floorNames),latitude:null,longitude:null,tasks:[],purchases:[],workerIds:[],attachments:[],contract:{contractNumber,contractDate,ownerName:contractOwner,createdAt:now.toISOString(),ocrData:ocrData?{contractNumber:ocrData.contractNumber||'',contractDate:ocrData.contractDate||'',ownerName:ocrData.ownerName||''}:null,ocrStatus,fileName:contractFile.name,contentType:contractFile.type,size:contractFile.size},createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+  const data={number,name:$('pName').value.trim(),client:$('pClient').value.trim(),phone:$('pPhone').value.trim(),type:$('pType').value,value:Number($('pValue').value)||0,floorCount,engineer:$('pEngineer').value.trim(),startDate:$('pStart').value,endDate:$('pEnd').value,location:'',notes:$('pNotes').value.trim(),status:'active',phases:[],construction:bsMakeConstruction(floorNames),latitude:null,longitude:null,tasks:[],purchases:[],workerIds:[],attachments:[],contract:{contractNumber,contractDate,ownerName:contractOwner,createdAt:now.toISOString(),fileName:contractFile.name,contentType:contractFile.type,size:contractFile.size},createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
   if(window.bsGpsPoint){data.latitude=window.bsGpsPoint.latitude;data.longitude=window.bsGpsPoint.longitude;window.bsGpsPoint=null}
   const projectRef=doc(collection(db,'projects'));
   data.contract.imageId=bsId();
@@ -918,8 +914,8 @@ $('projectForm').addEventListener('submit',async e=>{
   try{const createdSnap=await getDoc(projectRef);if(!createdSnap.exists())throw new Error('تعذر تأكيد حفظ المشروع في قاعدة البيانات.');createdProject={id:createdSnap.id,...createdSnap.data()}}
   catch(readError){console.warn('Project saved but confirmation read failed:',readError);await loadProjects();createdProject=projects.find(p=>p.id===projectRef.id);if(!createdProject)throw readError}
   projects=projects.filter(p=>p.id!==projectRef.id);projects.push(createdProject);
-  $('projectForm').reset();bsPendingContractFile=null;bsPendingContractOcr=null;bsPendingContractPromise=null;
-  if($('pGpsMessage'))$('pGpsMessage').textContent='';if($('pGpsMap'))$('pGpsMap').innerHTML='';if($('contractOcrPreview'))$('contractOcrPreview').classList.add('hidden');
+  $('projectForm').reset();
+  if($('pGpsMessage'))$('pGpsMessage').textContent='';if($('pGpsMap'))$('pGpsMap').innerHTML='';
   hideCreateProject();renderProjects();toast('تم إنشاء المشروع وحفظ بيانات العقد وصورته محليًا على هذا الجهاز.');openProject(projectRef.id)
  }catch(err){toast('تعذر إنشاء المشروع أو حفظ صورة العقد: '+authError(err))}
  finally{submitBtn.disabled=false;submitBtn.textContent='حفظ المشروع'}
@@ -935,131 +931,6 @@ function renderMaterials(p){let total=(p.purchases||[]).reduce((s,x)=>s+Number(x
 window.addPurchase=async()=>{let name=$('buyName').value.trim(),qty=Number($('buyQty').value),price=Number($('buyPrice').value);if(!name||qty<=0||price<0)return toast('أدخل اسم المادة والكمية والسعر.');currentProject.purchases=currentProject.purchases||[];currentProject.purchases.push({name,qty,unit:$('buyUnit').value.trim(),price,invoice:$('buyInvoice').value.trim(),date:$('buyDate').value,createdAt:new Date().toISOString()});await saveProject();renderProjectDetail();projectTab('materials');toast('تم تسجيل فاتورة الشراء')};
 function renderAttachments(p){return `<div class="notice">صور العقود وفواتير المشتريات تُرفع الآن إلى Firebase Storage. الروابط والمرفقات الخارجية تبقى كما هي.</div><div class="inline-form"><h3>إضافة رابط صورة أو مستند</h3><div class="field"><label>عنوان المرفق</label><input id="attName"></div><div class="field"><label>رابط الملف</label><input id="attUrl" type="url" placeholder="https://..."></div><button class="btn primary full" onclick="addAttachment()">حفظ المرفق</button></div>`+((p.attachments||[]).length?p.attachments.map((a,i)=>`<div class="task"><b>${esc(a.name)}</b><p><a href="${esc(a.url)}" target="_blank" rel="noopener">فتح المرفق</a></p></div>`).join(''):'<div class="empty">لا توجد مرفقات.</div>')}
 window.addAttachment=async()=>{let name=$('attName').value.trim(),url=$('attUrl').value.trim();if(!name||!/^https?:\/\//i.test(url))return toast('أدخل عنوانًا ورابطًا صحيحًا.');currentProject.attachments=currentProject.attachments||[];currentProject.attachments.push({name,url,createdAt:new Date().toISOString()});await saveProject();renderProjectDetail();projectTab('attachments')};
-function bsNormalizeDigits(value){return String(value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));}
-function bsFindOcrField(text,labels,pattern){
- const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- for(let i=0;i<lines.length;i++){
-  const line=lines[i];
-  for(const label of labels){
-   const re=new RegExp(label+'\\s*[:：#-]?\\s*(.{2,100})','i');const m=line.match(re);
-   if(m){let v=m[1].trim().replace(/[|¦]/g,' ').trim();if(pattern){const hit=v.match(pattern);if(hit)return hit[0].trim()}if(v.length>1)return v; if(lines[i+1])return lines[i+1].trim().slice(0,100)}
-  }
- }
- return '';
-}
-function bsCleanOcrValue(value){return String(value||'').replace(/[|¦]/g,' ').replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').replace(/^[:：#\-\s]+|[:：#\-\s]+$/g,'').trim()}
-function bsExtractContractData(raw){
- const text=bsNormalizeDigits(raw).replace(/[\u064B-\u065F\u0670]/g,' ');
- const lines=text.split(/\r?\n/).map(bsCleanOcrValue).filter(Boolean);
- const all=lines.join(' | ');
- const pick=(labels,pattern)=>{
-  const ordered=[...labels].sort((a,b)=>b.length-a.length);
-  for(let i=0;i<lines.length;i++){
-   for(const label of ordered){
-    const re=new RegExp('(?:^|\\s)('+label+')\\s*[:：#-]?\\s*(.*)$','i');
-    const m=lines[i].match(re);
-    if(!m)continue;
-    let value=bsCleanOcrValue(m[2]);
-    value=value.split(/\s+(?=(?:رقم|اسم|تاريخ|وقت|قيمة|عدد|نوع|المالك|contract|owner|date|number)\s*(?:العقد|المالك|الإنشاء|إنشاء|contract|owner|date|number)?\s*[:：#-])/i)[0];
-    if(pattern){
-     const found=value.match(pattern);
-     if(found)return bsCleanOcrValue(found[0]);
-    }else if(value.length>1){
-     return value;
-    }
-    const next=lines[i+1]||'';
-    if(next&&!/(?:رقم|اسم|تاريخ|وقت|المالك|contract|owner|date|number)\s*(?:العقد|المالك|الإنشاء|إنشاء|contract|owner|date|number)?\s*[:：#-]/i.test(next)){
-     if(!pattern&&next.length>1)return next;
-     if(pattern){const found=next.match(pattern);if(found)return bsCleanOcrValue(found[0]);}
-    }
-   }
-  }
-  return '';
- };
- const numberPattern=/(?:[A-Z]{1,10}[-/ ]?\d{2,}(?:[-/]\d+)?|\d{3,}(?:[-/]\d+)?)/i;
- const datePattern=/(?:\d{4}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{1,2}|\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{2,4}|(?:\d{1,2}\s+)?(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s+\d{4})/i;
- const contractNumber=pick([
-  'رقم\\s*العقد','رقم\\s*الاتفاقية','رقم\\s*العقد\\s*الموحد',
-  'contract\\s*(?:no|number)','agreement\\s*(?:no|number)'
- ],numberPattern);
- const contractDate=pick([
-  'تاريخ\\s*إنشاء\\s*العقد','تاريخ\\s*انشاء\\s*العقد','تاريخ\\s*الإنشاء',
-  'تاريخ\\s*انشاء','تاريخ\\s*العقد','تاريخ\\s*التوقيع',
-  'contract\\s*creation\\s*date','date\\s*created','contract\\s*date'
- ],datePattern);
- const ownerName=pick([
-  'اسم\\s*المالك','الاسم\\s*الكامل\\s*للمالك','اسم\\s*صاحب\\s*المشروع',
-  'المالك','owner\\s*name','project\\s*owner'
- ],null);
- return {
-  contractNumber:bsCleanOcrValue(contractNumber),
-  contractDate:bsCleanOcrValue(contractDate),
-  ownerName:bsCleanOcrValue(ownerName)
- };
-}
-async function bsRunContractOCR(file){
- const status=$('contractOcrStatus');if(status)status.textContent='جارٍ تحميل قارئ العربية والإنجليزية...';
- if(!window.Tesseract){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('تعذر تحميل مكتبة OCR من الشبكة؛ تحقق من الاتصال ثم أعد اختيار الصورة.'));document.head.appendChild(script)})}
- const T=window.Tesseract;if(!T?.createWorker)throw new Error('مكتبة قراءة الصور غير متاحة في هذا المتصفح.');
- const worker=await T.createWorker('ara+eng',1,{logger:m=>{if(status){if(m.status==='loading language traineddata')status.textContent='جارٍ تحميل ملفات اللغة العربية والإنجليزية...';else if(m.status==='recognizing text')status.textContent='جارٍ قراءة العقد: '+Math.round((m.progress||0)*100)+'%';else if(m.status)status.textContent='تهيئة قارئ العقد: '+m.status}}});
- try{
-  try{await worker.setParameters({preserve_interword_spaces:'1',tessedit_pageseg_mode:'6'})}catch(_){ }
-  let source=file;
-  try{const bitmap=await createImageBitmap(file);const scale=Math.min(2,Math.max(1,1800/Math.max(bitmap.width,bitmap.height)));const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<pixels.data.length;i+=4){const y=(pixels.data[i]*0.299+pixels.data[i+1]*0.587+pixels.data[i+2]*0.114);const v=y>180?255:(y<90?0:y);pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v}ctx.putImageData(pixels,0,0);source=canvas;bitmap.close()}catch(prepErr){console.warn('OCR image enhancement skipped:',prepErr)}
-  const result=await worker.recognize(source);const raw=result.data?.text||'';const parsed=bsExtractContractData(raw);if(!raw.trim())throw new Error('اكتمل تشغيل القارئ لكنه لم يعثر على نص داخل الصورة.');return parsed;
- }finally{await worker.terminate()}
-}
-let bsPendingContractFile=null,bsPendingContractOcr=null,bsPendingContractPromise=null;
-function bsOcrDateForInput(value){
- const m=String(value||'').match(/(\d{1,4})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,4})/);
- if(!m)return '';
- let a=+m[1],b=+m[2],c=+m[3],y,mo,d;
- if(a>31){y=a;mo=b;d=c}else if(c>31){y=c;mo=b;d=a}else{return ''}
- if(mo>12){const t=mo;mo=d;d=t}
- if(y<1900||y>2200||mo<1||mo>12||d<1||d>31)return '';
- return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-}
-function bsApplyOcrToExistingFields(data){
- const filled=[];
- if(!data)return filled;
- // لا نغيّر أي حقل آخر في بيانات المشروع؛ اسم المالك فقط يُملأ إذا كان فارغًا.
- const owner=bsCleanOcrValue(data.ownerName);
- if(owner&&$('pClient')&&!$('pClient').value.trim()){
-  $('pClient').value=owner;
-  filled.push('اسم المالك');
- }
- return filled;
-}
-$('pContractImage')?.addEventListener('change',()=>{
- const file=$('pContractImage').files?.[0];
- bsPendingContractFile=file||null;bsPendingContractOcr=null;bsPendingContractPromise=null;
- const preview=$('contractOcrPreview');
- if(preview){preview.classList.add('hidden');preview.textContent=''}
- if($('pContractNumber'))$('pContractNumber').value='';
- if($('pContractDate'))$('pContractDate').value='';
- if($('pContractOwner'))$('pContractOwner').value='';
- if(!file)return;
- if(!file.type.startsWith('image/')||file.size>12*1024*1024){toast('اختر صورة عقد لا تتجاوز 12 ميجابايت.');return}
- const st=$('contractOcrStatus');
- if(st)st.textContent='تم اختيار صورة العقد، جارٍ استخراج رقم العقد وتاريخه واسم مالكه...';
- bsPendingContractPromise=bsRunContractOCR(file).then(data=>{
-  bsPendingContractOcr=data;
-  if($('pContractNumber')&&!$('pContractNumber').value.trim())$('pContractNumber').value=bsCleanOcrValue(data.contractNumber);
-  if($('pContractDate')&&!$('pContractDate').value.trim())$('pContractDate').value=bsCleanOcrValue(data.contractDate);
-  if($('pContractOwner')&&!$('pContractOwner').value.trim())$('pContractOwner').value=bsCleanOcrValue(data.ownerName);
-  const rows=[['رقم العقد',$('pContractNumber')?.value],['تاريخ العقد',$('pContractDate')?.value],['اسم مالك العقد',$('pContractOwner')?.value]];
-  const missing=rows.filter(x=>!String(x[1]||'').trim()).map(x=>x[0]);
-  if(preview){preview.classList.remove('hidden');preview.innerHTML='<b>نتيجة قراءة العقد:</b><br>'+rows.map(x=>esc(x[0])+': '+(String(x[1]||'').trim()?esc(x[1]):'<span class="gold">يحتاج إدخالًا يدويًا</span>')).join('<br>')+(missing.length?'<br><br><b>أكمل يدويًا:</b> '+missing.map(esc).join('، '):'<br><br>اكتملت البيانات المطلوبة؛ راجعها قبل الحفظ.')}
-  if(st)st.textContent=missing.length?'لم تُقرأ جميع البيانات. أدخل الحقول الناقصة يدويًا قبل الحفظ.':'تم استخراج البيانات. راجعها قبل الحفظ.';
-  return data;
- }).catch(err=>{
-  console.error('Contract OCR failed:',err);
-  if(st)st.textContent='تعذرت القراءة الآلية. أدخل رقم العقد وتاريخه واسم مالكه يدويًا.';
-  if(preview){preview.classList.remove('hidden');preview.textContent='تعذرت القراءة الآلية. لن يتم حفظ المشروع حتى تُدخل بيانات العقد الثلاثة يدويًا.'}
-  return null;
- });
-});
-
 function bsReportReachedStages(p){
  const c=p.construction||{};const out=[];
  (c.shared||[]).forEach(x=>{if(Number(x.progress||0)>0)out.push({name:x.name,progress:Number(x.progress||0)})});
