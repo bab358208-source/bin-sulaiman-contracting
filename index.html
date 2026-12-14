@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#252622"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بن سليمان"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -809,6 +809,17 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
    <div class="settings-panel">
     <div class="settings-field"><label for="settingsOrg">اسم المؤسسة <span>▦</span></label><input id="settingsOrg" value="بن سليمان للمقاولات" disabled></div>
     <div class="settings-field"><label for="settingsPhone">حساب المالك <span>♙</span></label><input id="settingsPhone" disabled></div>
+     <div class="settings-field">
+      <label for="ownerNewPhone">تعديل رقم جوال المالك <span>☎</span></label>
+      <input id="ownerNewPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="10">
+      <div id="ownerPhoneRecaptcha" class="recaptcha"></div>
+      <button id="ownerPhoneSendBtn" class="btn outline full" type="button" onclick="sendOwnerPhoneChangeOtp()">إرسال رمز التحقق للرقم الجديد</button>
+      <div id="ownerPhoneOtpArea" class="hidden" style="margin-top:12px">
+       <div class="field"><label for="ownerPhoneOtp">رمز التحقق SMS</label><input id="ownerPhoneOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="أدخل الرمز المكوّن من 6 أرقام"></div>
+       <button class="btn primary full" type="button" onclick="confirmOwnerPhoneChange()">تأكيد الرقم وتحديث الحساب</button>
+      </div>
+      <p id="ownerPhoneChangeMsg" class="notice hidden" role="status"></p>
+     </div>
     <div class="settings-field"><label for="settingsIdentity">الهوية <span>◎</span></label><input id="settingsIdentity" value="أبيض وذهبي وفحمي" disabled></div>
     <div class="settings-field settings-pin"><label for="ownerCurrentPin">الرمز الحالي <span>▣</span></label><input id="ownerCurrentPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="أدخل الرمز الحالي"></div>
     <div class="settings-field settings-pin"><label for="ownerLockPin">الرمز الجديد <span>▣</span></label><input id="ownerLockPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" placeholder="6 إلى 12 رقمًا"></div>
@@ -840,8 +851,8 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,PhoneAuthProvider,reauthenticateWithCredential,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,PhoneAuthProvider,reauthenticateWithCredential,updatePhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 import {getMessaging,isSupported,getToken,onMessage} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js';
@@ -948,6 +959,98 @@ window.bsRecoverOwnerPin=async function(){
 };
 async function bsFinishOwnerUnlock(){if(!bsPendingOwner)throw new Error('تعذر تحديد حساب المالك. أعد تسجيل الدخول.');const user=bsPendingOwner;await setDoc(doc(db,'users',user.uid),{uid:user.uid,phone:user.phoneNumber,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});$('demoNotice').classList.add('hidden');$('ownerLabel').textContent=window.bsOwnerDisplayName||'المالك';$('settingsPhone').value=user.phoneNumber||'';$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await loadData();$('appLock').classList.add('hidden');bsStartLockTimer();}
 async function bsActivateServerSession(){bsLocked=false;$('lockError').classList.add('hidden');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';bsLastActivity=Date.now();await bsFinishOwnerUnlock();}
+let bsPhoneChangeVerifier=null,bsPhoneChangeVerificationId=null,bsPhoneChangeTarget=null;
+function bsOwnerPhoneMessage(message,isError=false){
+ const el=$('ownerPhoneChangeMsg');
+ el.textContent=message;
+ el.classList.remove('hidden');
+ el.style.background=isError?'#fff0ef':'';
+ el.style.color=isError?'#a63d36':'';
+}
+function bsNormalizeSaudiPhone(value){
+ let p=String(value||'').replace(/\D/g,'');
+ if(p.startsWith('966'))p=p.slice(3);
+ if(p.startsWith('0'))p=p.slice(1);
+ if(!/^5\d{8}$/.test(p))throw new Error('أدخل رقمًا سعوديًا صحيحًا يبدأ بـ 05 ويتكوّن من 10 أرقام.');
+ return '+966'+p;
+}
+window.sendOwnerPhoneChangeOtp=async function(){
+ if(bsLockBusy)return;
+ const user=auth.currentUser;
+ if(!user||!bsPendingOwner||user.uid!==bsPendingOwner.uid){bsOwnerPhoneMessage('انتهت جلسة المالك. أعد تسجيل الدخول قبل تغيير الرقم.',true);return}
+ let target;
+ try{target=bsNormalizeSaudiPhone($('ownerNewPhone').value)}catch(e){bsOwnerPhoneMessage(e.message,true);return}
+ if(target===user.phoneNumber){bsOwnerPhoneMessage('هذا الرقم هو الرقم الحالي بالفعل.',true);return}
+ bsLockBusy=true;
+ try{
+  if(bsPhoneChangeVerifier){try{await bsPhoneChangeVerifier.clear()}catch(_){}bsPhoneChangeVerifier=null}
+  $('ownerPhoneRecaptcha').innerHTML='';
+  bsPhoneChangeVerifier=new RecaptchaVerifier(auth,'ownerPhoneRecaptcha',{size:'normal'});
+  await bsPhoneChangeVerifier.render();
+  const provider=new PhoneAuthProvider(auth);
+  bsPhoneChangeVerificationId=await provider.verifyPhoneNumber(target,bsPhoneChangeVerifier);
+  bsPhoneChangeTarget=target;
+  $('ownerPhoneOtpArea').classList.remove('hidden');
+  bsOwnerPhoneMessage('أرسلنا رمز التحقق إلى '+target+'. أدخل الرمز لإتمام تغيير رقم الحساب.');
+ }catch(e){
+  const code=e?.code||'';
+  let msg=e?.message||'تعذر إرسال رمز التحقق.';
+  if(code==='auth/too-many-requests')msg='محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.';
+  else if(code==='auth/invalid-phone-number')msg='رقم الجوال غير صحيح.';
+  else if(code==='auth/captcha-check-failed'||code==='auth/invalid-app-credential')msg='تعذر اجتياز اختبار الحماية. جرّب من Safari أو من الجهاز الذي تعمل عليه جلسة المالك.';
+  bsOwnerPhoneMessage(msg,true);
+ }finally{bsLockBusy=false}
+};
+window.confirmOwnerPhoneChange=async function(){
+ if(bsLockBusy)return;
+ const user=auth.currentUser;
+ if(!user||!bsPendingOwner||user.uid!==bsPendingOwner.uid){bsOwnerPhoneMessage('انتهت جلسة المالك. أعد تسجيل الدخول قبل تغيير الرقم.',true);return}
+ if(!bsPhoneChangeVerificationId||!bsPhoneChangeTarget){bsOwnerPhoneMessage('اطلب رمز التحقق للرقم الجديد أولًا.',true);return}
+ const smsCode=$('ownerPhoneOtp').value.trim();
+ if(!/^\d{6}$/.test(smsCode)){bsOwnerPhoneMessage('أدخل رمز SMS المكوّن من 6 أرقام.',true);return}
+ bsLockBusy=true;
+ try{
+  const credential=PhoneAuthProvider.credential(bsPhoneChangeVerificationId,smsCode);
+  const oldPhone=user.phoneNumber;
+  const newPhone=bsPhoneChangeTarget;
+  const ownerRef=doc(db,'appConfig','owner');
+  const adminRef=doc(db,'users','admin');
+  const userRef=doc(db,'users',user.uid);
+  const batch=writeBatch(db);
+  batch.set(ownerRef,{uid:user.uid,phone:newPhone,updatedAt:serverTimestamp()},{merge:true});
+  batch.set(adminRef,{uid:user.uid,phone:newPhone,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});
+  batch.set(userRef,{uid:user.uid,phone:newPhone,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});
+  await batch.commit();
+  try{
+   await updatePhoneNumber(user,credential);
+  }catch(authError){
+   const rollback=writeBatch(db);
+   rollback.set(ownerRef,{phone:oldPhone},{merge:true});
+   rollback.set(adminRef,{phone:oldPhone},{merge:true});
+   rollback.set(userRef,{phone:oldPhone},{merge:true});
+   await rollback.commit();
+   throw authError;
+  }
+  bsPendingOwner=user;
+  $('settingsPhone').value=newPhone;
+  $('ownerNewPhone').value='';
+  $('ownerPhoneOtp').value='';
+  $('ownerPhoneOtpArea').classList.add('hidden');
+  bsPhoneChangeVerificationId=null;
+  bsPhoneChangeTarget=null;
+  bsOwnerPhoneMessage('تم تحديث رقم المالك في Firebase Authentication وبيانات المالك في Firestore مع الاحتفاظ بنفس UID.');
+  toast('تم تغيير رقم جوال المالك بنجاح.');
+ }catch(e){
+  const code=e?.code||'';
+  let msg=e?.message||'تعذر تحديث رقم المالك.';
+  if(code==='auth/invalid-verification-code')msg='رمز التحقق غير صحيح.';
+  else if(code==='auth/code-expired')msg='انتهت صلاحية رمز SMS. اطلب رمزًا جديدًا.';
+  else if(code==='auth/phone-number-already-exists')msg='هذا الرقم مرتبط بحساب Firebase آخر. لا يمكن ربطه بهذا الحساب قبل حل التعارض.';
+  else if(code==='auth/requires-recent-login')msg='يلزم تسجيل دخول حديث قبل تغيير الرقم. لا تسجّل خروج الآن؛ افتح جلسة المالك من جديد بعد حفظ بياناتك.';
+  else if(code==='permission-denied'||code==='firestore/permission-denied')msg='تم التحقق من رقم الجوال لكن Firestore رفض تحديث بيانات المالك. لا تسجّل خروج ولا تحدّث الصفحة، وأرسل هذه الرسالة للمراجعة قبل أي خطوة أخرى.';
+  bsOwnerPhoneMessage(msg,true);
+ }finally{bsLockBusy=false}
+};
 window.saveOwnerLockPin=async()=>{if(bsLockBusy)return;const currentPin=$('ownerCurrentPin').value.trim(),newPin=$('ownerLockPin').value.trim();if(!/^\d{6,12}$/.test(newPin))return toast('الرمز الجديد يجب أن يكون من 6 إلى 12 رقمًا.');if(!/^\d{6,12}$/.test(currentPin))return toast('أدخل الرمز الحالي الصحيح أولًا.');bsLockBusy=true;try{await callChangeOwnerPin({currentPin,newPin});$('ownerCurrentPin').value='';$('ownerLockPin').value='';toast('تم تغيير رمز الحماية، وسيُطلب الرمز الجديد لفتح التطبيق.');await bsLockApp();}catch(e){toast(e?.message||'تعذر تغيير رمز الحماية.')}finally{bsLockBusy=false}};
 window.unlockApp=async()=>{if(bsLockBusy)return;bsLockBusy=true;try{if(!bsLockConfigured){const pin=$('firstOwnerPin').value.trim(),confirm=$('confirmFirstOwnerPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('اختر رمزًا من 6 إلى 12 رقمًا.');if(pin!==confirm)throw new Error('تأكيد الرمز غير مطابق.');await callSetupOwnerPin({pin});bsLockConfigured=true;}else{const pin=$('unlockPin').value.trim();if(!/^\d{6,12}$/.test(pin))throw new Error('أدخل الرمز المكون من 6 إلى 12 رقمًا.');await callUnlockOwnerApp({pin});}await bsActivateServerSession();}catch(e){bsLocked=true;bsShowLockError(e?.message||'تعذر التحقق من الرمز.');$('unlockPin').value='';$('firstOwnerPin').value='';$('confirmFirstOwnerPin').value='';}finally{bsLockBusy=false}};
 async function bsLockApp(){if(bsLocked||$('appView').classList.contains('hidden'))return;bsShowLock(false);projects=[];workers=[];currentProject=null;try{renderProjects();renderWorkers();renderFinance();await callLockOwnerApp({});}catch(e){console.warn('Server lock request failed; session expires automatically:',e)}$('unlockPin').value='';}
