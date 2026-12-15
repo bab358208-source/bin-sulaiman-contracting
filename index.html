@@ -1028,7 +1028,7 @@ window.confirmOwnerPhoneChange=async function(){
  if(!authAlreadyUpdated){
   if(!bsPhoneChangeVerificationId){bsOwnerPhoneMessage('اطلب رمز SMS جديدًا للرقم المطلوب.',true);return}
   smsCode=$('ownerPhoneOtp').value.trim();
-  if(!/^\\d{6}$/.test(smsCode)){bsOwnerPhoneMessage('أدخل رمز SMS المكوّن من 6 أرقام.',true);return}
+  if(!/^\d{6}$/.test(smsCode)){bsOwnerPhoneMessage('أدخل رمز SMS المكوّن من 6 أرقام.',true);return}
  }
  bsLockBusy=true;
  try{
