@@ -993,11 +993,21 @@ window.sendOwnerPhoneChangeOtp=async function(){
   $('ownerPhoneOtpArea').classList.remove('hidden');
   bsOwnerPhoneMessage('أرسلنا رمز التحقق إلى '+target+'. أدخل الرمز لإتمام تغيير رقم الحساب.');
  }catch(e){
-  const code=e?.code||'';
-  let msg=e?.message||'تعذر إرسال رمز التحقق.';
-  if(code==='auth/too-many-requests')msg='محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.';
-  else if(code==='auth/invalid-phone-number')msg='رقم الجوال غير صحيح.';
-  else if(code==='auth/captcha-check-failed'||code==='auth/invalid-app-credential')msg='تعذر اجتياز اختبار الحماية. جرّب من Safari أو من الجهاز الذي تعمل عليه جلسة المالك.';
+  const code=e?.code||'غير متوفر';
+  const message=e?.message||'لا توجد رسالة تفصيلية من Firebase.';
+  const errorName=e?.name||'Error';
+  // تشخيص إرسال SMS فقط: لا يغيّر آلية المصادقة أو بيانات الحساب.
+  console.error('[Owner phone change SMS diagnostic]',{
+   stage:'PhoneAuthProvider.verifyPhoneNumber',
+   name:errorName,
+   code,
+   message,
+   customData:e?.customData||null
+  },e);
+  let msg='فشل إرسال رمز التحقق. رمز الخطأ: '+code+' — التفاصيل: '+message;
+  if(code==='auth/too-many-requests')msg='محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا. ('+code+')';
+  else if(code==='auth/invalid-phone-number')msg='رقم الجوال غير صحيح. ('+code+')';
+  else if(code==='auth/captcha-check-failed'||code==='auth/invalid-app-credential')msg='تعذر اجتياز اختبار الحماية. جرّب من Safari أو من الجهاز الذي تعمل عليه جلسة المالك. ('+code+')';
   bsOwnerPhoneMessage(msg,true);
  }finally{bsLockBusy=false}
 };
