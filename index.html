@@ -855,7 +855,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,PhoneAuthProvider,reauthenticateWithCredential,updatePhoneNumber,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,getDocs,addDoc,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 import {getMessaging,isSupported,getToken,onMessage} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js';
@@ -866,6 +866,7 @@ const callSetupOwnerPin=httpsCallable(functions,'setupOwnerPin');
 const callUnlockOwnerApp=httpsCallable(functions,'unlockOwnerApp');
 const callChangeOwnerPin=httpsCallable(functions,'changeOwnerPin');
 const callRecoverOwnerPin=httpsCallable(functions,'recoverOwnerPin');
+const callSyncOwnerPhone=httpsCallable(functions,'syncOwnerPhoneAfterVerification');
 const callLockOwnerApp=httpsCallable(functions,'lockOwnerApp');
 const callRefreshOwnerSession=httpsCallable(functions,'refreshOwnerSession');
 const callBeginPasskeyRegistration=httpsCallable(functions,'beginOwnerPasskeyRegistration');
@@ -1017,33 +1018,28 @@ window.sendOwnerPhoneChangeOtp=async function(){
 window.confirmOwnerPhoneChange=async function(){
  if(bsLockBusy)return;
  const user=auth.currentUser;
- if(!user||!bsPendingOwner||user.uid!==bsPendingOwner.uid){bsOwnerPhoneMessage('انتهت جلسة المالك. أعد تسجيل الدخول قبل تغيير الرقم.',true);return}
- if(!bsPhoneChangeVerificationId||!bsPhoneChangeTarget){bsOwnerPhoneMessage('اطلب رمز التحقق للرقم الجديد أولًا.',true);return}
- const smsCode=$('ownerPhoneOtp').value.trim();
- if(!/^\d{6}$/.test(smsCode)){bsOwnerPhoneMessage('أدخل رمز SMS المكوّن من 6 أرقام.',true);return}
+ if(!user||!bsPendingOwner||user.uid!==bsPendingOwner.uid){bsOwnerPhoneMessage('انتهت جلسة المالك. لا تسجّل الخروج؛ تعذر التحقق من جلسة المالك الحالية.',true);return}
+ if(!bsPhoneChangeTarget){bsOwnerPhoneMessage('اطلب رمز التحقق للرقم الجديد أولًا.',true);return}
+ const newPhone=bsPhoneChangeTarget;
+ // إذا سبق تحديث Firebase Authentication في محاولة سابقة، نعيد مزامنة Firestore
+ // مباشرة دون إعادة استخدام رمز SMS المستهلك.
+ const authAlreadyUpdated=user.phoneNumber===newPhone;
+ let smsCode='';
+ if(!authAlreadyUpdated){
+  if(!bsPhoneChangeVerificationId){bsOwnerPhoneMessage('اطلب رمز SMS جديدًا للرقم المطلوب.',true);return}
+  smsCode=$('ownerPhoneOtp').value.trim();
+  if(!/^\\d{6}$/.test(smsCode)){bsOwnerPhoneMessage('أدخل رمز SMS المكوّن من 6 أرقام.',true);return}
+ }
  bsLockBusy=true;
  try{
-  const credential=PhoneAuthProvider.credential(bsPhoneChangeVerificationId,smsCode);
-  const oldPhone=user.phoneNumber;
-  const newPhone=bsPhoneChangeTarget;
-  const ownerRef=doc(db,'appConfig','owner');
-  const adminRef=doc(db,'users','admin');
-  const userRef=doc(db,'users',user.uid);
-  const batch=writeBatch(db);
-  batch.set(ownerRef,{uid:user.uid,phone:newPhone,updatedAt:serverTimestamp()},{merge:true});
-  batch.set(adminRef,{uid:user.uid,phone:newPhone,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});
-  batch.set(userRef,{uid:user.uid,phone:newPhone,name:window.bsOwnerDisplayName||'مالك المؤسسة',role:'owner',updatedAt:serverTimestamp()},{merge:true});
-  await batch.commit();
-  try{
+  if(!authAlreadyUpdated){
+   const credential=PhoneAuthProvider.credential(bsPhoneChangeVerificationId,smsCode);
+   // يجب تحديث رقم Firebase Authentication أولًا؛ الدالة السحابية تتحقق
+   // من phone_number الموثق في رمز الدخول قبل تعديل مستندات Firestore.
    await updatePhoneNumber(user,credential);
-  }catch(authError){
-   const rollback=writeBatch(db);
-   rollback.set(ownerRef,{phone:oldPhone},{merge:true});
-   rollback.set(adminRef,{phone:oldPhone},{merge:true});
-   rollback.set(userRef,{phone:oldPhone},{merge:true});
-   await rollback.commit();
-   throw authError;
   }
+  await user.getIdToken(true);
+  await callSyncOwnerPhone({phone:newPhone});
   bsPendingOwner=user;
   $('settingsPhone').value=newPhone;
   $('ownerNewPhone').value='';
@@ -1051,7 +1047,7 @@ window.confirmOwnerPhoneChange=async function(){
   $('ownerPhoneOtpArea').classList.add('hidden');
   bsPhoneChangeVerificationId=null;
   bsPhoneChangeTarget=null;
-  bsOwnerPhoneMessage('تم تحديث رقم المالك في Firebase Authentication وبيانات المالك في Firestore مع الاحتفاظ بنفس UID.');
+  bsOwnerPhoneMessage('تم تحديث رقم المالك في Firebase Authentication وFirestore مع الاحتفاظ بنفس UID ورمز PIN.',false);
   toast('تم تغيير رقم جوال المالك بنجاح.');
  }catch(e){
   const code=e?.code||'';
@@ -1059,8 +1055,10 @@ window.confirmOwnerPhoneChange=async function(){
   if(code==='auth/invalid-verification-code')msg='رمز التحقق غير صحيح.';
   else if(code==='auth/code-expired')msg='انتهت صلاحية رمز SMS. اطلب رمزًا جديدًا.';
   else if(code==='auth/phone-number-already-exists')msg='هذا الرقم مرتبط بحساب Firebase آخر. لا يمكن ربطه بهذا الحساب قبل حل التعارض.';
-  else if(code==='auth/requires-recent-login')msg='يلزم تسجيل دخول حديث قبل تغيير الرقم. لا تسجّل خروج الآن؛ افتح جلسة المالك من جديد بعد حفظ بياناتك.';
-  else if(code==='permission-denied'||code==='firestore/permission-denied')msg='تم التحقق من رقم الجوال لكن Firestore رفض تحديث بيانات المالك. لا تسجّل خروج ولا تحدّث الصفحة، وأرسل هذه الرسالة للمراجعة قبل أي خطوة أخرى.';
+  else if(code==='auth/requires-recent-login')msg='يلزم تسجيل دخول حديث قبل تغيير الرقم. لم يتم تسجيل خروجك؛ لا تغلق التطبيق.';
+  else if(code==='functions/unauthenticated')msg='تعذر تأكيد جلسة Firebase. لا تسجّل الخروج؛ أعد المحاولة بعد لحظة.';
+  else if(code==='functions/permission-denied')msg=user.phoneNumber===newPhone?'تم تحديث الرقم في Firebase Authentication، لكن الدالة رفضت مزامنة بيانات المالك. لا تسجّل الخروج أو تحدّث الصفحة؛ أعد المحاولة لإكمال المزامنة.':'الدالة رفضت تحديث رقم المالك الموثق. لم يتم تغيير بيانات Firestore.';
+  else if(user.phoneNumber===newPhone)msg='تم تحديث الرقم في Firebase Authentication، لكن لم تكتمل مزامنة Firestore. لا تسجّل الخروج أو تحدّث الصفحة؛ اضغط تأكيد مرة أخرى لإكمال المزامنة دون إعادة رمز SMS.';
   bsOwnerPhoneMessage(msg,true);
  }finally{bsLockBusy=false}
 };
