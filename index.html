@@ -225,6 +225,9 @@ body:has(#settingsScreen.active) #appView > .topbar{display:none!important}
 #settingsScreen .settings-gear{font-size:48px;line-height:1;filter:drop-shadow(0 0 10px #d8a84c88)}
 #settingsScreen .settings-scene{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:170px;pointer-events:none;filter:drop-shadow(0 8px 10px #000b)}
 #settingsScreen .settings-panel{position:relative;z-index:2;margin:0 0 16px;padding:20px 17px 18px;border:1.5px solid #c49a50;border-radius:25px;background:radial-gradient(ellipse at 5% 15%,#5b4324aa 0,transparent 32%),linear-gradient(145deg,#201d18f5,#0d0f12 60%,#19150f);box-shadow:0 12px 32px #0009,inset 0 0 35px #d7a84b14}
+/* ضمان وصول اللمس والنقر إلى عناصر إعدادات تغيير رقم المالك */
+#settingsScreen .settings-panel{z-index:50;pointer-events:auto}
+#settingsScreen #ownerPhoneSendBtn{position:relative;z-index:60;display:block;pointer-events:auto;touch-action:manipulation;min-height:52px}
 #settingsScreen .settings-field{margin:0 0 19px;padding:0 0 17px;border-bottom:1px solid #a27a3b33}
 #settingsScreen .settings-field label{display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:0 0 10px;color:#f6e8cc;font-size:16px;font-weight:850}
 #settingsScreen .settings-field label span{color:#e9bd67;font-size:23px}
@@ -813,7 +816,7 @@ body:has(#projectDetailScreen.active) #appView > .wrap{padding-top:12px!importan
       <label for="ownerNewPhone">تعديل رقم جوال المالك <span>☎</span></label>
       <input id="ownerNewPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="10">
       <div id="ownerPhoneRecaptcha" class="recaptcha"></div>
-      <button id="ownerPhoneSendBtn" class="btn outline full" type="button" onclick="sendOwnerPhoneChangeOtp()">إرسال رمز التحقق للرقم الجديد</button>
+      <button id="ownerPhoneSendBtn" class="btn outline full" type="button" onclick="window.sendOwnerPhoneChangeOtp()">إرسال رمز التحقق للرقم الجديد</button>
       <div id="ownerPhoneOtpArea" class="hidden" style="margin-top:12px">
        <div class="field"><label for="ownerPhoneOtp">رمز التحقق SMS</label><input id="ownerPhoneOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="أدخل الرمز المكوّن من 6 أرقام"></div>
        <button class="btn primary full" type="button" onclick="confirmOwnerPhoneChange()">تأكيد الرقم وتحديث الحساب</button>
@@ -975,7 +978,7 @@ function bsNormalizeSaudiPhone(value){
  return '+966'+p;
 }
 window.sendOwnerPhoneChangeOtp=async function(){
- if(bsLockBusy)return;
+ if(bsLockBusy){bsOwnerPhoneMessage('هناك عملية حماية أخرى قيد التنفيذ. انتظر لحظات ثم اضغط مجددًا.',true);return;}
  const user=auth.currentUser;
  if(!user||!bsPendingOwner||user.uid!==bsPendingOwner.uid){bsOwnerPhoneMessage('انتهت جلسة المالك. أعد تسجيل الدخول قبل تغيير الرقم.',true);return}
  let target;
